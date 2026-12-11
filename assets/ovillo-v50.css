@@ -1,6 +1,6 @@
 /* V50.1: skin editorial experimental; no afecta a impresión. */
 @media screen {
-body:root{--ink:#29232d;--wine:#75459b;--cream:#f3efe6;--rose:#e9dfed;--olive:#75459b;--line:#d5c9d8;--oxide:#75459b;--paper:#fffdf8;--muted:#66566c}
+:root{--ink:#29232d;--wine:#75459b;--cream:#f3efe6;--rose:#e9dfed;--olive:#75459b;--line:#d5c9d8;--oxide:#75459b;--paper:#fffdf8;--muted:#66566c}
 body{background:var(--cream)}
 body .municipal-header,body .municipal-nav,body .street-mobile-nav{background:var(--paper)!important;color:var(--ink)!important}
 body .brand,body .navlinks a,body .street-mobile-nav a{color:var(--ink)!important}
