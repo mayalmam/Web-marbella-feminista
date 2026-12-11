@@ -98,6 +98,12 @@ Lista abierta para reunir propuestas y revisarlas más adelante. Anotar una idea
 - **Objetivo:** Aplicar este cambio al final de todos los ajustes y pruebas: el botón de pasaporte completado debe permanecer bloqueado hasta reunir los 13 sellos. Comprobar que se habilita al completar la colección y vuelve a bloquearse al reiniciar. Confirmar el botón concreto y su etiqueta al implementarlo.
 - [ ] Revisar y realizar esta tarea cuando corresponda.
 
+### P-013 · Galería fotográfica general
+
+- **Fecha de incorporación:** 11 de diciembre de 2026.
+- **Estado:** pendiente; sin implementar.
+- **Objetivo:** Crear una galería general con todas las fotografías del proyecto, conservando originales, pies de foto y categorías. Definir diseño y navegación más adelante.
+
 ## Cómo ampliar esta lista
 
 Añadir cada nueva idea con identificador, fecha, objetivo y estado (por revisar / aprobada / en curso / completada / descartada). Conservar las decisiones y referencias para poder retomarlas.
