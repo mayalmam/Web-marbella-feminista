@@ -104,6 +104,12 @@ Lista abierta para reunir propuestas y revisarlas más adelante. Anotar una idea
 - **Estado:** pendiente; sin implementar.
 - **Objetivo:** Crear una galería general con todas las fotografías del proyecto, conservando originales, pies de foto y categorías. Definir diseño y navegación más adelante.
 
+### P-014 · Trivial de Marbella Diversa
+
+- **Fecha de incorporación:** 11 de diciembre de 2026.
+- **Estado:** pestaña preparada; preguntas y respuestas pendientes de recepción.
+- **Objetivo:** implementar el juego con el material definitivo, sin inventar preguntas ni respuestas.
+
 ## Cómo ampliar esta lista
 
 Añadir cada nueva idea con identificador, fecha, objetivo y estado (por revisar / aprobada / en curso / completada / descartada). Conservar las decisiones y referencias para poder retomarlas.
