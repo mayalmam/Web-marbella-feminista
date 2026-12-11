@@ -12,8 +12,7 @@ routes.forEach(route=>{
  if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng)){
  const pending=L.control({position:'bottomleft'});pending.onAdd=()=>{const a=L.DomUtil.create('a','ux-map-pending');a.href='#parada-'+p.n;a.textContent=String(p.n).padStart(2,'0')+' · Ubicación por verificar';a.setAttribute('aria-label','Parada '+String(p.n).padStart(2,'0')+' · '+p.name+' · Ubicación por verificar');L.DomEvent.disableClickPropagation(a);return a;};pending.addTo(map);return;
  }
-  const popup=document.createElement('div');popup.append(text('div','Fotografía en preparación'),text('h3',p.n+' · '+p.name),text('p',p.theme));
-  popup.firstChild.className='agua-photo-placeholder';
+  const popup=document.createElement('div');const photo=document.getElementById('parada-'+p.n)?.querySelector('.parada-location-photo img');if(photo){const img=photo.cloneNode(false);img.className='parada-popup-photo';img.loading='eager';popup.append(img);}popup.append(text('h3',p.n+' · '+p.name),text('p',p.theme));
   const detail=text('a','Descubre su historia ↓');detail.href='#parada-'+p.n;popup.append(detail,document.createElement('br'));
   const link=text('a',p.provisional?'Referencia provisional · Google Maps ↗':'Cómo llegar · Google Maps ↗');link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query);link.target='_blank';link.rel='noopener noreferrer';popup.append(link);
   const icon=L.divIcon({className:'',html:'<div class="agua-pin" aria-hidden="true">'+String(p.n).padStart(2,'0')+'</div>',iconSize:[32,32],iconAnchor:[16,16]});
