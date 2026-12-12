@@ -90,3 +90,7 @@ body #inicio .tejido-route:nth-child(3){--route-bg:#dcebf0;--route-ink:#365e70;-
 body #inicio .tejido-route{background:var(--route-bg)!important;color:var(--route-ink)!important;border-color:var(--route-edge)!important}
 body #inicio .tejido-route[aria-pressed=true]{background:var(--route-ink)!important;color:white!important;border-color:var(--route-ink)!important}
 #recorrido .v57-links .segment:nth-child(3){background:#dcebf0!important;border-color:#91b6c5!important}
+
+/* v60: mantener la tarjeta tocable en pantallas táctiles */
+body #inicio .tejido-photo.is-shown{pointer-events:auto!important;touch-action:manipulation;z-index:12}
+body #inicio .tejido-route{touch-action:manipulation}

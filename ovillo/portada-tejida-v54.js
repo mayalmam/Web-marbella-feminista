@@ -69,14 +69,14 @@ function init(){
     host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-discovered',marks.indexOf(Number(g.dataset.stop))>=0);});
     marks=marks.filter(function(n){return groups[selected].includes(n);}); progress.textContent='Has tejido '+marks.length+' de 5 historias'+(marks.length===5?' · ¡Recorrido completo!':'.');
   }
-  function hideCard(force){if(!force&&card.matches(':hover'))return;card.classList.remove('is-shown');active=null;host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.remove('is-active');});}
+  function hideCard(force){if(!force&&(touch||card.matches(':hover')||card.contains(document.activeElement)))return;card.classList.remove('is-shown');active=null;host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.remove('is-active');});}
   function showCard(n){
     if(stage.classList.contains('is-intro'))return;
     clearTimeout(closeDelay);
     var item=host.querySelector('.tejido-stop[data-stop="'+n+'"]');if(!item)return;
     active=n;
     host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-active',Number(g.dataset.stop)===n);});
-    card.href='#parada-'+n;
+    card.href='#parada-'+n;card.dataset.destination=String(n);
     var img=card.querySelector('img');img.src=imgFor(n);img.alt='Imagen de archivo asociada a '+names[n-1];
     card.querySelector('strong').textContent=String(n).padStart(2,'0')+' · '+names[n-1];
     var sr=stage.getBoundingClientRect(),r=item.getBoundingClientRect();
@@ -86,7 +86,7 @@ function init(){
     card.style.top=Math.max(cardH+12,y-17)+'px';
     card.classList.add('is-shown');
   }
-  function gotoStop(n){var id='parada-'+n, target=document.getElementById(id);if(!target)return;window.location.hash=id;var button=target.querySelector('.parada-toggle');if(button&&button.getAttribute('aria-expanded')==='false')button.click();var details=target.querySelector('.parada-contenido > details');if(details)details.open=true;requestAnimationFrame(function(){target.scrollIntoView({block:'start',behavior:'auto'});});}
+  function gotoStop(n){var id='parada-'+n,target=document.getElementById(id);if(!target)return;clearSteps();reset();hideCard(true);window.location.hash=id;function reveal(){var panel=document.getElementById('paradas-contenido');if(panel)panel.hidden=false;var button=target.querySelector('.parada-toggle');if(button&&button.getAttribute('aria-expanded')==='false')button.click();var details=target.querySelector('details');if(details)details.open=true;target.scrollIntoView({block:'start',behavior:'auto'});}setTimeout(reveal,200);}
   host.querySelectorAll('.tejido-stop').forEach(function(el){
     var n=Number(el.dataset.stop);
     el.addEventListener('mouseenter',function(){if(!touch)showCard(n);});
@@ -94,12 +94,12 @@ function init(){
     el.addEventListener('mouseleave',function(){closeDelay=setTimeout(hideCard,260);});
     el.addEventListener('click',function(){
       if(stage.classList.contains('is-intro'))return;
-      if(active!==n){showCard(n);return;}
+      if(touch||active!==n){showCard(n);return;}
       gotoStop(n);
     });
     el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();gotoStop(n);}});
   });
-  card.addEventListener('click',function(e){if(active===null)return;e.preventDefault();gotoStop(active);});
+  card.addEventListener('click',function(e){var n=Number(card.dataset.destination);if(!n)return;e.preventDefault();clearTimeout(closeDelay);gotoStop(n);});
   card.addEventListener('mouseenter',function(){clearTimeout(closeDelay);});
   card.addEventListener('mouseleave',function(){closeDelay=setTimeout(hideCard,250);});
   host.querySelectorAll('[data-tejido-route]').forEach(function(btn){
@@ -117,6 +117,7 @@ function init(){
         detail.append(document.createTextNode('Paradas '+groups[selected][0]+'–'+groups[selected][groups[selected].length-1]+' · '));
         var a=document.createElement('a');a.href=destinations[selected];a.textContent='Ver el recorrido completo →';detail.append(a);
       }
+      host.querySelectorAll('.tejido-preview img').forEach(function(img,k){img.src=imgFor(groups[selected][k*2]);});
       if(btn.dataset.initializing!=='1')intro();
     });
   });
@@ -132,7 +133,7 @@ function init(){
     clearSteps();
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){reset();return;}
     hideCard(true);
-    stage.classList.remove('is-intro');void stage.offsetWidth;stage.classList.add('is-intro');
+    stage.classList.remove('is-intro');stage.querySelectorAll('[data-thread],.tejido-stop,.tejido-preview').forEach(function(el){el.style.animation='none';});void stage.offsetWidth;stage.querySelectorAll('[data-thread],.tejido-stop,.tejido-preview').forEach(function(el){el.style.animation='';});stage.classList.add('is-intro');
     msg.classList.remove('is-visible');
     steps.push(setTimeout(function(){msg.classList.add('is-visible');},3900));
     steps.push(setTimeout(function(){msg.classList.remove('is-visible');},5550));
