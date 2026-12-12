@@ -10,3 +10,5 @@ body #inicio .tejido-personaje-ficha a{display:block;color:#704581!important;pad
 @media(max-width:650px){body #inicio .tejido-personaje{width:24%;min-width:65px}body #inicio .tejido-personaje-ficha{width:35%;padding:5px 6px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){body #inicio .tejido-personaje,body #inicio .tejido-personaje-ficha{animation:none!important}}
 @media print{.tejido-personaje,.tejido-personaje-ficha{display:none!important}}
+body #inicio a.tejido-personaje{pointer-events:auto;cursor:pointer;width:clamp(65px,17%,185px)}
+body #inicio a.tejido-personaje-ficha{display:block;text-decoration:none;cursor:pointer}body #inicio a.tejido-personaje-ficha span{color:#704581;font-weight:700} @media(max-width:650px){body #inicio a.tejido-personaje{width:21%;min-width:60px}}
