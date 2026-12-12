@@ -79,3 +79,5 @@ body #inicio .tejido-map .tejido-thread{stroke-width:7;stroke-dasharray:4 3}
 body #inicio .tejido-routes{grid-template-columns:minmax(0,360px);justify-content:center}
 body #inicio .tejido-credit{font-size:11px}
 body #inicio .tejido-yarn{width:9%}
+
+body #inicio .tejido-routes{grid-template-columns:repeat(3,minmax(0,1fr))!important} body #inicio .tejido-stage.is-intro .tejido-thread:not(.is-on){opacity:0!important;animation:none!important} #recorrido .v57-links .segment{min-height:90px;justify-content:center;text-align:center} #recorrido .route-index{display:none!important}
