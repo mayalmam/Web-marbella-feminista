@@ -94,3 +94,6 @@ body #inicio .tejido-route[aria-pressed=true]{background:var(--route-ink)!import
 /* v60: mantener la tarjeta tocable en pantallas táctiles */
 body #inicio .tejido-photo.is-shown{pointer-events:auto!important;touch-action:manipulation;z-index:12}
 body #inicio .tejido-route{touch-action:manipulation}
+
+/* v63: mostrar primero el tejido sin marcadores, evitando el destello de la ruta terminada. */
+body #inicio .tejido-stage.is-awaiting-intro .tejido-stop,body #inicio .tejido-stage.is-awaiting-intro .tejido-thread{opacity:0!important;transition:none!important}

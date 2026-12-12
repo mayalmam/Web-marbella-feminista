@@ -140,7 +140,42 @@ function init(){
   refreshMarks();
   // Reproducir el recorrido 01 al cargar la portada, incluso en visitas repetidas.
   var hash=location.hash;
-  if(!hash||hash==='#inicio')intro();
+  if(!hash||hash==='#inicio'){
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduced){
+      stage.classList.add('is-awaiting-intro');
+      var observer=null, pending=true, frame=0, fallback=0;
+      function cancelInitial(){
+        if(!pending)return;
+        pending=false;
+        if(observer)observer.disconnect();
+        cancelAnimationFrame(frame);clearTimeout(fallback);
+        stage.classList.remove('is-awaiting-intro');
+      }
+      function startWhenVisible(){
+        if(!pending||document.hidden)return;
+        var r=stage.getBoundingClientRect();
+        if(r.width===0||r.height===0||r.top>=window.innerHeight||r.bottom<=0)return;
+        frame=requestAnimationFrame(function(){
+          if(!pending)return;
+          frame=requestAnimationFrame(function(){
+            if(!pending)return;
+            cancelInitial();intro();
+          });
+        });
+      }
+      if('IntersectionObserver' in window){
+        observer=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting&&e.intersectionRatio>=.25;}))startWhenVisible();},{threshold:.25});
+        observer.observe(stage);
+      }else{
+        window.addEventListener('scroll',startWhenVisible,{passive:true});
+        fallback=setTimeout(startWhenVisible,500);
+      }
+      document.addEventListener('visibilitychange',startWhenVisible);
+      host.querySelectorAll('[data-tejido-route],#tejido-replay,.tejido-stop').forEach(function(el){el.addEventListener('click',cancelInitial,true);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')cancelInitial();},true);});
+      window.addEventListener('hashchange',function(){if(location.hash&&location.hash!=='#inicio')cancelInitial();});
+    }
+  }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
