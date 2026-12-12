@@ -23,6 +23,7 @@ function init(){
   "Avenida del Mar – Parque de los Enamorados",
   "El Fuerte"
   ];
+  var relatosPorParada={"1":4,"2":1,"3":1,"4":2,"6":1,"7":2,"9":1,"11":1};
   var photos={};
   document.querySelectorAll('img[src*="fotosrevista/paradas/"]').forEach(function(img){
     var src=img.getAttribute('src')||"";
@@ -51,7 +52,7 @@ function init(){
       '<svg class="tejido-yarn" viewBox="0 0 120 115" aria-hidden="true"><defs><radialGradient id="tejido-ball-fill" cx=".28" cy=".2"><stop stop-color="#b98ac8"/><stop offset="1" stop-color="#68417a"/></radialGradient><clipPath id="tejido-ball-clip"><circle cx="47" cy="58" r="37"/></clipPath></defs><path d="M64 88Q93 105 111 75T119 46" fill="none" stroke="#88599a" stroke-width="4"/><circle cx="47" cy="58" r="37" fill="url(#tejido-ball-fill)"/><g clip-path="url(#tejido-ball-clip)" fill="none" stroke="#633477" stroke-width="2.7">'+
       [0,25,50,75,100,125,150].map(function(a){return '<ellipse cx="47" cy="58" rx="15" ry="38" transform="rotate('+a+' 47 58)"/>';}).join('')+
       '</g></svg>'+preview+
-      '<a href="#parada-1" class="tejido-photo" id="tejido-photo" aria-live="polite"><img src="" alt=""><strong></strong><span>Descubrir la historia →</span></a>'+
+      '<a href="#parada-1" class="tejido-photo" id="tejido-photo" aria-live="polite"><img src="" alt=""><strong></strong><small class="tejido-relatos-count"></small><span>Descubrir la historia →</span></a>'+
       '<div class="tejido-message" id="tejido-message">Ahora te toca a ti</div>'+
     '</div>'+
     '<div class="tejido-bottom"><p id="tejido-progress" aria-live="polite">Has tejido 0 de 5 historias.</p><button id="tejido-replay" type="button">↻ Ver presentación</button></div>'+
@@ -79,6 +80,7 @@ function init(){
     card.href='#parada-'+n;card.dataset.destination=String(n);
     var img=card.querySelector('img');img.src=imgFor(n);img.alt='Imagen de archivo asociada a '+names[n-1];
     card.querySelector('strong').textContent=String(n).padStart(2,'0')+' · '+names[n-1];
+    var total=relatosPorParada[n]||0;var count=card.querySelector('.tejido-relatos-count');count.textContent=total?total+(total===1?' relato por descubrir':' relatos por descubrir'):'';count.hidden=!total;
     var sr=stage.getBoundingClientRect(),r=item.getBoundingClientRect();
     var x=r.left+r.width/2-sr.left,y=r.top-sr.top;
     var cardW=card.offsetWidth||160,cardH=card.offsetHeight||160;

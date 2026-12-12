@@ -15,7 +15,13 @@
       "Y así hasta tres veces en las que, mirándose de pronto ambas a la cara y sintiendo las risitas de algo extraño, corrieron que se las pelaban hasta la plaza de los Naranjos en la",
       "que buscaron a los municipales. Yendo éstos a investigar, nada especial descubrieron. Y Dolores \"la del Niño Dios\" y su hermana nunca más se acercaron",
       "por la zona."
-    ]
+    ],
+    "link": {
+      "stop": 7,
+      "type": "Geográfica",
+      "reason": "El episodio se sitúa en la calle Soledad; Dolores vivía en calle Lobatas.",
+      "secondary": 2
+    }
   },
   {
     "id": 2,
@@ -36,7 +42,13 @@
       "A los pocos meses los conserjes hablaban de la presencia de una niña fantasma. Entonces, sí conté mi historia, pero quitando leña al asunto. Poco tiempo después, apareció en una portada de la revista Cilniana la fachada del Cortijo. Escaneé la imagen, porque veía personajes en el balcón de la sala del artesonado (ahora sala de consulta del Archivo), y apliqué un programa que desenfoca algo la trama mecánica para hacer la imagen más reconocible. Había una señora de oscuro con una niña en el balcón, pero no se parecía en nada a la otra niña. Lo cuento, por si a alguien le da por buscar un retrato del fantasma.",
       "Nunca más se me volvió a parecer la niña, creo que se habrá dado cuenta de que no creo en ella. Aunque tampoco sé por qué soy escéptico en este tema, ya que los conserjes se adelantaron a mi descripción coincidiendo en todo: una niña de unos siete años, delgada, de piel muy morena, de entrecejo seguido y gesto adusto. Bueno, pues nunca había yo relatado tanto sobre el tema. Un abrazo, y espero que te sirva». ",
       "¡Para colmo!, pensamos que algo debe de ocurrir cuando Paco no se queda nunca solo en el edificio. "
-    ]
+    ],
+    "link": {
+      "stop": 1,
+      "type": "Geográfica",
+      "reason": "El relato sitúa los testimonios en el Cortijo de Miraflores.",
+      "secondary": null
+    }
   },
   {
     "id": 3,
@@ -47,7 +59,13 @@
       "3 La dama del resplandor",
       "En 1915 ocurrió un hecho digno de memorar. Numerosos eran los cortijos que poblaban la sierra marbellí en estos tiempos. La eco- nomía de subsistencia, y el intercambio o venta de los excedentes, era la forma de vida de los habitantes que vivían diseminados los montes en cortijadas y lagares. Al pueblo se solía venir en fiestas determinadas o por motivos de salud, además de a por la compra de vituallas difíciles de generar en el ámbito familiar. Por ello, era norma muy extendida la figura de los recoberos o vendedores ambulantes. Una extraña pareja, la madre de Perico Chanete y su marido, solía vender ropa por los cortijos y huertas con una mula torda y unos hermosos serones de esparto. Cuando anochecía en medio del campo allí pernoctaban, pues sólo estas personas saben cuán difícil es caminar a oscuras por los montes. Así que, con un pequeño fuego unas mantas, que tan juiciosamente portaban, pasaban el tránsito hacia un nuevo día. ",
       "Cierta noche de invierno, cerca de la Venta los Pacos dispusieron su lecho. Cuál no sería su sorpresa cuando, a las pocas horas, un gran resplandor inundó el soto. Era de tal magnitud la intensidad de la luz, y tan grandioso el espectáculo que ante sus ojos acaeció, que, del espanto, la mujer feneció. Lo llamativo del caso es que, a la mañana siguiente, no se encontró rastro de fuego alguno y se comentó que lo más mágico de todo fue cuando alguien comentó que esa misma noche y en un lugar cercano, una bella señora, toda resplandeciente desplazaba, muy rápida pero suavemente, a dos metros de altura del suelo, dejando tras sí un rastro de luz de enorme ceguera. Su bisnieta política me lo contó y así os lo cuento yo."
-    ]
+    ],
+    "link": {
+      "stop": 1,
+      "type": "Temática",
+      "reason": "Vida rural y comercio ambulante; el episodio se sitúa cerca de la Venta los Pacos, no en el Cortijo.",
+      "secondary": null
+    }
   },
   {
     "id": 4,
@@ -69,7 +87,13 @@
       "-Tilín tilón... que voy por el tercer escalón....",
       "Y así hasta llegar a los pies de la cama, en los que el pavor hacía taparse la cabeza e inmovilizarse como forma de defensa infantil ante el miedo. Muchos adultos, Josemi y Santi por ejemplo, aún sienten repelús cuando se menciona el nombre de Mariquita la Alta y, sobre todo, si se recita:",
       "-Asadura, dura, dura,... la que se le robó a Mariquita la Alta de la sepultura."
-    ]
+    ],
+    "link": {
+      "stop": 7,
+      "type": "Temática",
+      "reason": "Tradición oral y memoria popular; no se identifica una ubicación concreta.",
+      "secondary": null
+    }
   },
   {
     "id": 5,
@@ -95,7 +119,13 @@
       "No obstante, contactamos con personal especializado en dichos temas, entre ellos una señora relacionada con cierta universidad del norte de España y tenemos pendiente una cuenta con cierta chiquilla que allí aparece, a unos sí y a otros no, y cuya descripción se corres-ponde con la de una pequeña niña, muy triste y dolorida, vestida con algo parecido a un antiguo traje de primera comunión, cuyo rostro no deja ver y con una melena negra, ligeramente ondulada, que descansa sobre sus hombros. Pide ayuda y no sabemos para qué ni cómo dársela. Los técnicos consultados nos han dicho que, si la volvemos a ver, nunca le digamos que está muerta, pues estos personajes creen estar vivos y vivir allí.",
       "He decidido sólo comentar esto con personas que hayan expe- rimentado algo parecido, pues de insistir en hacerlo público úni- camente sirve de mofa y cachondeo, y algún día me voy a agarrar con alguien.",
       "El que esto suscribe se limita a escribir lo que le han contado, pero la verdad es que he constatado con varias personas lo ocurrido y todas y cada una de las versiones han coincidido en un 99 %, con todos y cada uno de los detalles. A partir de ese día, he comentado el fenómeno entre algunos colegas y ha vuelto a servir de burla y escarnio, pero la verdad es que hay personas que no aparecen solas por el cortijo ni muertas."
-    ]
+    ],
+    "link": {
+      "stop": 1,
+      "type": "Geográfica",
+      "reason": "El relato sitúa el episodio en el Cortijo de Miraflores.",
+      "secondary": null
+    }
   },
   {
     "id": 6,
@@ -116,7 +146,13 @@
       "Más tarde nos indicó que dicho infante era muy travieso y que llevaba muchísimo tiempo jugando en dicho granero. Igualmente, al principio no lograba ver niña alguna, en cambio veía a la madre, continuamente nos increpaba para que nos toda enlutada, que fuéramos de allí.",
       "A la hora aproximadamente de recorrer aquellos solitarios lugares, avistó a la pequeña, la que, según ella, tímidamente se asomaba por las puertas de alguna de las numerosas dependencias. La describió como una chica de entre diez a doce años, cuyo vestido decía ser de un blanco roto impoluto, de pelo moreno y tez clara, con una  amplia melena que descansa ligeramente sobre sus hombros.",
       "Lo más curioso de todo fue, según nuestra médium, el hecho de que todo el local \"pedía\" agua con una gran vehemencia, tanto los supuestos espíritus como el inmueble en sí. Esa fue, a mi juicio, la más interesante aportación, junto con el hecho de haber logrado identificar la existencia de toda una familia. Todo ello lo explicaba nuestra atenta espiritista como fruto de un antiquísimo incendio que allí debió producirse y por cuya causa vagan errantes estos entes que yo no he logrado percibir."
-    ]
+    ],
+    "link": {
+      "stop": 1,
+      "type": "Geográfica",
+      "reason": "La visita narrada tiene lugar en el Cortijo de Miraflores.",
+      "secondary": null
+    }
   },
   {
     "id": 7,
@@ -126,7 +162,13 @@
     "paragraphs": [
       "7 La Relojera",
       "Siempre ha habido mujeres adelantadas a su época. Muchas de ellas fueron pioneras en pequeñas conquistas en una sociedad dominada por los hombres. La mayoría de ellas fueron escritoras o políticas; pero muchas otras introdujeron conductas en la vida cotidiana, que no eran muy bien aceptadas en su época, y que supusieron pequeños logros en la conquista de la igualdad de derechos. Este fue el caso de \"La Relojera\". Mujer muy endeble y bastante morena de piel y pelo. Los hombres de aquellos tiempos, debido al miedo que sentían por su desafiante conducta, la definían como \"un bicho\". Tenía tres grandes aficiones que se conocieran. La pri- mera de ella era su gran interés por el mundo del toreo; pues sabía de toros más que ninguna otra persona de Marbella. La segunda consistía en la pericia que poseía, por la que se le puso el apodo, en el manejo y arreglo de todo tipo de relojes. Y la tercera, y última, consistía en el hecho siendo mujer y muy mayor, montara en bicicleta perfectamente, pues vivía en Las Chapas en una choza y a diario se desplazaba a Marbella, en ocasiones varias veces, para conseguir el sustento con una reparación o venta de oro y, sobre todo, para poder relacionarse con el mundanal ruido."
-    ]
+    ],
+    "link": {
+      "stop": 2,
+      "type": "Temática",
+      "reason": "Trabajo, autonomía y oficios; vivía en Las Chapas.",
+      "secondary": null
+    }
   },
   {
     "id": 8,
@@ -138,7 +180,13 @@
       "Mujer singular ésta, que pasó de maestra de miga a acuerdo con las proporciones de su casa, era baja e irrisoria, dicen gatos, en una pequeñísima casa de suelo empedrado. Su estatura, de que no llegaba a metro y medio. Para colmo de males terminó sus días bastante cegata. Muchos niños y niñas de Marbella, portando su sillita debajo del brazo, iban a su escuela de miga. Las migas fueron, hasta bien entrada la segunda mitad del siglo XX, escuelas para mujeres. El término deriva de amigas, que por corrupción apa- rece con frecuencia escrito como \"miga\". Estas instituciones solian ser invisibles en los censos y en los informes oficiales, pues para éstos no existían debido a que no estaban regentadas por docentes titulados y, además, no estaban subvencionadas por las distintas administraciones; por ello, no necesitaban edificios con caracterís- ticas especiales pues simplemente, en cualquier habitáculo, podían recogerse a las pequeñas en edad infantil para entretenerlas y, en la medida de lo posible, iniciarlas en prelectura y preescritura. Conel tiempo llegaron a ser escuelas infantiles o parvularios cuyas propie tarias recibían, en sus propias casas, a niños y niñas de los vecinos a las que enseñaban instrumentos rudimentarios de hogar y cultura. Posteriormente, regentadas por las mismas señoras, evolucionaron a una especie de guardería o escuelas de párvulos, ya mixtas. Dona Juanita era maestra de miga, y a ella acudió nuestra amiga Ana. Con la senectud, esta menuda mujer conocida por Juanita Pipí, perdió la cordura obsesionándose con una serie de fijaciones, cuyas causas desconocemos, pero que parecían tener cierto contenido social. Una de ellas, la más conocida, era la de perseguir a los niños; y otra mucho más peligrosa, consistía en maldecir a Monseñor Rodrigo Por ello, gritaba contra él, amenazando, en ocasiones con una maja de almirez cual mágica espada, todo tipo de malsonantes palabras que, a veces, iban acompañadas de la característica frase:",
       "-¡Te voy a matar con un martillo!",
       "Lógicamente, el poder malsano la quitó de en medio, y no se recuerda si fue recluida en un manicomio o ingresada en el Hospitallio Valga su recuerdo como testimonio de los centenares de mujeres que simplemente fueron marginadas y apartadas por el sistema."
-    ]
+    ],
+    "link": {
+      "stop": 11,
+      "type": "Temática",
+      "reason": "Educación y escuelas de miga; no se identifica su escuela en esta parada.",
+      "secondary": null
+    }
   },
   {
     "id": 9,
@@ -153,7 +201,13 @@
       "Se hacía acompañar de un pequeño perro que atendía por Kety y al que solía pasear por calle Trinidad. Sus ojos legañosos y des-piertos se irritaban con mucha frecuencia por los malsanos juegos y persecuciones a los que se veía sometida por la chiquillería marbellí, que junto al acoso le solía gritar:",
       "-¡Teresita, pon el paraguas!",
       "Teresita, al escuchar esta llamada, ponía la sombrilla bocabajo cuantas veces fuera requerida. Igualmente, al pasar por las puertas de las tiendas o de los bares, y con el único interés de poder recoger las menudas monedas que le arrojaban, solía invertir el paraguas para hacerlo mejor. En aquellos tiempos, entonces más míseros que éstos, los parroquianos eran más generosos que ahora y ello le permitía que, al cabo del día, la señora juntara lo suficiente subsistir. Con el tiempo, y para que nadie dude de sus intenciones, aprendió a arreglar las varillas de los paraguas y complementaba paragüera. su medio salario caritativo con pingües ingresos en concepto de"
-    ]
+    ],
+    "link": {
+      "stop": 9,
+      "type": "Geográfica",
+      "reason": "Vivía frente a la iglesia de la Encarnación y paseaba por calle Trinidad.",
+      "secondary": 8
+    }
   },
   {
     "id": 10,
@@ -163,7 +217,13 @@
     "paragraphs": [
       "10 Mariquita Roja",
       "Actualmente Marbella es una ciudad cosmopolita y multirracial, pero a finales del siglo XIX eran poquísimas, por no decir ninguna, las personas de piel negra que por aquí se habían visto o habían vivido. Resulta que en una de las muchas cuevas existentes en las cercanías del actual polideportivo Paco Cantos, habitaba una señora indigente, que en lugar de zapatos llevaba unos trapos liados en los pies, su forma de vida tan huraña y marginal provocaba miedo entre los acomodados y en la chiquillería. Era conocida por Mariquita Roja; de ella se sabe muy poco, y de ella nos hubiéramos sará a la Historia. Ocurrió que el viejo General Chinchilla trajo de olvidado, si no fuera porque le aconteció un hecho con el que pa- allende los mares, en calidad de mayordomo o mozo de servicio, un \"esclavón\" negro, fuerte y alto, que creemos atendía por el nombre de Rafael. Dicho hombre acabó manteniendo relaciones amorosas con nuestra Mariquita, cuya labor mas reconocida era de pedir con un viejo canasto de vareta. Lógicamente, como consecuencia de este noviazgo, ésta quedó en cinta. Fruto de esa unión, nació un vastago que a todas luces y con gran evidencia, la paternidad se le achacó a nuestro querido cubano. Al parecer, el niño fue, como tantos otros, depositado en el torno de la inclusa de nuestra villa. El motivo de este recuerdo, hacia tan humildes personas, no es otro que el nom-bre que las monjas le pusieron al mestizo: Juan de Dios Romanones Maura. La verdad es que, al no saber con certeza quienes eran los padres, le pusieron por apellidos los de dos famosos políticos de la época. Pero la historia no acaba aquí. Juan de Dios vivió muchos años en Marbella y tuvo hijos con la particularidad de que ninguno tuvo rasgos negroides. Pero las sorpresas que nos da la vida, hizo que, años después, uno de sus vástagos se casó con una señora de Tarifa con la que tuvo un hijo que nació con la piel negra. Ni que decir tiene, la que se lió con tal fenómeno pues la vecindad achacaba el fenómeno a relaciones extramatrimoniales de la esposa a la que acusaban de \"palicona\", que así es como se dominaba en Marbella a las mujeres algo promiscuas. En cualquier caso, el conocimiento de la época ignoraba que estos hechos pueden ocurrir con bastante frecuencia. Valga también nuestro recuerdo para ella por la vida tan dura y solitaria que le tocó vivir."
-    ]
+    ],
+    "link": {
+      "stop": 6,
+      "type": "Temática",
+      "reason": "Exclusión y asistencia; vivía cerca del actual polideportivo Paco Cantos y el relato menciona la inclusa.",
+      "secondary": null
+    }
   },
   {
     "id": 11,
@@ -175,7 +235,13 @@
       "Dentro del repertorio de personajes mágicos, extravagantes, in- digentes, indiscretos y marginados, hemos considerado interesante presentar tres anécdotas curiosas pertenecientes a mujeres de la Marbella del siglo XIX. El presente relato resalta y confirma cómo las mujeres, a lo largo de la Historia, han sido personas doblemente postergadas y privadas de los derechos más elementales. Todo em- pieza cuando el cuatro de agosto de mil ochocientos veintiuno, se presenta ante el primer alcalde constitucional de nuestra villa, don Cristóbal Villalobos, el que dice ser Juan Bautista Baeza acompañado de su hombre bueno, don Diego Merino, convocando a un juicio de conciliación a Ana Lorenzo, también acompañada por su hombre bueno, don Fernando Romero. El primero afirmaba \"que habiéndose comprometido para casarse con la referida Ana en razón a vivir juntos, y habiéndose disgustado por haberle otro tunante, trató el que habla de recoger la llave del arca en la que se hallaba algunas prendas que le había comprado a la Ana\". Lógicamente, quería que le restituyese todas las prendas. A ello, le respondió Ana que \"es cierto que tenía dada la palabra de casamiento al Baeza y en razón y en atención a que le habla tenía su baúl roto la entregó y la metió en el arca del Baeza cuya llave estaba en su poder y en virtud del disgusto sacó las prendas de su uso en las cuales había algunas que el Bautista le había regalado, siendo partes de ellas una basquiña (saya o falda) y una mantilla de largo, las que habiéndolas usado ha adquirido el caso de propiedad\". Y el Sr. Baeza solicitó prendas quedaran depositadas en casa del Sr. Párroco, hasta ver si había matrimonio. Accediendo el alcalde a ello.",
       "También, el día 1 de octubre del mismo año, ante la misma potestad, se presenta el señor Miguel Zapata, vecino de Marbella, acompañado de su hombre bueno don Antonio de Ruedas, nom- brando a juicio de conciliación a su mujer doña Joaquina Cano, que asimismo traía a su hombre bueno don José Zamora, Sobre que \"ha- biéndose avecindado en esta ciudad, previno a la otra su mujer, que para que tuvieran su matrimonio debidamente, solamente debería oir misa y no había de salir a la calle para otra cosa había obedecido, y sí por el contrario, la había visto repetidas veces hablar con un hombre, motivo por el cual ha hecho sospechar le falta a la fidelidad debida y asimismo se teme que le quiten la vida alguna, y no lo porque se opone al desorden que nota\". Dona Joaquina le respondió, argumentando ante la autoridad, que \"todas las sospechas marido tiene de ella son infundadas por cuanto ha enfermado de celos y cualquier sombra le parece un hombre que le quiere matar\". Y habiendo expuesto los hombres buenos sus razones para a el alcalde dictamina la orden de separación. Lógicamente el acta la firman todos los hombres y no la mujer porque no sabe escribir. En mil ochocientos veintidós, ante Francisco Granados, se con- voca juicio de conciliación a don Juan de la Peña, con su hombre bueno Felipe Pastor, a instancia de Antonia Penacho que expresaba “que habiendo tenido una incomodidad con el referido su marido, para evitar mayores daños se expatrió de esta ciudad y se avecindó en Algeciras, en donde ha estado sirviendo y aun pidiendo limos- na para mantenerse, de cuya conducta podrá informar la Justicia de aquella ciudad\". A los seis años, la señora volvió y después de pasar la primera noche en su casa, al día siguiente se presentó ante las autoridades pidiendo conciliación pues \"habiendo salido a oír misa, a su instancia, cuando regresé a casa me hallé con la puerta cerrada, y en más de treinta horas que pasaron no lo he vuelto a ver ni en su casa ni en otra parte por más diligencias que he practicado y solicito los motivos que tenga para hacer esta acción tan ajena de todo hombre de obligaciones\". Cuando Juan de la Peña oye lo que su mujer ha manifestado, le respondió \"que está pronto a recibirla en su casa y hacer vida marital, como manda nuestra Santa Madre de la Iglesia, con la condición de que hasta que se desengañe de su conducta no quiere que quede sola en la casa cuando él no esté o tenga que salir en atención a tener sospechas de que cuando vivie- ron juntos le disipó algunos intereses\". Y la pobre de la Antonia estaba de acuerdo con él, que aceptaba la condición manifestó que y que pronto se convencería de que ella es honrada.",
       "María Guerra, vecina de Marbella, consiguió en un juicio de conciliación anterior la separación temporal de su marido Claudio Montoro, también avecindado en nuestra ciudad. El siete de di- ciembre de mil ochocientos veintiuno manifestó el hombre, ante el \"creído en que dentro de pocos días volvería a reunirse su matrimonio, y habiendo pasado el tiempo que se manifiesta y no habiéndose verificado la reunión que desea nueva instancia para conseguirlo y que si alguna cosa la ha ofendido le pide perdón\". La mujer que debió estar bastante harta de las triquiñuelas y de soportarlo, manifestó ante la autoridad competente que \"de ninguna manera se une a su marido y que si la estrechan a ello antes que se verifique, se dará muerte y que para conseguir su intento viene prevenida con una navaja\". Como no llegaron a ningún acuerdo, se decretó que ejercieran sus derechos donde correspondiera."
-    ]
+    ],
+    "link": {
+      "stop": 4,
+      "type": "Institucional",
+      "reason": "Derechos de las mujeres y juicios de conciliación ante la autoridad municipal.",
+      "secondary": null
+    }
   },
   {
     "id": 12,
@@ -211,7 +277,13 @@
       " tenerse que alimentar!",
       " Los ricos de los pobres ",
       "cada vez se alejan más."
-    ]
+    ],
+    "link": {
+      "stop": 3,
+      "type": "Temática",
+      "reason": "Venta de claveles y memoria del mercado; vivía en calle San Francisco.",
+      "secondary": null
+    }
   },
   {
     "id": 13,
@@ -224,6 +296,12 @@
       "Algunos suponían que la raptada fue llevada a un convento, ya que deseaba ser monja, y otros opinaban que se trataba de una intriga legal. La citada señorita pertenecía a una familia muy cono- cida en Marbella, ciudad en la que su padre había sido alcalde. Se hacían muchos comentarios sobre la resolución de la audiencia que había motivado el viaje de los magistrados requeridos.",
       "La misma noticia apareció en La Unión Mercantil en noviembre del mismo año.",
       "Los marbellís quedaron atónitos cuando, en septiembre, una joven de 14 años fue raptada. La villa quedó conmocionada y trau-matizada. El suceso, cuyo conocimiento colabora en una mayor comprensión de la mentalidad de los habitantes de esta ciudad, posee relevancia al ser, la chica secuestrada, la hija del primer Te- niente de Alcalde, Amador Belón; y por ser, el principal encausado, el juez de instrucción de la ciudad."
-    ]
+    ],
+    "link": {
+      "stop": 4,
+      "type": "Institucional",
+      "reason": "Justicia y poder local; el texto no sitúa el rapto en esta plaza.",
+      "secondary": null
+    }
   }
 ]
