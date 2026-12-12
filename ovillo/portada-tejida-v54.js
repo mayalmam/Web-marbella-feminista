@@ -48,7 +48,7 @@ function init(){
       '<svg class="tejido-map" viewBox="0 0 1664 917" preserveAspectRatio="xMidYMid meet" aria-label="Detalle del plano ilustrado de Marbella con sus cinco paradas" role="group">'+
       '<image class="tejido-base" href="ovillo/mapa-ganchillo-v55.webp" x="0" y="0" width="1664" height="917"/>'+
       
-      lines+nodes+'</svg>'+
+      lines+nodes+'<path class="tejido-callout" fill="none" stroke-width="5" stroke-linecap="round" visibility="hidden" pointer-events="none"/></svg>'+
       '<svg class="tejido-yarn" viewBox="0 0 120 115" aria-hidden="true"><defs><radialGradient id="tejido-ball-fill" cx=".28" cy=".2"><stop stop-color="#b98ac8"/><stop offset="1" stop-color="#68417a"/></radialGradient><clipPath id="tejido-ball-clip"><circle cx="47" cy="58" r="37"/></clipPath></defs><path d="M64 88Q93 105 111 75T119 46" fill="none" stroke="#88599a" stroke-width="4"/><circle cx="47" cy="58" r="37" fill="url(#tejido-ball-fill)"/><g clip-path="url(#tejido-ball-clip)" fill="none" stroke="#633477" stroke-width="2.7">'+
       [0,25,50,75,100,125,150].map(function(a){return '<ellipse cx="47" cy="58" rx="15" ry="38" transform="rotate('+a+' 47 58)"/>';}).join('')+
       '</g></svg>'+preview+
@@ -62,7 +62,7 @@ function init(){
     '<p class="tejido-route-detail" id="tejido-route-detail">Elige un recorrido o descubre cualquiera de las 5 paradas directamente en el mapa.</p>'+
     '<p class="tejido-credit">Mapa artístico de Marbella · Posiciones ilustrativas, no apto para orientación</p>';
   var stage=host.querySelector('#tejido-stage'),card=host.querySelector('#tejido-photo'),msg=host.querySelector('#tejido-message');
-  var figura=stage.querySelector('.tejido-personaje'),ficha=stage.querySelector('.tejido-personaje-ficha');function hidePersonaje(){figura.hidden=true;ficha.hidden=true;}function showPersonaje(item){var sr=stage.getBoundingClientRect(),r=item.getBoundingClientRect(),x=r.left+r.width/2-sr.left,y=r.top+r.height/2-sr.top;figura.style.left=(x-sr.width*.055)+'px';figura.style.top=y+'px';ficha.style.left=Math.max(8,Math.min(sr.width-8,x))+'px';figura.hidden=false;ficha.hidden=false;var fw=ficha.offsetWidth,fh=ficha.offsetHeight;ficha.style.left=Math.max(4,Math.min(sr.width-fw-4,x+Math.min(sr.width*.13,115)))+'px';ficha.style.top=Math.max(4,Math.min(sr.height-fh-4,y-fh-8))+'px';}ficha.addEventListener('click',function(e){e.preventDefault();gotoStop(9);});var progress=host.querySelector('#tejido-progress'),detail=host.querySelector('#tejido-route-detail'),selected=0,active=null,closeDelay=0,steps=[];
+  var figura=stage.querySelector('.tejido-personaje'),ficha=stage.querySelector('.tejido-personaje-ficha');var callout=stage.querySelector('.tejido-callout');function hideLine(){callout.setAttribute('visibility','hidden');}function placeSide(el,item){var sr=stage.getBoundingClientRect(),r=item.getBoundingClientRect(),x=r.left+r.width/2-sr.left,y=r.top+r.height/2-sr.top,w=el.offsetWidth,h=el.offsetHeight,right=x<sr.width/2,left=right?sr.width-w-5:5,top=Math.max(5,Math.min(sr.height-h-5,y-h/2));el.style.transform='none';el.style.left=left+'px';el.style.top=top+'px';var end=right?left:left+w,ey=top+h/2,k=1664/sr.width;callout.setAttribute('d','M'+x*k+' '+y*k+' C'+((x+end)/2)*k+' '+y*k+' '+((x+end)/2)*k+' '+ey*k+' '+end*k+' '+ey*k);callout.setAttribute('stroke',['#805297','#536744','#527e91'][selected]);callout.setAttribute('visibility','visible');}function hidePersonaje(){hideLine();figura.hidden=true;ficha.hidden=true;}function showPersonaje(item){var sr=stage.getBoundingClientRect(),r=item.getBoundingClientRect(),x=r.left+r.width/2-sr.left,y=r.top+r.height/2-sr.top;figura.style.left=(x+(x<sr.width/2?-1:1)*sr.width*.09)+'px';figura.style.top=y+'px';ficha.style.left=Math.max(8,Math.min(sr.width-8,x))+'px';figura.hidden=false;ficha.hidden=false;var fw=ficha.offsetWidth,fh=ficha.offsetHeight;ficha.style.left=Math.max(4,Math.min(sr.width-fw-4,x+Math.min(sr.width*.13,115)))+'px';ficha.style.top=Math.max(4,Math.min(sr.height-fh-4,y-fh-8))+'px';}ficha.addEventListener('click',function(e){e.preventDefault();gotoStop(9);});var progress=host.querySelector('#tejido-progress'),detail=host.querySelector('#tejido-route-detail'),selected=0,active=null,closeDelay=0,steps=[];
   var touch=!!(navigator.maxTouchPoints>0||(window.matchMedia&&window.matchMedia('(any-pointer: coarse)').matches));
   function refreshMarks(){
     var marks=[];
@@ -77,7 +77,7 @@ function init(){
     var item=host.querySelector('.tejido-stop[data-stop="'+n+'"]');if(!item)return;
     active=n;
     host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-active',Number(g.dataset.stop)===n);});
-    hidePersonaje();if(n===9){card.classList.remove('is-shown');showPersonaje(item);return;}card.href='#parada-'+n;card.dataset.destination=String(n);
+    hidePersonaje();if(n===9){card.classList.remove('is-shown');showPersonaje(item);placeSide(ficha,item);return;}card.href='#parada-'+n;card.dataset.destination=String(n);
     var img=card.querySelector('img');img.src=imgFor(n);img.alt='Imagen de archivo asociada a '+names[n-1];
     card.querySelector('strong').textContent=String(n).padStart(2,'0')+' · '+names[n-1];
     var total=relatosPorParada[n]||0;var count=card.querySelector('.tejido-relatos-count');count.textContent=total?total+(total===1?' relato por descubrir':' relatos por descubrir'):'';count.hidden=!total;
@@ -86,7 +86,7 @@ function init(){
     var cardW=card.offsetWidth||160,cardH=card.offsetHeight||160;
     card.style.left=Math.max(cardW/2+12,Math.min(sr.width-cardW/2-12,x))+'px';
     card.style.top=Math.max(cardH+12,y-17)+'px';
-    card.classList.add('is-shown');
+    card.classList.add('is-shown');placeSide(card,item);
   }
   function gotoStop(n){var id='parada-'+n,target=document.getElementById(id);if(!target)return;clearSteps();reset();hideCard(true);window.location.hash=id;function reveal(){var panel=document.getElementById('paradas-contenido');if(panel)panel.hidden=false;var button=target.querySelector('.parada-toggle');if(button&&button.getAttribute('aria-expanded')==='false')button.click();var details=target.querySelector('details');if(details)details.open=true;target.scrollIntoView({block:'start',behavior:'auto'});}setTimeout(reveal,200);}
   host.querySelectorAll('.tejido-stop').forEach(function(el){
