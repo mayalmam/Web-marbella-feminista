@@ -81,3 +81,12 @@ body #inicio .tejido-credit{font-size:11px}
 body #inicio .tejido-yarn{width:9%}
 
 body #inicio .tejido-routes{grid-template-columns:repeat(3,minmax(0,1fr))!important} body #inicio .tejido-stage.is-intro .tejido-thread:not(.is-on){opacity:0!important;animation:none!important} #recorrido .v57-links .segment{min-height:90px;justify-content:center;text-align:center} #recorrido .route-index{display:none!important}
+
+/* v58: tres tonos independientes, incluso al seleccionar */
+#inicio .municipal-home-actions{display:none!important}
+body #inicio .tejido-route:nth-child(1){--route-bg:#ead9ef;--route-ink:#69417e;--route-edge:#b998c8}
+body #inicio .tejido-route:nth-child(2){--route-bg:#e5ebd2;--route-ink:#526c3b;--route-edge:#a5b784}
+body #inicio .tejido-route:nth-child(3){--route-bg:#dcebf0;--route-ink:#365e70;--route-edge:#91b6c5}
+body #inicio .tejido-route{background:var(--route-bg)!important;color:var(--route-ink)!important;border-color:var(--route-edge)!important}
+body #inicio .tejido-route[aria-pressed=true]{background:var(--route-ink)!important;color:white!important;border-color:var(--route-ink)!important}
+#recorrido .v57-links .segment:nth-child(3){background:#dcebf0!important;border-color:#91b6c5!important}
