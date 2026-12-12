@@ -132,16 +132,15 @@ function init(){
     steps.push(setTimeout(function(){msg.classList.add('is-visible');},3900));
     steps.push(setTimeout(function(){msg.classList.remove('is-visible');},5550));
     steps.push(setTimeout(reset,6150));
-    try{localStorage.setItem('marbella-ovillo-intro-v55','1');}catch(e){}
   }
   host.querySelector('#tejido-replay').addEventListener('click',intro);
   window.addEventListener('storage',refreshMarks);
   document.addEventListener('toggle',function(e){if(e.target&&e.target.matches&&e.target.matches('article.stop details'))setTimeout(refreshMarks,100);},true);
   var initial=host.querySelector('[data-tejido-route="0"]');initial.dataset.initializing='1';initial.click();delete initial.dataset.initializing;
   refreshMarks();
-  var hasSeen=false;
-  try{hasSeen=localStorage.getItem('marbella-ovillo-intro-v55')==='1';}catch(e){}
-  if(!hasSeen)intro();
+  // Reproducir el recorrido 01 al cargar la portada, incluso en visitas repetidas.
+  var hash=location.hash;
+  if(!hash||hash==='#inicio')intro();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
