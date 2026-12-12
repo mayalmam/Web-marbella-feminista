@@ -18,3 +18,6 @@ body #inicio .tejido-stage .tejido-photo,body #inicio .tejido-stage .tejido-pers
 body #inicio .tejido-retrato-provisional{display:block;width:100%;height:auto;max-height:120px;object-fit:contain;border-radius:12px}body #inicio .tejido-retrato-provisional[hidden]{display:none!important}
 
 body #inicio a.tejido-personaje.is-provisional{width:clamp(48px,15%,125px);min-width:0}body #inicio .tejido-retrato-provisional{max-height:none;aspect-ratio:1;object-fit:contain} @media(max-width:650px){body #inicio a.tejido-personaje.is-provisional{width:18%}}
+
+/* v76: Teresita anclada al borde derecho, fuera del trazado central */
+body #inicio a.tejido-personaje:not(.is-provisional){left:auto!important;right:3%!important;top:24%!important;transform:none!important;animation:tejido-lateral-in .55s ease-out both;width:clamp(60px,19%,185px)}@keyframes tejido-lateral-in{from{opacity:0}to{opacity:1}}
