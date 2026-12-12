@@ -7,7 +7,7 @@ function init(){
   var host=document.querySelector('#inicio .ovillo-intro');
   if(!host||host.dataset.tejidoReady)return;
   host.dataset.tejidoReady="1";
-  var pts=[[610,220],[760,400],[695,510],[755,540],[815,565]];
+  var pts=[[610,220],[760,400],[695,510],[755,540],[815,565],[850,650],[910,580],[960,520],[900,510],[1010,490],[780,670],[730,740],[865,745]];
   var names=[
   "Cortijo de Miraflores – El Trapiche",
   "Calle Ancha – Plaza del Santo Cristo – Calle Lobatas",
@@ -29,8 +29,8 @@ function init(){
     var m=src.match(/\/paradas\/(0[1-9]|1[0-3])(?:%20|\s)/);
     if(m&&!photos[Number(m[1])])photos[Number(m[1])]=src;
   });
-  var groups=[[1,2,3,4,5]];
-  var labels=["Del Cortijo al centro histórico"];
+  var groups=[[1,2,3,4,5],[5,6,7,8,9],[9,10,11,12,13]];
+  var labels=["Del Cortijo al centro histórico","Agua, cuidados y memoria social","De la plaza al mar"];
   var destinations=["#ruta-uno","#mapa-agua","#ruta-tres"];
   var thumbFallback='imagenes/mapa_marbella.png';
   function imgFor(n){return photos[n]||thumbFallback;}
@@ -55,19 +55,19 @@ function init(){
       '<div class="tejido-message" id="tejido-message">Ahora te toca a ti</div>'+
     '</div>'+
     '<div class="tejido-bottom"><p id="tejido-progress" aria-live="polite">Has tejido 0 de 5 historias.</p><button id="tejido-replay" type="button">↻ Ver presentación</button></div>'+
-    '<div class="tejido-routes" role="group" aria-label="Un recorrido para explorar Marbella">'+
+    '<div class="tejido-routes" role="group" aria-label="Tres recorridos para explorar Marbella">'+
       labels.map(function(t,i){return '<button type="button" class="tejido-route" data-tejido-route="'+i+'" aria-pressed="false"><span>Recorrido 0'+(i+1)+'</span><small>'+esc(t)+'</small></button>';}).join('')+
     '</div>'+
     '<p class="tejido-route-detail" id="tejido-route-detail">Elige un recorrido o descubre cualquiera de las 5 paradas directamente en el mapa.</p>'+
     '<p class="tejido-credit">Mapa artístico de Marbella · Posiciones ilustrativas, no apto para orientación</p>';
   var stage=host.querySelector('#tejido-stage'),card=host.querySelector('#tejido-photo'),msg=host.querySelector('#tejido-message');
-  var progress=host.querySelector('#tejido-progress'),detail=host.querySelector('#tejido-route-detail'),selected=null,active=null,closeDelay=0,steps=[];
+  var progress=host.querySelector('#tejido-progress'),detail=host.querySelector('#tejido-route-detail'),selected=0,active=null,closeDelay=0,steps=[];
   var touch=window.matchMedia&&window.matchMedia('(hover: none)').matches;
   function refreshMarks(){
     var marks=[];
-    try{var saved=JSON.parse(localStorage.getItem('marbella-diversa-pasaporte-v1')||'[]');if(Array.isArray(saved))marks=saved.filter(function(n){return Number.isInteger(n)&&n>=1&&n<=5;});}catch(e){}
+    try{var saved=JSON.parse(localStorage.getItem('marbella-diversa-pasaporte-v1')||'[]');if(Array.isArray(saved))marks=saved.filter(function(n){return Number.isInteger(n)&&n>=1&&n<=13;});}catch(e){}
     host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-discovered',marks.indexOf(Number(g.dataset.stop))>=0);});
-    progress.textContent='Has tejido '+marks.length+' de 5 historias'+(marks.length===5?' · ¡Marbella está completa!':'.');
+    marks=marks.filter(function(n){return groups[selected].includes(n);}); progress.textContent='Has tejido '+marks.length+' de 5 historias'+(marks.length===5?' · ¡Recorrido completo!':'.');
   }
   function hideCard(){if(card.matches(':hover'))return;card.classList.remove('is-shown');active=null;host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.remove('is-active');});}
   function showCard(n){
@@ -76,7 +76,7 @@ function init(){
     var item=host.querySelector('.tejido-stop[data-stop="'+n+'"]');if(!item)return;
     active=n;
     host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-active',Number(g.dataset.stop)===n);});
-    card.href='#ruta-uno-parada-'+n;
+    card.href=destinations[selected]+'-parada-'+n;
     var img=card.querySelector('img');img.src=imgFor(n);img.alt='Imagen de archivo asociada a '+names[n-1];
     card.querySelector('strong').textContent=String(n).padStart(2,'0')+' · '+names[n-1];
     var sr=stage.getBoundingClientRect(),r=item.getBoundingClientRect();
@@ -86,7 +86,7 @@ function init(){
     card.style.top=Math.max(cardH+12,y-17)+'px';
     card.classList.add('is-shown');
   }
-  function gotoStop(n){window.location.hash='ruta-uno-parada-'+n;}
+  function gotoStop(n){window.location.hash=destinations[selected].slice(1)+'-parada-'+n;}
   host.querySelectorAll('.tejido-stop').forEach(function(el){
     var n=Number(el.dataset.stop);
     el.addEventListener('mouseenter',function(){if(!touch)showCard(n);});
@@ -104,11 +104,11 @@ function init(){
   host.querySelectorAll('[data-tejido-route]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var i=Number(btn.dataset.tejidoRoute);
-      selected=(selected===i?null:i);
+      selected=i; card.classList.remove("is-shown"); active=null;
       host.querySelectorAll('[data-tejido-route]').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.tejidoRoute)===selected));});
       host.querySelectorAll('[data-thread]').forEach(function(line){line.classList.toggle('is-on',Number(line.dataset.thread)===selected);});
-      host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-muted',selected!==null&&groups[selected].indexOf(Number(g.dataset.stop))<0);});
-      detail.replaceChildren();
+      host.querySelectorAll('.tejido-stop').forEach(function(g){g.style.display=groups[selected].includes(Number(g.dataset.stop))?'':'none';});
+      refreshMarks(); detail.replaceChildren();
       if(selected===null){detail.textContent='Explora libremente las 5 paradas o elige uno de los recorridos.';}
       else{
         detail.append(document.createTextNode('Paradas '+groups[selected][0]+'–'+groups[selected][groups[selected].length-1]+' · '));
@@ -138,6 +138,7 @@ function init(){
   host.querySelector('#tejido-replay').addEventListener('click',intro);
   window.addEventListener('storage',refreshMarks);
   document.addEventListener('toggle',function(e){if(e.target&&e.target.matches&&e.target.matches('article.stop details'))setTimeout(refreshMarks,100);},true);
+  host.querySelector('[data-tejido-route="0"]').click();
   refreshMarks();
   var hasSeen=false;
   try{hasSeen=localStorage.getItem('marbella-ovillo-intro-v55')==='1';}catch(e){}
