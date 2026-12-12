@@ -1,0 +1,147 @@
+/* Marbella Diversa · Portada tejida interactiva v54.
+   Reutiliza el plano y las coordenadas del prototipo v50.
+   Sin alterar fotografías de archivo, textos o historias. */
+(function(){
+"use strict";
+function init(){
+  var host=document.querySelector('#inicio .ovillo-intro');
+  if(!host||host.dataset.tejidoReady)return;
+  host.dataset.tejidoReady="1";
+  var pts=[[377,280],[471,379],[449,434],[469,425],[462,433],[499,471],[507,451],[521,433],[497,441],[527,431],[458,469],[445,507],[482,503]];
+  var names=[
+  "Cortijo de Miraflores – El Trapiche",
+  "Calle Ancha – Plaza del Santo Cristo – Calle Lobatas",
+  "Plaza de la Victoria",
+  "Plaza de los Naranjos – Ayuntamiento",
+  "Fuente – Ermita de Santiago",
+  "Capilla de San Juan de Dios – Hospitalillo",
+  "Calle Pelleja – Calle Apartada – Calle Soledad",
+  "Hospital de Bazán – Museo del Grabado – Convento de la Trinidad",
+  "Plaza de la Iglesia",
+  "Muralla – Puente de Málaga – Arroyo de la Represa",
+  "Calle Miguel Cano – Alameda",
+  "Avenida del Mar – Parque de los Enamorados",
+  "El Fuerte"
+  ];
+  var photos={};
+  document.querySelectorAll('img[src*="fotosrevista/paradas/"]').forEach(function(img){
+    var src=img.getAttribute('src')||"";
+    var m=src.match(/\/paradas\/(0[1-9]|1[0-3])(?:%20|\s)/);
+    if(m&&!photos[Number(m[1])])photos[Number(m[1])]=src;
+  });
+  var groups=[[1,2,3,4,5],[5,6,7,8,9],[9,10,11,12,13]];
+  var labels=["Del Cortijo al centro histórico","Agua, cuidados y memoria social","De la plaza al mar"];
+  var destinations=["#ruta-uno","#mapa-agua","#ruta-tres"];
+  var thumbFallback='imagenes/mapa_marbella.png';
+  function imgFor(n){return photos[n]||thumbFallback;}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function path(ids){return ids.map(function(n,i){return (i?'L':'M')+pts[n-1][0]+' '+pts[n-1][1];}).join(' ');}
+  var lines=groups.map(function(g,i){return '<path class="tejido-thread" data-thread="'+i+'" d="'+path(g)+'"/>';}).join('');
+  var nodes=pts.map(function(p,i){
+    var n=i+1;
+    return '<g class="tejido-stop" role="link" tabindex="0" data-stop="'+n+'" style="--n:'+i+'" aria-label="Parada '+n+': '+esc(names[i])+'. Descubrir historia"><title>Parada '+n+': '+esc(names[i])+'</title><circle class="outer" cx="'+p[0]+'" cy="'+p[1]+'" r="14"/><circle class="inner" cx="'+p[0]+'" cy="'+p[1]+'" r="11"/><text x="'+p[0]+'" y="'+(p[1]+3.5)+'" text-anchor="middle">'+(n<10?'0':'')+n+'</text></g>';
+  }).join('');
+  var preview=[1,6,12].map(function(n,i){return '<div class="tejido-preview p'+(i+1)+'" aria-hidden="true"><img src="'+esc(imgFor(n))+'" alt=""></div>';}).join('');
+  host.innerHTML=
+    '<div class="tejido-stage" id="tejido-stage" aria-label="Mapa textil interactivo con trece paradas de Marbella">'+
+      '<svg class="tejido-map" viewBox="275 260 420 258" preserveAspectRatio="xMidYMid slice" aria-label="Detalle del plano ilustrado de Marbella con sus trece paradas" role="group">'+
+      '<image class="tejido-base" href="imagenes/mapa_marbella.png" x="0" y="0" width="966" height="876"/>'+
+      '<path class="tejido-road" d="M377 280L471 379L449 434L469 425L462 433L499 471L507 451L521 433L497 441L527 431L458 469L445 507L482 503"/>'+
+      lines+nodes+'</svg>'+
+      '<svg class="tejido-yarn" viewBox="0 0 120 115" aria-hidden="true"><defs><radialGradient id="tejido-ball-fill" cx=".28" cy=".2"><stop stop-color="#b98ac8"/><stop offset="1" stop-color="#68417a"/></radialGradient><clipPath id="tejido-ball-clip"><circle cx="47" cy="58" r="37"/></clipPath></defs><path d="M64 88Q93 105 111 75T119 46" fill="none" stroke="#88599a" stroke-width="4"/><circle cx="47" cy="58" r="37" fill="url(#tejido-ball-fill)"/><g clip-path="url(#tejido-ball-clip)" fill="none" stroke="#633477" stroke-width="2.7">'+
+      [0,25,50,75,100,125,150].map(function(a){return '<ellipse cx="47" cy="58" rx="15" ry="38" transform="rotate('+a+' 47 58)"/>';}).join('')+
+      '</g></svg>'+preview+
+      '<a href="#parada-1" class="tejido-photo" id="tejido-photo" aria-live="polite"><img src="" alt=""><strong></strong><span>Descubrir la historia →</span></a>'+
+      '<div class="tejido-message" id="tejido-message">Ahora te toca a ti</div>'+
+    '</div>'+
+    '<div class="tejido-bottom"><p id="tejido-progress" aria-live="polite">Has tejido 0 de 13 historias.</p><button id="tejido-replay" type="button">↻ Ver presentación</button></div>'+
+    '<div class="tejido-routes" role="group" aria-label="Tres recorridos para explorar Marbella">'+
+      labels.map(function(t,i){return '<button type="button" class="tejido-route" data-tejido-route="'+i+'" aria-pressed="false"><span>Recorrido 0'+(i+1)+'</span><small>'+esc(t)+'</small></button>';}).join('')+
+    '</div>'+
+    '<p class="tejido-route-detail" id="tejido-route-detail">Elige un recorrido o descubre cualquiera de las 13 paradas directamente en el mapa.</p>'+
+    '<p class="tejido-credit">Plano de Marbella original reinterpretado con un efecto textil experimental · Puntos aproximados para explorar la memoria</p>';
+  var stage=host.querySelector('#tejido-stage'),card=host.querySelector('#tejido-photo'),msg=host.querySelector('#tejido-message');
+  var progress=host.querySelector('#tejido-progress'),detail=host.querySelector('#tejido-route-detail'),selected=null,active=null,closeDelay=0,steps=[];
+  var touch=window.matchMedia&&window.matchMedia('(hover: none)').matches;
+  function refreshMarks(){
+    var marks=[];
+    try{var saved=JSON.parse(localStorage.getItem('marbella-diversa-pasaporte-v1')||'[]');if(Array.isArray(saved))marks=saved.filter(function(n){return Number.isInteger(n)&&n>=1&&n<=13;});}catch(e){}
+    host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-discovered',marks.indexOf(Number(g.dataset.stop))>=0);});
+    progress.textContent='Has tejido '+marks.length+' de 13 historias'+(marks.length===13?' · ¡Marbella está completa!':'.');
+  }
+  function hideCard(){if(card.matches(':hover'))return;card.classList.remove('is-shown');active=null;host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.remove('is-active');});}
+  function showCard(n){
+    if(stage.classList.contains('is-intro'))return;
+    clearTimeout(closeDelay);
+    var item=host.querySelector('.tejido-stop[data-stop="'+n+'"]');if(!item)return;
+    active=n;
+    host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-active',Number(g.dataset.stop)===n);});
+    card.href='#parada-'+n;
+    var img=card.querySelector('img');img.src=imgFor(n);img.alt='Imagen de archivo asociada a '+names[n-1];
+    card.querySelector('strong').textContent=String(n).padStart(2,'0')+' · '+names[n-1];
+    var sr=stage.getBoundingClientRect(),r=item.getBoundingClientRect();
+    var x=r.left+r.width/2-sr.left,y=r.top-sr.top;
+    var cardW=card.offsetWidth||160,cardH=card.offsetHeight||160;
+    card.style.left=Math.max(cardW/2+12,Math.min(sr.width-cardW/2-12,x))+'px';
+    card.style.top=Math.max(cardH+12,y-17)+'px';
+    card.classList.add('is-shown');
+  }
+  function gotoStop(n){window.location.hash='parada-'+n;}
+  host.querySelectorAll('.tejido-stop').forEach(function(el){
+    var n=Number(el.dataset.stop);
+    el.addEventListener('mouseenter',function(){if(!touch)showCard(n);});
+    el.addEventListener('focus',function(){showCard(n);});
+    el.addEventListener('mouseleave',function(){closeDelay=setTimeout(hideCard,260);});
+    el.addEventListener('click',function(){
+      if(stage.classList.contains('is-intro'))return;
+      if(touch&&active!==n){showCard(n);return;}
+      gotoStop(n);
+    });
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();gotoStop(n);}});
+  });
+  card.addEventListener('mouseenter',function(){clearTimeout(closeDelay);});
+  card.addEventListener('mouseleave',function(){closeDelay=setTimeout(hideCard,250);});
+  host.querySelectorAll('[data-tejido-route]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var i=Number(btn.dataset.tejidoRoute);
+      selected=(selected===i?null:i);
+      host.querySelectorAll('[data-tejido-route]').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.tejidoRoute)===selected));});
+      host.querySelectorAll('[data-thread]').forEach(function(line){line.classList.toggle('is-on',Number(line.dataset.thread)===selected);});
+      host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-muted',selected!==null&&groups[selected].indexOf(Number(g.dataset.stop))<0);});
+      detail.replaceChildren();
+      if(selected===null){detail.textContent='Explora libremente las 13 paradas o elige uno de los recorridos.';}
+      else{
+        detail.append(document.createTextNode('Paradas '+groups[selected][0]+'–'+groups[selected][groups[selected].length-1]+' · '));
+        var a=document.createElement('a');a.href=destinations[selected];a.textContent='Ver el recorrido completo →';detail.append(a);
+      }
+    });
+  });
+  function clearSteps(){steps.forEach(clearTimeout);steps=[];}
+  function reset(){
+    stage.classList.remove('is-intro');
+    msg.classList.remove('is-visible');
+    host.querySelectorAll('.tejido-stop').forEach(function(g){g.style.animationDelay='';});
+    host.querySelectorAll('[data-thread]').forEach(function(line){line.classList.toggle('is-on',selected!==null&&Number(line.dataset.thread)===selected);});
+    hideCard();refreshMarks();
+  }
+  function intro(){
+    clearSteps();
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){reset();return;}
+    hideCard();
+    stage.classList.remove('is-intro');void stage.offsetWidth;stage.classList.add('is-intro');
+    msg.classList.remove('is-visible');
+    steps.push(setTimeout(function(){msg.classList.add('is-visible');},3900));
+    steps.push(setTimeout(function(){msg.classList.remove('is-visible');},5550));
+    steps.push(setTimeout(reset,6150));
+    try{localStorage.setItem('marbella-ovillo-intro-v54','1');}catch(e){}
+  }
+  host.querySelector('#tejido-replay').addEventListener('click',intro);
+  window.addEventListener('storage',refreshMarks);
+  document.addEventListener('toggle',function(e){if(e.target&&e.target.matches&&e.target.matches('article.stop details'))setTimeout(refreshMarks,100);},true);
+  refreshMarks();
+  var hasSeen=false;
+  try{hasSeen=localStorage.getItem('marbella-ovillo-intro-v54')==='1';}catch(e){}
+  if(!hasSeen)intro();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
