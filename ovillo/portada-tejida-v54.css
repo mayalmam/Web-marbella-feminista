@@ -69,3 +69,13 @@ body #inicio .tejido-message{min-width:84%;font-size:clamp(25px,6.7vw,39px)}
 @media(prefers-reduced-motion:reduce){body #inicio .tejido-stage *,body #inicio .tejido-route,body #inicio .tejido-photo{animation:none!important;transition:none!important}}
 }
 @media print{.tejido-bottom,.tejido-routes,.tejido-route-detail,.tejido-credit,.tejido-message,.tejido-photo,.tejido-preview{display:none!important}}
+
+/* v55: la pieza textil es protagonista */
+body #inicio .tejido-stage{aspect-ratio:1664/917!important;border:0!important;box-shadow:none!important;background:#f7f3eb!important;border-radius:0!important}
+body #inicio .tejido-stage:before{display:none!important}
+body #inicio .tejido-map .tejido-base{filter:none!important}
+body #inicio .tejido-stop text{font-size:18px!important}
+body #inicio .tejido-map .tejido-thread{stroke-width:7;stroke-dasharray:4 3}
+body #inicio .tejido-routes{grid-template-columns:minmax(0,360px);justify-content:center}
+body #inicio .tejido-credit{font-size:11px}
+body #inicio .tejido-yarn{width:9%}
