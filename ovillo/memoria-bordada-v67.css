@@ -1,0 +1,65 @@
+/* v67 · Memoria bordada. Capa visual reversible; no modifica navegación ni contenidos. */
+@media screen {
+:root,body{--ink:#49364F;--wine:#79548D;--cream:#F7F2E9;--paper:#FFFCF6;--rose:#E8DDEF;--olive:#657452;--line:#D9CCDC;--lime:#E5E8DC;--violet:#79548D;--purple:#79548D;--oxide:#D3BBDD;--muted:#6D5E70;--municipal-teal:#79548D;--municipal-dark:#49364F;--municipal-soft:#F7F2E9;--municipal-line:#D9CCDC;--municipal-purple:#79548D}
+html body{background:#F7F2E9!important;color:#49364F!important}
+html body .banner{background:#49364F!important;color:#FFFCF6!important}
+html body .municipal-header,html body .municipal-header .municipal-masthead{background:#FFFCF6!important;color:#49364F!important;border-color:#D9CCDC!important}
+html body .municipal-header .brand{font-family:Georgia,'Times New Roman',serif!important;color:#49364F!important;letter-spacing:-.035em!important}
+html body .municipal-header .brand small,html body .municipal-meta{color:#6D5E70!important}
+html body .municipal-header .menu{background:#F7F2E9!important;color:#49364F!important;border:1px solid #D9CCDC!important;border-radius:10px!important}
+html body .municipal-header .municipal-nav,html body .municipal-header .municipal-nav .navlinks{background:#F7F2E9!important;border-color:#D9CCDC!important}
+html body .municipal-header .municipal-nav .navlinks a,html body .municipal-header .municipal-nav .navlinks a[href="#pasaporte"]{background:transparent!important;color:#49364F!important;box-shadow:none!important}
+html body .municipal-header .municipal-nav .navlinks a:hover,html body .municipal-header .municipal-nav .navlinks a[aria-current="page"],html body .municipal-header .municipal-nav .navlinks a[href="#pasaporte"][aria-current="page"]{background:#E8DDEF!important;color:#49364F!important;box-shadow:inset 0 -3px 0 #79548D!important}
+html body #inicio.municipal-home,html body #inicio .tejido-stage{background:#F7F2E9!important}
+html body #inicio #street-title{color:#69417E!important}
+html body #inicio .municipal-home-intro>p{color:#6D5E70!important}
+html body main>section:not(#inicio){background:#F7F2E9!important;color:#49364F!important;border-color:#D9CCDC!important}
+html body main h1,html body main h2{color:#49364F!important;font-family:Georgia,'Times New Roman',serif!important}
+html body main h3{color:#49364F!important}
+html body main :is(.eyebrow,.municipal-eyebrow,.label,.theme,.route-story-label,.small,.muted,.archive-context,.ux-membership){color:#6D5E70!important}
+html body main a{color:#704581}
+html body main :is(.route-story,.route-story-text,.stop,.parada-contenido,.stop details){background:transparent!important;color:#49364F!important;border-color:#D9CCDC!important}
+html body main .stop.parada-abierta,html body main .stop.app-active-stop{background:#FFFCF6!important;border-color:#79548D!important}
+html body main :is(.history-card,.resource,.ovillo-relato,.archive-photo,.map-help,.ux-stamp-help,.ux-field-note,.ruta-punto,.agua-stop,.voice-panel,.education-card,.education-panel,.education-game){background:#FFFCF6!important;color:#49364F!important;border-color:#D9CCDC!important;box-shadow:none!important}
+html body main :is(.history-card,.resource,.ovillo-relato,.archive-photo,.ruta-punto,.agua-stop){border-radius:10px!important}
+html body main .history-card :is(h3,p,a){color:#49364F!important}
+html body main .history-image{background:#E8DDEF!important;color:#79548D!important}
+html body main .ovillo-relatos{background:#F7F2E9!important;border-color:#D9CCDC!important;color:#49364F!important}
+html body main :is(.relato-vinculo,.ovillo-relato-source){color:#6D5E70!important}
+html body main .relato-enlace>a,html body main .ovillo-relato summary{color:#49364F!important}
+html body main .ovillo-relato-cta,html body main .relatos-secundarios a{color:#704581!important}
+html body main :is(.relato-enlace>a img,.ovillo-relato summary img){background:#F7F2E9!important}
+html body main :is(.btn,.municipal-button,.parada-toggle,.paradas-bloque-toggle,.ruta-cerrar,.stamp-action,.ux-route-action,.listen,.route-story-actions button,.agua-stop a,.ruta-botones a,.agua-actions a,.relato-audio button){background:#79548D!important;color:#FFFCF6!important;border-color:#79548D!important;border-radius:9px!important;box-shadow:none!important}
+html body main :is(.printbtn,.history-all,.history-controls button,.relato-carrusel-controls button,.filter button,.app-stop-back){background:#FFFCF6!important;color:#704581!important;border-color:#CBB6D3!important;border-radius:10px!important}
+html body main .filter button[aria-pressed=true]{background:#79548D!important;color:#FFFCF6!important}
+html body main button:disabled{opacity:.48;cursor:default}
+html body main input[type="search"]{background:#FFFCF6!important;color:#49364F!important;border-color:#D9CCDC!important}
+html body main .number{color:#79548D!important}
+html body main .route-story{border-top:1px dashed #C5AECF!important}
+html body main .archive-gallery{border-color:#D9CCDC!important;background:#FFFCF6!important}
+html body #inicio .tejido-route:nth-child(1),html body #recorrido .segments>.segment:nth-child(1){--route-bg:#E8DDEF;--route-ink:#69417E;--route-edge:#CBB6D3}
+html body #inicio .tejido-route:nth-child(2),html body #recorrido .segments>.segment:nth-child(2){--route-bg:#E5E8DC;--route-ink:#526343;--route-edge:#BCC6AB}
+html body #inicio .tejido-route:nth-child(3),html body #recorrido .segments>.segment:nth-child(3){--route-bg:#E1E9EB;--route-ink:#476879;--route-edge:#B4C7CE}
+html body #inicio .tejido-route,html body #recorrido .segments>.segment{background:var(--route-bg)!important;color:var(--route-ink)!important;border:1px solid var(--route-edge)!important;box-shadow:none!important}
+html body #recorrido .segments>.segment :is(span,strong,small){color:var(--route-ink)!important}
+html body #inicio .tejido-route[aria-pressed=true]{background:var(--route-ink)!important;color:white!important;border-color:var(--route-ink)!important}
+html body #inicio .tejido-bottom button{background:#FFFCF6!important;color:#704581!important;border-color:#CBB6D3!important}
+html body #pasaporte{--stamp-ink:#79548D;--wine:#79548D;background:#F7F2E9!important;color:#49364F!important}
+html body #pasaporte .passport-book{background:linear-gradient(90deg,#F0E7D9,#FFFCF6 46%,#D9CCDC 50%,#FFFCF6 54%,#F0E7D9)!important;border-color:#D9CCDC!important;box-shadow:5px 6px 0 #CBB6D344!important}
+html body #pasaporte .passport-book:before,html body #pasaporte .passport-tile small,html body #pasaporte .passport-state{color:#49364F!important}
+html body #pasaporte .passport-tile{--stamp-ink:#79548D!important}
+html body #pasaporte .passport-tile .passport-symbol{color:#79548D!important;border-color:#79548D!important}
+html body #pasaporte .passport-actions button{background:#79548D!important;color:#FFFCF6!important;border-radius:9px!important}
+html body .street-passport-cover,html body .mini-cover{background:#79548D!important;border-color:#49364F!important;color:#FFFCF6!important}
+html body .cover-layers i:nth-child(2){background:#D3BBDD!important}
+html body .cover-layers i:nth-child(3){background:#E5E8DC!important}
+html body footer{background:#49364F!important;color:#FFFCF6!important}
+html body footer a{color:#FFFCF6!important}
+html body :is(a,button,summary,input):focus-visible{outline:3px solid #79548D!important;outline-offset:3px!important}
+html body .street-mobile-nav{background:#FFFCF6!important;border-color:#D9CCDC!important;box-shadow:0 -4px 16px #49364F12!important}
+html body .street-mobile-nav a{background:#F7F2E9!important;border-color:#D9CCDC!important;color:#49364F!important;border-radius:14px!important;box-shadow:none!important}
+html body .street-mobile-nav a>span{color:#79548D!important}
+html body .street-mobile-nav a[aria-current="page"]{background:#79548D!important;border-color:#79548D!important;color:#FFFFFF!important;box-shadow:none!important}
+html body .street-mobile-nav a[aria-current="page"]>span{color:#FFFFFF!important}
+html body #trivial :is(article,.trivial-card){background:#FFFCF6!important;color:#49364F!important;border-color:#D9CCDC!important}
+}
