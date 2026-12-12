@@ -1,0 +1,12 @@
+/* v69 · piloto Teresita: recorte vectorial de la ilustración original */
+body #inicio .tejido-personaje[hidden],body #inicio .tejido-personaje-ficha[hidden]{display:none!important}
+body #inicio .tejido-personaje{position:absolute;z-index:11;width:clamp(72px,19%,205px);transform:translate(-50%,-93%);transform-origin:50% 95%;pointer-events:none;filter:drop-shadow(0 2px 0 #fff8e9) drop-shadow(2px 4px 3px #49364f66);animation:personaje-emerge .8s cubic-bezier(.2,.8,.25,1) both}
+body #inicio .tejido-personaje svg{display:block;width:100%;height:auto;overflow:visible}
+body #inicio .tejido-personaje-ficha{position:absolute;z-index:13;width:clamp(105px,25%,220px);box-sizing:border-box;padding:8px 10px;background:#fffcf6;border:1px solid #cbb6d3;border-radius:8px;box-shadow:0 4px 12px #49364f30;color:#49364f;font-size:clamp(10px,1.3vw,15px);line-height:1.25;animation:personaje-ficha .35s .35s both}
+body #inicio .tejido-personaje-ficha strong{display:block;font-family:Georgia,serif;margin-bottom:5px}
+body #inicio .tejido-personaje-ficha a{display:block;color:#704581!important;padding:4px 0;font-weight:700;text-decoration:underline}
+@keyframes personaje-emerge{from{opacity:0;transform:translate(-50%,-45%) scale(.35) rotateX(45deg)}to{opacity:1;transform:translate(-50%,-93%) scale(1) rotateX(0)}}
+@keyframes personaje-ficha{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:650px){body #inicio .tejido-personaje{width:24%;min-width:65px}body #inicio .tejido-personaje-ficha{width:35%;padding:5px 6px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){body #inicio .tejido-personaje,body #inicio .tejido-personaje-ficha{animation:none!important}}
+@media print{.tejido-personaje,.tejido-personaje-ficha{display:none!important}}
