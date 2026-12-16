@@ -63,6 +63,47 @@ function init(){
     '<p class="tejido-credit">Mapa artístico de Marbella · Posiciones ilustrativas, no apto para orientación</p>';
   var stage=host.querySelector('#tejido-stage'),card=host.querySelector('#tejido-photo'),msg=host.querySelector('#tejido-message');
   var figura=stage.querySelector('.tejido-personaje'),ficha=stage.querySelector('.tejido-personaje-ficha');var callout=stage.querySelector('.tejido-callout');function hideLine(){callout.setAttribute('visibility','hidden');}function placeSide(el,item){var sr=stage.getBoundingClientRect(),r=item.getBoundingClientRect(),x=r.left+r.width/2-sr.left,y=r.top+r.height/2-sr.top,w=el.offsetWidth,h=el.offsetHeight,right=x<sr.width/2,left=right?sr.width-w-5:5,top=Math.max(5,Math.min(sr.height-h-5,y-h/2));el.style.transform='none';el.style.left=left+'px';el.style.top=top+'px';var end=right?left:left+w,ey=top+h/2,k=1664/sr.width;callout.setAttribute('d','M'+x*k+' '+y*k+' C'+((x+end)/2)*k+' '+y*k+' '+((x+end)/2)*k+' '+ey*k+' '+end*k+' '+ey*k);callout.setAttribute('stroke',['#805297','#536744','#527e91'][selected]);callout.setAttribute('visibility','visible');}function hidePersonaje(){hideLine();figura.hidden=true;ficha.hidden=true;}var representatives={1:5,2:7,3:12,4:11,6:10,7:1,9:9,11:8};var originalSvg=figura.querySelector('svg');var portrait=document.createElement('img');portrait.className='tejido-retrato-provisional';portrait.hidden=true;figura.appendChild(portrait);function showPersonaje(item){var n=Number(item.dataset.stop),id=representatives[n],page=document.querySelector('.cuaderno-pagina[data-pagina="'+id+'"]'),source=page&&page.querySelector('img'),title=page&&page.querySelector('h3');figura.href='#historias-relato-'+id;figura.dataset.openRelato=id;figura.setAttribute('aria-label','Leer relato: '+(title?title.textContent:id));originalSvg.style.display=id===9?'':'none';portrait.hidden=id===9;if(id!==9&&source){portrait.src=source.getAttribute('src');portrait.alt=title?title.textContent:'';}ficha.href='#parada-'+n;ficha.dataset.personajeParada=n;ficha.querySelector('img').src=imgFor(n);ficha.querySelector('img').alt=names[n-1];ficha.querySelector('strong').textContent=String(n).padStart(2,'0')+' · '+names[n-1];var sr=stage.getBoundingClientRect(),r=item.getBoundingClientRect(),x=r.left+r.width/2-sr.left,y=r.top+r.height/2-sr.top;figura.style.left=(x+(x<sr.width/2?-1:1)*sr.width*.09)+'px';figura.style.top=y+'px';ficha.style.left=Math.max(8,Math.min(sr.width-8,x))+'px';figura.hidden=false;ficha.hidden=false;figura.classList.toggle('is-provisional',id!==9);if(id!==9){var pw=figura.offsetWidth,ph=figura.offsetHeight;figura.style.left=(x<sr.width/2?pw/2+8:sr.width-pw/2-8)+'px';figura.style.top=Math.max(ph+8,Math.min(sr.height-8,y))+'px';}else{var tw=figura.offsetWidth,th=figura.offsetHeight;figura.style.left=(x<sr.width/2?tw/2+8:sr.width-tw/2-8)+'px';figura.style.top=Math.max(th+8,Math.min(sr.height-8,y))+'px';}var fw=ficha.offsetWidth,fh=ficha.offsetHeight;ficha.style.left=Math.max(4,Math.min(sr.width-fw-4,x+Math.min(sr.width*.13,115)))+'px';ficha.style.top=Math.max(4,Math.min(sr.height-fh-4,y-fh-8))+'px';}ficha.addEventListener('click',function(e){e.preventDefault();gotoStop(Number(ficha.dataset.personajeParada));});var progress=host.querySelector('#tejido-progress'),detail=host.querySelector('#tejido-route-detail'),selected=0,active=null,closeDelay=0,steps=[];
+
+  // v77 · piloto de memoria en capas, exclusivamente en la parada 01.
+  var pilotStop=host.querySelector('.tejido-stop[data-stop="1"]');
+  var archive=document.querySelector('#parada-1 .archive-photo img');
+  var pilotStories=[2,5,6].map(function(id){
+    var p=document.querySelector('.cuaderno-pagina[data-pagina="'+id+'"]');
+    var img=p&&p.querySelector('img'), title=p&&p.querySelector('h3');
+    return {id:id,src:img?img.getAttribute('src'):'',title:title?title.textContent:''};
+  }).filter(function(p){return p.src&&p.title;});
+  function storyLink(p,kind){
+    return '<a class="'+kind+'" href="#historias-relato-'+p.id+'" data-open-relato="'+p.id+'"><img src="'+esc(p.src)+'" alt="" loading="lazy"><strong>'+esc(p.title)+'</strong><span>Leer relato →</span></a>';
+  }
+  var svg=stage.querySelector('.tejido-map'),base=svg.querySelector('.tejido-base');
+  base.insertAdjacentHTML('afterend','<defs><clipPath id="cortijo-layer-clip"><path d="M470 132 Q504 103 580 110 L660 126 Q735 142 740 216 L733 263 Q690 306 600 307 L520 285 Q467 265 460 211Z"/></clipPath></defs><g class="cortijo-lift" aria-hidden="true" pointer-events="none"><path class="cortijo-shadow" d="M470 132 Q504 103 580 110 L660 126 Q735 142 740 216 L733 263 Q690 306 600 307 L520 285 Q467 265 460 211Z"/><g class="cortijo-lift-surface"><image href="'+esc(base.getAttribute('href'))+'" width="1664" height="917" clip-path="url(#cortijo-layer-clip)"/><path d="M470 132 Q504 103 580 110 L660 126 Q735 142 740 216 L733 263 Q690 306 600 307 L520 285 Q467 265 460 211Z" fill="none" stroke="#fff9ee" stroke-width="5" stroke-dasharray="9 6"/></g></g>');
+  svg.insertAdjacentHTML('beforeend','<g class="cortijo-links" aria-hidden="true" pointer-events="none" fill="none" stroke="#805297" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"><path class="cortijo-memory-line" d="M587 207 C490 183 410 173 348 173"/><path class="cortijo-story-line" d="M634 207 C870 110 1070 172 1300 173"/></g>');
+  var floats=document.createElement('div');floats.className='cortijo-floats';floats.hidden=true;
+  floats.innerHTML='<a class="cortijo-float-photo" href="#parada-1"><img src="'+esc(imgFor(1))+'" alt="Vista del Cortijo de Miraflores"><strong>Cortijo de Miraflores</strong><span>Vista del lugar · Abrir parada →</span></a>'+(pilotStories[1]?storyLink(pilotStories[1],'cortijo-float-story'):'');
+  stage.appendChild(floats);
+  var panel=document.createElement('section');panel.className='cortijo-panel';panel.id='cortijo-capas';panel.hidden=true;panel.setAttribute('aria-label','Capas de memoria del Cortijo');
+  panel.innerHTML='<div class="cortijo-panel-head"><div><h3>01 · Cortijo de Miraflores</h3><p>El hilo descubre la memoria del lugar.</p></div><button type="button" class="cortijo-close" aria-label="Cerrar capas del Cortijo">Cerrar ×</button></div><div class="cortijo-modes" role="group" aria-label="Capas visibles"><button type="button" data-cortijo-mode="present">Presente</button><button type="button" data-cortijo-mode="memory">Memoria</button><button type="button" data-cortijo-mode="stories">Relatos</button><button type="button" data-cortijo-mode="all">Todas las capas</button></div><div class="cortijo-memory"><figure><img src="'+esc(imgFor(1))+'" alt="Vista del Cortijo de Miraflores"><figcaption>Vista del lugar en blanco y negro · <a href="#parada-1" class="cortijo-stop-link">Ver parada</a></figcaption></figure>'+(archive?'<figure><img src="'+esc(archive.getAttribute('src'))+'" alt="'+esc(archive.alt)+'" loading="lazy"><figcaption>Archivo temático rural. No se ha confirmado que sea el Cortijo.</figcaption></figure>':'')+'</div><div class="cortijo-stories">'+pilotStories.map(function(p){return storyLink(p,'cortijo-story');}).join('')+'</div><p class="cortijo-present"><a href="#parada-1" class="cortijo-stop-link">Descubrir la parada 01 →</a></p>';
+  stage.insertAdjacentElement('afterend',panel);
+  var pilotTrigger=document.createElement('button');pilotTrigger.type='button';pilotTrigger.className='cortijo-trigger';pilotTrigger.textContent='Explorar las capas del Cortijo';pilotTrigger.setAttribute('aria-controls',panel.id);pilotTrigger.setAttribute('aria-expanded','false');
+  host.querySelector('.tejido-bottom').appendChild(pilotTrigger);
+  var pilotMode='all';
+  function setPilotMode(mode){
+    pilotMode=mode;stage.dataset.cortijoMode=mode;panel.dataset.mode=mode;
+    panel.querySelectorAll('[data-cortijo-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cortijoMode===mode));});
+  }
+  function closePilot(){
+    stage.classList.remove('has-cortijo');panel.hidden=true;floats.hidden=true;pilotTrigger.setAttribute('aria-expanded','false');
+  }
+  function openPilot(){
+    clearSteps();reset();hideCard(true);active=1;
+    pilotStop.classList.add('is-active');setPilotMode('all');
+    panel.hidden=false;floats.hidden=false;stage.classList.add('has-cortijo');pilotTrigger.setAttribute('aria-expanded','true');
+  }
+  pilotTrigger.addEventListener('click',function(){openPilot();});
+  panel.querySelector('.cortijo-close').addEventListener('click',function(){hideCard(true);pilotTrigger.focus();});
+  panel.querySelectorAll('[data-cortijo-mode]').forEach(function(b){b.addEventListener('click',function(){setPilotMode(b.dataset.cortijoMode);});});
+  [floats.querySelector('.cortijo-float-photo')].concat(Array.from(panel.querySelectorAll('.cortijo-stop-link'))).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();gotoStop(1);});});
+
   var touch=!!(navigator.maxTouchPoints>0||(window.matchMedia&&window.matchMedia('(any-pointer: coarse)').matches));
   function refreshMarks(){
     var marks=[];
@@ -70,8 +111,9 @@ function init(){
     host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.toggle('is-discovered',marks.indexOf(Number(g.dataset.stop))>=0);});
     marks=marks.filter(function(n){return groups[selected].includes(n);}); progress.textContent='Has tejido '+marks.length+' de 5 historias'+(marks.length===5?' · ¡Recorrido completo!':'.');
   }
-  function hideCard(force){clearTimeout(closeDelay);if(force!==true)return;card.classList.remove('is-shown');hidePersonaje();active=null;host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.remove('is-active');});}
+  function hideCard(force){clearTimeout(closeDelay);if(force!==true)return;closePilot();card.classList.remove('is-shown');hidePersonaje();active=null;host.querySelectorAll('.tejido-stop').forEach(function(g){g.classList.remove('is-active');});}
   function showCard(n){
+    if(n===1){openPilot();return;}closePilot();
     if(stage.classList.contains('is-intro')){clearSteps();reset();}
     clearTimeout(closeDelay);
     var item=host.querySelector('.tejido-stop[data-stop="'+n+'"]');if(!item)return;
@@ -91,18 +133,18 @@ function init(){
   function gotoStop(n){var id='parada-'+n,target=document.getElementById(id);if(!target)return;clearSteps();reset();hideCard(true);window.location.hash=id;function reveal(){var panel=document.getElementById('paradas-contenido');if(panel)panel.hidden=false;var button=target.querySelector('.parada-toggle');if(button&&button.getAttribute('aria-expanded')==='false')button.click();var details=target.querySelector('details');if(details)details.open=true;target.scrollIntoView({block:'start',behavior:'auto'});}setTimeout(reveal,200);}
   host.querySelectorAll('.tejido-stop').forEach(function(el){
     var n=Number(el.dataset.stop);
-    el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!touch&&!stage.classList.contains('is-intro'))showCard(n);});
+    el.addEventListener('pointerenter',function(e){if(n!==1&&!stage.classList.contains('has-cortijo')&&e.pointerType==='mouse'&&!touch&&!stage.classList.contains('is-intro'))showCard(n);});
     el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();clearSteps();reset();showCard(n);});
-    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showCard(n);(representatives[n]?figura:card).focus({preventScroll:true});}});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showCard(n);(n===1?panel.querySelector('[data-cortijo-mode]'):representatives[n]?figura:card).focus({preventScroll:true});}});
   });
   card.addEventListener('click',function(e){var n=Number(card.dataset.destination);if(!n)return;e.preventDefault();clearTimeout(closeDelay);gotoStop(n);});
-  document.addEventListener('pointerdown',function(e){if(active!==null&&!card.contains(e.target)&&!ficha.contains(e.target)&&!figura.contains(e.target)&&!e.target.closest('.tejido-stop'))hideCard(true);});
+  document.addEventListener('pointerdown',function(e){if(active!==null&&!card.contains(e.target)&&!ficha.contains(e.target)&&!figura.contains(e.target)&&!e.target.closest('.tejido-stop')&&!panel.contains(e.target)&&!floats.contains(e.target)&&!pilotTrigger.contains(e.target))hideCard(true);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hideCard(true);});
   host.querySelectorAll('[data-tejido-route]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var i=Number(btn.dataset.tejidoRoute);
       clearSteps(); stage.classList.remove('is-intro'); msg.classList.remove('is-visible'); clearTimeout(closeDelay);
-      selected=i; card.classList.remove("is-shown"); hidePersonaje(); active=null;
+      selected=i; closePilot();pilotTrigger.hidden=i!==0; card.classList.remove("is-shown"); hidePersonaje(); active=null;
       host.querySelectorAll('[data-tejido-route]').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.tejidoRoute)===selected));});
       host.querySelectorAll('[data-thread]').forEach(function(line){line.classList.toggle('is-on',Number(line.dataset.thread)===selected);});
       host.querySelectorAll('.tejido-stop').forEach(function(g){g.style.display=groups[selected].includes(Number(g.dataset.stop))?'':'none';});
@@ -174,7 +216,7 @@ function init(){
         fallback=setTimeout(startWhenVisible,500);
       }
       document.addEventListener('visibilitychange',startWhenVisible);
-      host.querySelectorAll('[data-tejido-route],#tejido-replay,.tejido-stop').forEach(function(el){el.addEventListener('click',cancelInitial,true);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')cancelInitial();},true);});
+      host.querySelectorAll('[data-tejido-route],#tejido-replay,.tejido-stop,.cortijo-trigger').forEach(function(el){el.addEventListener('click',cancelInitial,true);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')cancelInitial();},true);});
       window.addEventListener('hashchange',function(){if(location.hash&&location.hash!=='#inicio')cancelInitial();});
     }
   }
