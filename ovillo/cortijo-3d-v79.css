@@ -1,0 +1,23 @@
+
+/* v79 · escena 3D del Cortijo (sin modificar el relieve del mapa). */
+#inicio .cortijo-panel .cortijo-3d-open{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:#69417e;color:#fff;border-color:#69417e;padding:10px 18px;font-size:14px;margin:6px 0 14px}
+#inicio .cortijo3d-dialog{position:fixed;inset:0;margin:auto;max-height:calc(100dvh - 28px);width:min(760px,calc(100vw - 24px));max-width:none;box-sizing:border-box;padding:18px;border:1px solid #d5c6b8;border-radius:20px;background:#fffcf6;color:#49354d;box-shadow:0 18px 75px #30243855;overflow:auto;overscroll-behavior:contain}
+#inicio .cortijo3d-dialog:not([open]){display:none!important}
+#inicio .cortijo3d-dialog::backdrop{background:#33243fc0;backdrop-filter:blur(3px)}
+#inicio .cortijo3d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 0 12px;background:none;border:0;position:static}
+#inicio .cortijo3d-head h2{margin:0;color:#69417e;font:700 clamp(20px,3vw,30px)/1.15 Georgia,serif}
+#inicio .cortijo3d-head p{margin:6px 0 0;font-size:13px;color:#62546a}
+#inicio .cortijo3d-head .cortijo3d-close{flex:none;min-width:42px;width:42px;height:42px;font-size:26px;font-weight:400;padding:0;line-height:1;background:#f4eaf5}
+#inicio .cortijo3d-view{position:relative;width:100%;height:clamp(240px,48vh,460px);min-height:0;overflow:hidden;border-radius:13px;background:#f1e8d8;border:1px solid #e6d9c8;touch-action:none;cursor:grab}
+#inicio .cortijo3d-view:active{cursor:grabbing}
+#inicio .cortijo3d-view canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#inicio .cortijo3d-loading{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#69417e}
+#inicio .cortijo3d-instructions{text-align:center;font-size:12px;color:#6b5b69;margin:10px 0}
+#inicio .cortijo3d-controls,#inicio .cortijo3d-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}
+#inicio .cortijo3d-controls button{min-width:44px;height:44px;font-size:18px;padding:7px 12px;line-height:1}
+#inicio .cortijo3d-controls button[data-c3d=reset]{font-size:12px}
+#inicio .cortijo3d-actions button{min-height:44px;padding:9px 14px;font-size:13px;background:#69417e;color:#fff;border:1px solid #69417e}
+#inicio .cortijo3d-fallback{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:15px;box-sizing:border-box;text-align:center;gap:8px;cursor:default}
+#inicio .cortijo3d-fallback img{max-width:85%;max-height:65%;object-fit:contain}
+#inicio .cortijo3d-fallback p{font-size:13px;margin:0}
+@media(max-width:650px){#inicio .cortijo3d-dialog{padding:12px;max-height:calc(100dvh - 18px);width:calc(100vw - 16px);border-radius:16px}#inicio .cortijo3d-view{height:clamp(230px,43vh,370px)}#inicio .cortijo3d-head p{font-size:12px}#inicio .cortijo3d-controls{gap:6px}#inicio .cortijo3d-actions button{flex:1;min-width:130px}}
