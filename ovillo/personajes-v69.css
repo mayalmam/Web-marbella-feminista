@@ -66,3 +66,29 @@ body #inicio a.tejido-personaje:not(.is-provisional){left:auto!important;right:3
 @media(max-width:650px){#inicio .cortijo-panel[data-mode="present"] .cortijo-stories,#inicio .cortijo-panel[data-mode="memory"] .cortijo-stories{display:none}}
 @media(prefers-reduced-motion:reduce){#inicio .cortijo-lift,#inicio .cortijo-lift-surface,#inicio .cortijo-links,#inicio .cortijo-floats>a,#inicio .cortijo-panel{animation:none!important;transition:none!important}}
 @media print{#inicio .cortijo-panel,#inicio .cortijo-floats,#inicio .cortijo-lift,#inicio .cortijo-links{display:none!important}}
+
+/* v78 · relieve con miniatura arquitectónica y personaje independientes */
+#inicio .tejido-stage.has-cortijo .cortijo-lift{opacity:1}
+#inicio .cortijo-depth{transform:translateY(-13px);transition:transform .65s ease}
+#inicio .cortijo-depth-bottom{fill:#93806c;stroke:#aa9580;stroke-width:6;transform:translateY(17px)}
+#inicio .cortijo-depth-top{fill:#d7c6af;stroke:#bcaa92;stroke-width:5;transform:translateY(7px)}
+#inicio .cortijo-depth-stitch{fill:none;stroke:#f9eee0;stroke-width:3;stroke-dasharray:4 5;transform:translateY(11px)}
+#inicio .cortijo-shadow{opacity:.33;filter:blur(11px);transform:translate(6px,18px)}
+#inicio .tejido-stage.has-cortijo .cortijo-lift-surface{transform:translateY(-34px);filter:drop-shadow(0 13px 7px #3d302f45)}
+#inicio .tejido-stage[data-cortijo-mode="present"] .cortijo-lift-surface image{filter:none;opacity:1}
+#inicio .tejido-stage.has-cortijo .cortijo-links{display:none!important}
+#inicio .tejido-stage.has-cortijo .cortijo-diorama:not([hidden]){display:block!important;z-index:6;pointer-events:none}
+#inicio .cortijo-diorama>a.cortijo-model{position:absolute;display:block;top:auto;bottom:78.2%;width:17.2%;height:21%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;pointer-events:auto;color:#49354d;animation:cortijo-build-up .7s cubic-bezier(.15,.75,.22,1) both;transform-origin:50% 100%}
+#inicio .cortijo-diorama>a.cortijo-float-photo{left:26.8%;right:auto}
+#inicio .cortijo-diorama>a.cortijo-float-story{left:41%;right:auto;bottom:77%;width:8%;height:24%;animation-delay:.15s}
+#inicio .cortijo-diorama>a.cortijo-model img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center bottom;border:0;background:none;filter:drop-shadow(3px 6px 3px #46332c66);pointer-events:none}
+#inicio .tejido-stage[data-cortijo-mode="memory"] .cortijo-diorama>a.cortijo-float-photo img{filter:grayscale(1) drop-shadow(3px 6px 3px #46332c66)}
+#inicio .tejido-stage[data-cortijo-mode="present"] .cortijo-diorama>a.cortijo-float-photo{left:28.2%;width:17.2%}
+#inicio .tejido-stage[data-cortijo-mode="memory"] .cortijo-diorama>a.cortijo-float-photo{left:28.2%;width:17.2%}
+#inicio .tejido-stage[data-cortijo-mode="stories"] .cortijo-diorama>a.cortijo-float-story{left:33%;width:8.5%}
+#inicio .tejido-stage[data-cortijo-mode="present"] .cortijo-diorama>a.cortijo-float-story,#inicio .tejido-stage[data-cortijo-mode="memory"] .cortijo-diorama>a.cortijo-float-story,#inicio .tejido-stage[data-cortijo-mode="stories"] .cortijo-diorama>a.cortijo-float-photo{display:none}
+#inicio .cortijo-model-hint{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;opacity:0;background:#fffdf6;padding:3px 6px;border-radius:5px;border:1px solid #d5c6b8;pointer-events:none}
+#inicio .cortijo-model:hover .cortijo-model-hint,#inicio .cortijo-model:focus-visible .cortijo-model-hint{opacity:1}
+@keyframes cortijo-build-up{from{opacity:0;transform:translateY(7px) scale(.75,.35)}to{opacity:1;transform:none}}
+@media(max-width:650px){#inicio .tejido-stage.has-cortijo .cortijo-diorama:not([hidden]){display:block!important}#inicio .cortijo-diorama>a.cortijo-model{bottom:78.5%;height:24%;width:19%;left:25.5%}#inicio .cortijo-diorama>a.cortijo-float-story{left:41.5%;width:9%;height:24%;bottom:77.5%}#inicio .cortijo-diorama>a.cortijo-model img{filter:drop-shadow(1px 3px 2px #46332c80)}#inicio .cortijo-model-hint{display:none}}
+@media(prefers-reduced-motion:reduce){#inicio .cortijo-diorama>a.cortijo-model{animation:none!important}#inicio .cortijo-depth{transition:none!important}}
