@@ -1,0 +1,86 @@
+/* v81 · Portada editorial a sangre. Mantiene el SVG y sus coordenadas originales. */
+@media screen {
+html body #inicio.municipal-home {
+  padding:0 0 32px!important; min-height:calc(100svh - 76px)!important;
+  background:#f7f2e9!important;
+}
+html body #inicio.municipal-home > .wrap {
+  --hero-map-width:100%;
+  position:relative; width:100%!important; max-width:none!important; margin:0!important;
+}
+html body #inicio .ovillo-intro {
+  width:100%!important; max-width:none!important; margin:0!important;
+}
+html body #inicio .tejido-stage {
+  width:var(--hero-map-width)!important; max-width:none!important;
+  aspect-ratio:1664/917!important; margin:0 auto!important;
+  border-radius:0!important; border:0!important; box-shadow:none!important;
+}
+html body #inicio .municipal-home-intro {
+  text-align:left!important; margin:0!important;
+  background:#f7f2e9!important; padding:24px clamp(18px,4vw,36px) 20px!important;
+  border:0!important; border-radius:0!important; max-width:none!important;
+}
+html body #inicio .municipal-home-intro .municipal-eyebrow {
+  font:700 11px/1.35 Arial,Helvetica,sans-serif!important; text-transform:uppercase;
+  letter-spacing:.14em!important; color:#69417e!important; margin:0 0 12px!important;
+}
+html body #inicio #street-title {
+  font:750 clamp(32px,3.8vw,60px)/1.01 Arial,Helvetica,sans-serif!important;
+  letter-spacing:-.055em!important; color:#34263c!important;
+  text-wrap:balance; margin:0 0 16px!important; max-width:none!important;
+}
+html body #inicio .municipal-home-intro>p:last-child {
+  font:400 clamp(14px,1.15vw,17px)/1.5 Arial,Helvetica,sans-serif!important;
+  color:#524758!important; margin:0!important; max-width:32ch;
+}
+html body #inicio .tejido-bottom,html body #inicio .tejido-routes,
+html body #inicio .tejido-route-detail,html body #inicio .tejido-credit {
+  width:min(1250px,calc(100% - 40px)); max-width:none!important;
+}
+html body #inicio .tejido-routes {gap:12px!important;margin:16px auto 10px!important}
+html body #inicio .tejido-route {border-radius:8px!important;min-height:70px!important; padding:12px!important}
+html body #inicio .tejido-route small{font-size:12px!important}
+html body #inicio .tejido-bottom {margin:14px auto 8px!important}
+@media(min-width:1000px){
+  html body[data-view="inicio"] .municipal-header {
+    display:flex!important; align-items:center; justify-content:space-between;
+    padding:0 clamp(20px,3vw,54px); gap:20px; min-height:58px;
+  }
+  html body[data-view="inicio"] .municipal-header .municipal-masthead {width:auto!important; margin:0!important;padding:10px 0!important;flex-shrink:0}
+  html body[data-view="inicio"] .municipal-header .municipal-meta {display:none!important}
+  html body[data-view="inicio"] .municipal-header .municipal-nav {width:auto!important;flex:0 1 auto;background:transparent!important}
+  html body[data-view="inicio"] .municipal-header .navlinks {width:auto!important; margin:0!important; padding:0!important; gap:0!important;flex-wrap:nowrap!important}
+  html body[data-view="inicio"] .municipal-header .navlinks a {font-size:13px!important;padding:11px 12px!important;white-space:nowrap}
+  html body #inicio.municipal-home > .wrap {--hero-map-width:min(100%,calc((100svh - 82px) * 1.814612868))}
+  html body #inicio .municipal-home-intro {
+    position:absolute; z-index:11;
+    left:max(20px,calc((100% - var(--hero-map-width))/2 + 22px));
+    top:clamp(34px,7vw,115px);
+    width:clamp(210px,calc(var(--hero-map-width) * .25),365px)!important;
+    padding:clamp(20px,2.4vw,36px)!important;
+    background:rgba(255,252,246,.94)!important;
+    border-left:3px solid #79548d!important;
+    box-shadow:0 6px 26px #49364f14;
+    pointer-events:none; transition:opacity .2s ease;
+  }
+  /* El rótulo cede el espacio a las fichas y las capas al explorar el mapa. */
+  html body #inicio .wrap:has(.tejido-stage .tejido-stop.is-active) .municipal-home-intro,
+  html body #inicio .wrap:has(.tejido-stage.has-cortijo) .municipal-home-intro {opacity:0}
+}
+@media(min-width:1000px) and (max-height:650px){
+  html body #inicio.municipal-home > .wrap{--hero-map-width:100%}
+}
+@media(max-width:999px){
+  html body #inicio .municipal-home-intro{padding:24px 20px 16px!important}
+  html body #inicio #street-title{font-size:clamp(32px,5.5vw,47px)!important;max-width:22ch!important;text-wrap:pretty}
+  html body #inicio .municipal-home-intro>p:last-child{max-width:48ch}
+}
+@media(max-width:560px){
+  html body #inicio .tejido-routes{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  html body #inicio .tejido-route{padding:8px 4px!important;min-height:82px!important}
+  html body #inicio .tejido-route small{font-size:10px!important}
+  html body #inicio .tejido-bottom,html body #inicio .tejido-routes,html body #inicio .tejido-route-detail,html body #inicio .tejido-credit{width:calc(100% - 24px)}
+}
+@media(prefers-reduced-motion:reduce){html body #inicio .municipal-home-intro{transition:none!important}}
+}
