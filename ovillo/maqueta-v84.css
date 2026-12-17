@@ -173,3 +173,17 @@ html body #inicio .maqueta-hilo-trazo{stroke-width:3.5}
 html body #inicio .maqueta-hilo-sombra{stroke-width:4.5}
 @media(max-width:759px),(orientation:portrait){html body #inicio .maqueta-ficha.tiene-memoria{width:65%;max-width:340px}}
 }
+
+
+/* v89: continuous textile canvas, proportional full-bleed crop, exact projected anchors */
+@media screen{
+html body #inicio .maqueta-v84{aspect-ratio:auto;height:max(calc(100vw * 1672 / 941),calc(100svh - 64px));min-height:0}
+html body #inicio .maqueta-v84 picture,html body #inicio .maqueta-fondo{object-fit:cover;object-position:center}
+html body #inicio .maqueta-hilo-sombra{stroke:#49284690;stroke-width:6.5}
+html body #inicio .maqueta-hilo-trazo{stroke:#884a86;stroke-width:4.7;stroke-dasharray:3 1.4}
+html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro{filter:drop-shadow(0 1px 2px #e9d9c9)}
+@media(min-width:760px) and (orientation:landscape){
+html body #inicio .maqueta-v84{height:min(100svh,calc(100vw * 941 / 1672 * 1.22));min-height:calc(100vw * 941 / 1672)}
+html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro{width:26%!important}
+}
+}
