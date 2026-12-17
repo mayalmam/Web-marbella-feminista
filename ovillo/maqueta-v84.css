@@ -1,0 +1,100 @@
+/* v84 · Maqueta textil, fotográfica y adaptable a cada pantalla. */
+@media screen{
+html body #inicio .ovillo-intro.maqueta-activa>.tejido-stage,
+html body #inicio .ovillo-intro.maqueta-activa .cortijo-trigger{display:none!important}
+html body #inicio .maqueta-v84[hidden],html body #inicio .maqueta-ficha[hidden],html body #inicio .maqueta-memoria[hidden]{display:none!important}
+html body #inicio .maqueta-v84{position:relative; isolation:isolate; width:100%; overflow:hidden; background:#e9d8bd; aspect-ratio:941/1672}
+html body #inicio .maqueta-v84 picture,html body #inicio .maqueta-fondo{display:block;width:100%;height:100%;object-fit:contain}
+html body #inicio .maqueta-hilo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden}
+html body #inicio .maqueta-hilo path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+html body #inicio .maqueta-hilo-sombra{stroke:#49364f55;stroke-width:6;transform:translate(1px,2px)}
+html body #inicio .maqueta-hilo-trazo{stroke:#78447d;stroke-width:4;stroke-dasharray:3 1.5}
+html body #inicio .maqueta-puntos{position:absolute;inset:0;pointer-events:none;z-index:8}
+html body #inicio .maqueta-punto{
+  position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:44px;height:44px;
+  min-width:44px;min-height:44px;background:transparent!important;color:#fff!important;padding:0!important;
+  border:0!important;box-shadow:none!important;pointer-events:auto;cursor:pointer;touch-action:manipulation
+}
+html body #inicio .maqueta-punto span{
+  width:29px;height:29px;display:grid;place-items:center;background:#68366d;color:#fff;border:1.5px solid #fff9ee;
+  border-radius:50%;box-shadow:0 3px 6px #33213860;font:700 12px/1 Georgia,serif
+}
+html body #inicio .maqueta-punto[aria-pressed=true] span{background:#48334f;outline:3px solid #fff7e3;box-shadow:0 3px 10px #31213870}
+html body #inicio .maqueta-punto:focus-visible{outline:2px solid #44254c!important;outline-offset:1px!important}
+html body #inicio .maqueta-ficha{
+  position:absolute;z-index:6;left:var(--pos-x,49%);top:var(--pos-y,69%);transform:translateY(-32%);
+  width:44%;max-width:330px;color:#42283e;pointer-events:none;overflow:visible
+}
+html body #inicio .maqueta-capas{
+  position:relative;width:100%;aspect-ratio:1.45;display:grid;align-items:end;isolation:isolate;
+  margin-bottom:3px
+}
+html body #inicio .maqueta-edificio{
+  pointer-events:none;position:absolute;z-index:2;bottom:0;left:6%;width:92%;height:85%;object-fit:cover;
+  border:3px solid #f8f2e6;border-radius:4px;
+  box-shadow:1px 5px 0 #b8a892,4px 12px 14px #352a2255;transform:perspective(500px) rotateY(-7deg) rotateZ(-1.5deg);
+  transform-origin:50% 100%;background:#fbf6ee
+}
+html body #inicio .maqueta-ficha.tiene-maqueta .maqueta-edificio{
+  object-fit:contain;background:none;border:0;box-shadow:none;filter:drop-shadow(3px 8px 4px #352a2260);
+  width:100%;height:94%;left:0;transform:none
+}
+html body #inicio .maqueta-memoria{
+  pointer-events:none;position:absolute;z-index:1;top:-18%;left:5%;width:91%;height:80%;
+  object-fit:cover;filter:grayscale(1) contrast(.86);opacity:.62;transform:perspective(450px) rotateY(-10deg) rotateZ(2deg);
+  border:1px solid #fff8e6;border-radius:3px;box-shadow:0 7px 12px #352a2220
+}
+html body #inicio .maqueta-ficha-texto{
+  position:relative;display:grid;gap:4px;padding:8px 23px 8px 9px;margin:0;
+  background:#fffcf2ef;border:1px solid #d5c6cf;border-radius:6px;box-shadow:0 3px 10px #40313b24;pointer-events:auto
+}
+html body #inicio .maqueta-ficha-texto strong{display:block;font:700 clamp(11px,1.3vw,16px)/1.18 Georgia,serif;color:#42283e}
+html body #inicio .maqueta-ficha-texto a{font:700 clamp(10px,1vw,13px)/1.5 Arial,sans-serif;color:#69417e;white-space:nowrap}
+html body #inicio .maqueta-cerrar{position:absolute;top:3px;right:3px;min-width:24px;min-height:24px;border:0;background:transparent!important;color:#59415c!important;padding:0;font:20px/1 Arial,sans-serif;cursor:pointer}
+html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro{
+  position:absolute;z-index:9;left:5%;top:5%;width:42%!important;padding:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;opacity:1!important;pointer-events:none;text-align:left!important
+}
+html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro .municipal-eyebrow{
+  font:700 clamp(17px,3.8vw,40px)/1.04 Georgia,serif!important;letter-spacing:-.03em!important;color:#4f2447!important;text-transform:uppercase;
+  max-width:15ch;margin-bottom:9px!important
+}
+html body #inicio .wrap:has(.maqueta-activa) #street-title{
+  font:italic 400 clamp(18px,3.8vw,39px)/1.14 Georgia,serif!important;letter-spacing:-.025em!important;color:#4f2447!important;
+  max-width:22ch!important;text-wrap:pretty;margin:0!important
+}
+html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro>p:last-child{display:none!important}
+html body #inicio .maqueta-replay .maqueta-hilo-trazo{animation:maqueta-reveal 1.3s ease both}
+@keyframes maqueta-reveal{from{opacity:0}to{opacity:1}}
+/* Las dos filas de recorridos mantienen sus tres colores. */
+html body #inicio .tejido-routes{width:min(900px,calc(100% - 32px))!important;gap:12px!important;margin:18px auto 10px!important}
+html body #inicio .tejido-route{min-height:125px!important;border-radius:10px!important;padding:14px 12px!important;justify-content:center;text-align:center;gap:8px}
+html body #inicio .tejido-route span{font-size:clamp(14px,1.5vw,19px)!important;font-weight:700}
+html body #inicio .tejido-route small{font-size:clamp(12px,1.05vw,15px)!important;line-height:1.3!important}
+html body #recorrido .segments.v57-links .segment{
+  min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  align-items:stretch!important;gap:10px!important;padding:0 0 18px!important;overflow:hidden!important;border-radius:16px!important;text-align:center!important
+}
+html body #recorrido .segments.v57-links .segment .segment-retrato{width:100%;height:clamp(120px,15vw,210px);object-fit:cover;display:block;margin:0}
+html body #recorrido .segments.v57-links .segment span{padding:3px 12px 0;letter-spacing:.04em}
+html body #recorrido .segments.v57-links .segment strong{font-size:clamp(18px,2vw,27px)!important;padding:0 14px;line-height:1.2}
+@media(min-width:760px) and (orientation:landscape){
+  html body #inicio .maqueta-v84{aspect-ratio:1672/941}
+  html body #inicio .maqueta-ficha{left:4.7%!important;top:49%!important;width:25%;transform:none!important}
+  html body #inicio .maqueta-capas{aspect-ratio:1.7}
+  html body #inicio .maqueta-punto span{width:36px;height:36px;font-size:15px}
+  html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro{left:5%;top:10%;width:29%!important}
+  html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro .municipal-eyebrow{font-size:clamp(25px,3.5vw,54px)!important}
+  html body[data-view=inicio]:has(.maqueta-activa) header.municipal-header .brand{visibility:hidden!important}
+}
+@media(max-width:759px),(orientation:portrait){
+  html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro{left:7%;top:6%;width:50%!important}
+  html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro .municipal-eyebrow{font-size:clamp(19px,5.7vw,34px)!important}
+  html body #inicio .wrap:has(.maqueta-activa) #street-title{font-size:clamp(16px,4.6vw,27px)!important}
+  html body #inicio .tejido-routes{gap:7px!important;width:calc(100% - 24px)!important}
+  html body #inicio .tejido-route{min-height:108px!important;padding:9px 5px!important;border-radius:10px!important}
+  html body #inicio .tejido-route small{font-size:11px!important}
+  html body #recorrido .segments.v57-links .segment .segment-retrato{height:170px}
+}
+@media(prefers-reduced-motion:reduce){html body #inicio .maqueta-replay .maqueta-hilo-trazo{animation:none}}
+}
