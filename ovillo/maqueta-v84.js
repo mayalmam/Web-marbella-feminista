@@ -22,12 +22,12 @@ function init(){
     var size=Math.ceil(Math.hypot(aw,ah)*1.35);
     var cx=aw*(wide?.48:.50),cy=ah*(wide?.43:.43);
     canvas.style.width=canvas.style.height=size+'px';canvas.style.left=cx+'px';canvas.style.top=cy+'px';canvas.style.transform='translate(-50%,-50%) rotate('+angle+'deg) scaleY('+pitch+')';
-    var center=[36.5130,-4.8872],points=[];
+    var center=[36.5122,-4.8867],points=[];
     // Leaflet Web Mercator, with the same transform applied to the map and all anchors.
     function project(c){var R=6378137;return [R*c[1]*Math.PI/180,-R*Math.log(Math.tan(Math.PI/4+c[0]*Math.PI/360))];}
     var c0=project(center),geo=coords.map(function(c){var p=project(c),x=p[0]-c0[0],y=(p[1]-c0[1])*pitch;return [cos*x-sin*y,sin*x+cos*y];});
     var spanX=Math.max(...geo.map(p=>Math.abs(p[0]))),spanY=Math.max(...geo.map(p=>Math.abs(p[1])));
-    var scale=Math.min(aw*.34/spanX,ah*(wide?.31:.25)/spanY);
+    var scale=Math.min(aw*.34/spanX,ah*(wide?.31:.25)/spanY)*.84;
     var zoom=Math.log2(scale*2*Math.PI*6378137/256);
     if(map){map.invalidateSize({pan:false,animate:false});map.setView(center,zoom,{animate:false});}
     var left=area.offsetLeft,top=area.offsetTop;
