@@ -77,7 +77,27 @@ function init(){
   }
   var svg=stage.querySelector('.tejido-map'),base=svg.querySelector('.tejido-base');
   // v82: encuadre vertical centrado en las paradas. Mantiene el sistema original de coordenadas.
-  function fitMap(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;if(w/h<1){var cropW=Math.max(492,Math.min(1664,917*w/h)),cropH=Math.min(917,cropW*h/w);var cx=810,cy=460;var left=Math.max(0,Math.min(1664-cropW,cx-cropW/2));var top=Math.max(0,Math.min(917-cropH,cy-cropH/2));svg.setAttribute('viewBox',[left,top,cropW,cropH].join(' '));svg.setAttribute('preserveAspectRatio',cropW/cropH>w/h?'xMidYMid meet':'xMidYMid slice');}else{svg.setAttribute('viewBox','0 0 1664 917');svg.setAttribute('preserveAspectRatio','xMidYMid slice');}}
+  var zoomWidths=[1664,1050,760],zoomLevel=1;
+  var zoomControls=document.createElement('div');zoomControls.className='tejido-zoom';zoomControls.setAttribute('role','group');zoomControls.setAttribute('aria-label','Ajustar ampliación del mapa');
+  zoomControls.innerHTML='<button type="button" data-map-zoom="-1" aria-label="Alejar mapa" title="Alejar mapa">−</button><button type="button" data-map-zoom="1" aria-label="Acercar mapa" title="Acercar mapa">+</button>';
+  stage.appendChild(zoomControls);
+  function fitMap(){
+    var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+    var portrait=w/h<1;
+    stage.classList.toggle('is-portrait-map',portrait);zoomControls.hidden=!portrait;
+    if(portrait){
+      var cropW=zoomWidths[zoomLevel],left=Math.max(0,Math.min(1664-cropW,810-cropW/2));
+      svg.setAttribute('viewBox',[left,0,cropW,917].join(' '));
+      svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+      stage.style.setProperty('--map-art-height',Math.min(h,917*w/cropW)+'px');
+      zoomControls.querySelector('[data-map-zoom="-1"]').disabled=zoomLevel===0;
+      zoomControls.querySelector('[data-map-zoom="1"]').disabled=zoomLevel===zoomWidths.length-1;
+    }else{
+      svg.setAttribute('viewBox','0 0 1664 917');svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+      stage.style.removeProperty('--map-art-height');
+    }
+  }
+  zoomControls.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){clearSteps();reset();hideCard(true);zoomLevel=Math.max(0,Math.min(zoomWidths.length-1,zoomLevel+Number(b.dataset.mapZoom)));fitMap();});});
   fitMap();window.addEventListener('resize',fitMap);if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitMap).observe(stage);
   base.insertAdjacentHTML('afterend','<defs><clipPath id="cortijo-layer-clip"><path d="M470 132 Q504 103 580 110 L660 126 Q735 142 740 216 L733 263 Q690 306 600 307 L520 285 Q467 265 460 211Z"/></clipPath></defs><g class="cortijo-lift" aria-hidden="true" pointer-events="none"><path class="cortijo-shadow" d="M470 132 Q504 103 580 110 L660 126 Q735 142 740 216 L733 263 Q690 306 600 307 L520 285 Q467 265 460 211Z"/><g class="cortijo-depth"><path class="cortijo-depth-bottom" d="M470 132 Q504 103 580 110 L660 126 Q735 142 740 216 L733 263 Q690 306 600 307 L520 285 Q467 265 460 211Z"/><path class="cortijo-depth-top" d="M470 132 Q504 103 580 110 L660 126 Q735 142 740 216 L733 263 Q690 306 600 307 L520 285 Q467 265 460 211Z"/><path class="cortijo-depth-stitch" d="M470 132 Q504 103 580 110 L660 126 Q735 142 740 216 L733 263 Q690 306 600 307 L520 285 Q467 265 460 211Z"/></g><g class="cortijo-lift-surface"><image href="'+esc(base.getAttribute('href'))+'" width="1664" height="917" clip-path="url(#cortijo-layer-clip)"/><path d="M470 132 Q504 103 580 110 L660 126 Q735 142 740 216 L733 263 Q690 306 600 307 L520 285 Q467 265 460 211Z" fill="none" stroke="#fff9ee" stroke-width="5" stroke-dasharray="9 6"/></g></g>');
   svg.insertAdjacentHTML('beforeend','<g class="cortijo-links" aria-hidden="true" pointer-events="none" fill="none" stroke="#805297" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"><path class="cortijo-memory-line" d="M587 207 C490 183 410 173 348 173"/><path class="cortijo-story-line" d="M634 207 C870 110 1070 172 1300 173"/></g>');
