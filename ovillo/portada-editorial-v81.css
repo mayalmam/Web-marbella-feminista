@@ -157,3 +157,32 @@ html body #inicio .wrap:has(.tejido-stage.has-cortijo) .municipal-home-intro{opa
   html body #inicio .tejido-bottom{margin-top:12px!important}
 }
 }
+
+/* v83 · Vista de conjunto en vertical, sin estirar la fotografía. */
+@media screen{
+html body #inicio .tejido-stage.is-portrait-map{
+  background-color:#f1dfc4!important;
+  background-image:repeating-linear-gradient(0deg,#fff8eb55 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#ae89641a 0 1px,transparent 1px 3px)!important;
+}
+html body #inicio .tejido-stage.is-portrait-map .tejido-yarn{
+  bottom:max(12px,calc((100% - var(--map-art-height,100%))/2 + 5px))!important;
+}
+html body #inicio .tejido-stage.is-portrait-map .tejido-stop .outer{r:29px}
+html body #inicio .tejido-stage.is-portrait-map .tejido-stop .inner{r:25px}
+html body #inicio .tejido-stage.is-portrait-map .tejido-stop text{font-size:24px!important;dominant-baseline:middle;transform:translateY(-6px)}
+html body #inicio .tejido-stage.is-portrait-map .tejido-thread{stroke-width:7!important}
+html body #inicio .tejido-zoom{
+  position:absolute;z-index:16; right:12px; bottom:14px;display:flex;
+  border:1px solid #d5c6cf;border-radius:9px;overflow:hidden;
+  box-shadow:0 3px 14px #49364f20;background:#fffcf6ef;
+}
+html body #inicio .tejido-zoom[hidden]{display:none!important}
+html body #inicio .tejido-zoom button{
+  display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+  background:transparent!important;color:#69417e!important;font:600 25px/1 Arial,sans-serif;
+  border:0!important;border-radius:0!important;cursor:pointer;
+}
+html body #inicio .tejido-zoom button+button{border-left:1px solid #d5c6cf!important}
+html body #inicio .tejido-zoom button:disabled{opacity:.35}
+html body #inicio .tejido-zoom button:focus-visible{outline-offset:-3px!important}
+}
