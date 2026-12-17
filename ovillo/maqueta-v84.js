@@ -18,7 +18,7 @@ function init(){
     var w=scene.clientWidth,h=scene.clientHeight,wide=desktop.matches;
     // Rotación y proyección coherentes de las coordenadas del recorrido sobre la ilustración.
     // La imagen de ganchillo no es una cartografía topográfica.
-    var angle=(wide?-43:-20)*Math.PI/180,cs=Math.cos(angle),sn=Math.sin(angle),origin=wide?[w*.38,h*.49]:[w*.23,h*.41];
+    var angle=(wide?-43:-20)*Math.PI/180,cs=Math.cos(angle),sn=Math.sin(angle),origin=wide?[w*.35,h*.49]:[w*.23,h*.41];
     var scale=w*(wide?.31:.38)/(wide?.0066015:.0052327);
     var points=coords.map(function(c){var x=(c[1]-coords[0][1])*Math.cos(36.51*Math.PI/180),y=coords[0][0]-c[0];return [origin[0]+(x*cs-y*sn)*scale,origin[1]+(x*sn+y*cs)*scale*.82];});
     var delta=wide?[[0,0],[0,0],[-13,17],[14,-22],[27,18]]:[[0,0],[0,0],[-23,13],[15,-25],[28,20]];
@@ -36,9 +36,10 @@ function init(){
     ficha.classList.toggle('ficha-debajo',down);
     var fw=ficha.offsetWidth,fh=ficha.offsetHeight;
     var x=side?p[0]-fw*(ficha.classList.contains('tiene-memoria')?(selected===0&&wide?.60:.73):.50):p[0]-fw*.5;
+    if(wide&&!side)x=p[0]+34;
     var y=down?p[1]+22:p[1]-fh-16;
     // En móvil el encabezado tiene su propia zona, y todas las tarjetas permanecen dentro del mapa.
-    x=Math.max(9,Math.min(w-fw-9,x));y=Math.max(wide?12:h*.22,Math.min(h-fh-12,y));
+    x=Math.max(9,Math.min(w-fw-9,x));y=Math.max(wide?78:h*.22,Math.min(h-fh-12,y));
     ficha.style.left=x+'px';ficha.style.top=y+'px';
     var endX=Math.max(x+10,Math.min(x+fw-10,p[0])),endY=down?y:y+fh;
     guide.setAttribute('d','M'+p.join(' ')+' L'+endX+' '+endY);

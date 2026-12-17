@@ -152,3 +152,5 @@ html body #inicio .maqueta-punto span{width:29px;height:29px}
 html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro{top:5%;left:5%;width:51%!important}
 }
 }
+
+@media screen and (min-width:760px) and (orientation:landscape){html body #inicio .maqueta-ficha.memoria-superior .maqueta-memoria{max-height:124px}html body #inicio .maqueta-ficha.memoria-superior .maqueta-edificio{max-height:130px}}
