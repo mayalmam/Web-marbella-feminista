@@ -84,3 +84,76 @@ html body #inicio .tejido-bottom {margin:14px auto 8px!important}
 }
 @media(prefers-reduced-motion:reduce){html body #inicio .municipal-home-intro{transition:none!important}}
 }
+
+/* v82 · La primera pantalla es el mapa, también en formato vertical. */
+@media screen {
+html body[data-view="inicio"] .banner{display:none!important}
+html body[data-view="inicio"] header.municipal-header{
+  position:absolute!important; top:0; left:0; right:0; width:100%;
+  z-index:25; border:0!important; background:transparent!important;
+  pointer-events:none; box-shadow:none!important;
+}
+html body[data-view="inicio"] header.municipal-header .municipal-masthead,
+html body[data-view="inicio"] header.municipal-header .municipal-nav{background:transparent!important}
+html body[data-view="inicio"] header.municipal-header a,
+html body[data-view="inicio"] header.municipal-header button{pointer-events:auto}
+html body[data-view="inicio"] header.municipal-header .municipal-masthead .brand{
+  background:#fffcf6ef!important; padding:8px 12px; border-radius:3px;
+}
+html body[data-view="inicio"] header.municipal-header .municipal-nav .navlinks{
+  background:#fffcf6ef!important; border-radius:5px;
+}
+html body #inicio.municipal-home > .wrap{--hero-map-width:100%}
+html body #inicio .tejido-stage{
+  width:100%!important; height:100svh!important; aspect-ratio:auto!important;
+  background:#e9d8bd!important;
+}
+html body #inicio .municipal-home-intro{top:clamp(74px,10vh,125px)}
+html body #inicio .wrap:has(.tejido-stage .tejido-stop.is-active) .municipal-home-intro,
+html body #inicio .wrap:has(.tejido-stage.has-cortijo) .municipal-home-intro{opacity:0}
+@media(max-width:999px){
+  html body[data-view="inicio"] header.municipal-header{display:block!important; min-height:0!important;padding:0!important}
+  html body[data-view="inicio"] header.municipal-header .municipal-masthead{
+    display:flex!important;justify-content:flex-end!important; width:100%!important;
+    padding:12px 12px 0!important; margin:0!important; min-height:0!important; gap:0!important;
+  }
+  html body[data-view="inicio"] header.municipal-header .brand,
+  html body[data-view="inicio"] header.municipal-header .municipal-meta{display:none!important}
+  html body[data-view="inicio"] header.municipal-header .menu{
+    display:block!important;width:auto!important;min-height:44px!important;padding:8px 12px!important;
+    background:#fffcf6f5!important; border:1px solid #d5c6cf!important;
+    font-weight:700!important; box-shadow:0 2px 9px #49364f18;
+  }
+  html body[data-view="inicio"] header.municipal-header .municipal-nav{min-height:0!important;padding:0!important}
+  html body[data-view="inicio"] header.municipal-header .navlinks:not(.open){display:none!important}
+  html body[data-view="inicio"] header.municipal-header .navlinks.open{
+    display:flex!important;flex-direction:column;align-items:stretch!important;
+    width:min(270px,90%)!important;margin:8px 12px 0 auto!important;
+    padding:8px!important; pointer-events:auto; box-shadow:0 8px 24px #49364f33;
+  }
+  html body #inicio .municipal-home-intro{
+    position:absolute;z-index:11;left:12px;top:12px;
+    width:min(58%,260px)!important;
+    padding:12px 13px!important;
+    background:#fffcf6ec!important;
+    border-left:3px solid #79548d!important;
+    box-shadow:0 4px 16px #49364f16; pointer-events:none;
+  }
+  html body #inicio .municipal-home-intro .municipal-eyebrow{font-size:9px!important;letter-spacing:.08em!important;margin:0 0 7px!important}
+  html body #inicio #street-title{font-size:clamp(21px,5.5vw,36px)!important;letter-spacing:-.05em!important;line-height:1.04!important;margin:0!important;max-width:none!important;text-wrap:pretty}
+  html body #inicio .municipal-home-intro>p:last-child{display:none!important}
+  html body #inicio .tejido-stage{height:100svh!important}
+  html body #inicio .tejido-yarn{width:13%!important;bottom:4%!important}
+  html body #inicio .tejido-stage .tejido-preview{width:23%!important}
+}
+@media(max-width:760px){
+  html body #inicio .tejido-stage{height:calc(100svh - 65px - env(safe-area-inset-bottom,0px))!important}
+  html body[data-view="inicio"] .street-mobile-nav{
+    min-height:65px!important;padding:4px 4px max(5px,env(safe-area-inset-bottom))!important;
+    background:#fffcf6f5!important;gap:4px!important;
+  }
+  html body[data-view="inicio"] .street-mobile-nav a{min-height:54px!important;padding:3px!important;border-radius:8px!important}
+  html body[data-view="inicio"] .street-mobile-nav a>span{font-size:22px!important;height:22px!important}
+  html body #inicio .tejido-bottom{margin-top:12px!important}
+}
+}
