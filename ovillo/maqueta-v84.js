@@ -6,9 +6,12 @@ function init(){
   if(!stage||host.querySelector('.maqueta-v84'))return;
   var stops=[{"name":"Cortijo de Miraflores – El Trapiche","photo":"fotosrevista/paradas/01%20Cortijo%20de%20Miraflores%20%E2%80%93%20El%20Trapiche/1_el_cortijo_miraflores.jpg","memory":"fotosrevista/paradas/01%20Cortijo%20de%20Miraflores%20%E2%80%93%20El%20Trapiche/DSC_0050.jpg","model":"ovillo/relieves/cortijo-edificio-v78.webp"},{"name":"Calle Ancha – Plaza del Santo Cristo – Calle Lobatas","photo":"fotosrevista/paradas/02%20Calle%20Ancha%20%E2%80%93%20Plaza%20del%20Santo%20Cristo%20%E2%80%93%20Calle%20Lobatas/2_calle_ancha.jpg","memory":"fotosrevista/Retrato%20urbano%20junto%20al%20caf%C3%A9.png","model":""},{"name":"Plaza de la Victoria","photo":"fotosrevista/paradas/03%20Plaza%20de%20la%20Victoria/3_plaza_victoria.jpg","memory":"","model":""},{"name":"Plaza de los Naranjos – Ayuntamiento","photo":"fotosrevista/paradas/04%20Plaza%20de%20los%20Naranjos%20%E2%80%93%20Ayuntamiento/4_Plaza_naranjos.jpg","memory":"fotosrevista/paradas/04%20Plaza%20de%20los%20Naranjos%20%E2%80%93%20Ayuntamiento/DSC_0132.jpg","model":""},{"name":"Fuente – Ermita de Santiago","photo":"fotosrevista/paradas/05%20Fuente%20%E2%80%93%20Ermita%20de%20Santiago/5_ermita_santiago.jpg","memory":"fotosrevista/paradas/05%20Fuente%20%E2%80%93%20Ermita%20de%20Santiago/DSC_0133.jpg","model":""}];
   var desktop=window.matchMedia('(min-width: 760px) and (orientation: landscape)');
-  var coords=[[36.51608,-4.88933],[36.51221,-4.88508],[36.51009,-4.88606],[36.51044,-4.88516],[36.509998,-4.885156]];
+  var geometry={"wide":{"size":[1672,941],"points":[[52.3116,28.54198],[69.95933,41.16366],[68.80203,54.31456],[71.57596,50.1796],[72.02392,53.09671]],"route":[[52.3116,28.54198],[52.26615,27.37726],[52.43062,27.27949],[52.59749,27.31243],[53.24342,27.97237],[53.51495,27.67481],[53.5634,27.62168],[53.69916,27.49734],[53.73086,27.53985],[53.77273,27.56323],[53.81998,27.56642],[53.86842,27.54835],[53.91268,27.5101],[53.94856,27.45696],[53.97249,27.3932],[53.98206,27.32519],[54.11782,27.19872],[54.23445,27.08927],[54.39234,26.89054],[55.89533,24.59724],[56.00897,24.40489],[56.1238,24.43358],[56.3439,24.43677],[57.12739,24.76727],[57.19737,24.82147],[58.04665,25.47928],[58.16089,25.56854],[58.25718,25.64825],[58.4055,25.43358],[58.51854,25.52285],[58.72548,25.68969],[59.25598,26.09883],[59.45514,26.25611],[59.65849,26.43996],[60.28529,26.95324],[60.64055,27.27843],[60.80383,27.40064],[61.35945,27.89798],[61.92883,28.42827],[62.42703,28.97131],[62.69498,29.27099],[64.33014,32.14878],[65.37081,34.18491],[65.39952,34.24655],[65.73206,34.95005],[66.82356,37.52816],[67.48684,39.39107],[68.09211,38.99044],[68.82835,38.49522],[69.44318,40.70563],[69.49342,40.66844],[69.52213,40.79384],[69.65012,40.80978],[69.72608,41.28374],[69.95933,41.16366],[69.72608,41.28374],[69.65012,40.80978],[69.52213,40.79384],[69.49342,40.66844],[69.44318,40.70563],[69.53828,41.09564],[69.61184,41.52922],[69.67344,42.20935],[69.83194,43.70244],[69.94318,45.09352],[69.99462,45.6695],[70.14175,47.21998],[70.16447,47.4474],[70.20156,48.09139],[70.16208,48.23698],[70.12081,48.30818],[70.41687,48.7577],[70.24402,49.15303],[70.45096,49.57173],[70.70036,50.18491],[70.52931,50.30712],[71.02392,51.7152],[70.77333,51.87779],[69.6567,52.82147],[68.99701,53.50053],[68.91029,53.39957],[68.68062,53.64825],[68.72428,53.73433],[68.60885,53.88948],[68.44258,54.11265],[68.59151,54.30712],[68.80203,54.31456],[68.59151,54.30712],[68.44258,54.11265],[68.60885,53.88948],[68.72428,53.73433],[68.68062,53.64825],[68.91029,53.39957],[68.99701,53.50053],[69.6567,52.82147],[70.77333,51.87779],[71.02392,51.7152],[70.52931,50.30712],[70.70036,50.18491],[71.1561,49.75239],[71.2488,49.63868],[71.57596,50.1796],[71.2488,49.63868],[71.1561,49.75239],[70.70036,50.18491],[70.52931,50.30712],[71.02392,51.7152],[70.98385,51.79384],[71.13397,52.21892],[71.23086,52.4899],[71.39354,52.95537],[71.561,53.05845],[71.87022,52.7949],[71.94199,52.84591],[72.02392,53.09671]]},"portrait":{"size":[941,1672],"points":[[34.2423,40.86842],[62.47609,52.20634],[59.26886,60.26196],[64.29968,58.19258],[64.76514,60.11423]],"route":[[34.2423,40.86842],[34.27843,40.12679],[34.56217,40.09689],[34.83847,40.15012],[35.85228,40.689],[36.33475,40.55383],[36.42083,40.5299],[36.65994,40.47727],[36.70776,40.51017],[36.77577,40.53349],[36.85441,40.54486],[36.93624,40.54246],[37.01488,40.52691],[37.0797,40.5],[37.1254,40.46471],[37.14772,40.42344],[37.38682,40.36962],[37.59192,40.32356],[37.8746,40.22847],[40.6068,39.07416],[40.81509,38.97488],[41.00319,39.01555],[41.37088,39.05921],[42.64718,39.41866],[42.7577,39.46591],[44.11158,40.04306],[44.29437,40.12141],[44.4474,40.19019],[44.7152,40.08373],[44.89479,40.16148],[45.22529,40.30562],[46.07014,40.66567],[46.38789,40.80263],[46.70988,40.95754],[47.70563,41.40132],[48.2678,41.67404],[48.52922,41.78289],[49.40808,42.20215],[50.30606,42.64533],[51.08608,43.08313],[51.50372,43.32356],[53.9543,45.44916],[55.49416,46.93062],[55.5356,46.97488],[56.02232,47.48146],[57.59511,49.31459],[58.52072,50.61483],[59.57067,50.47907],[60.84697,50.30861],[61.65887,51.81818],[61.74601,51.80502],[61.78215,51.88935],[61.99469,51.92344],[62.07545,52.23624],[62.47609,52.20634],[62.07545,52.23624],[61.99469,51.92344],[61.78215,51.88935],[61.74601,51.80502],[61.65887,51.81818],[61.78002,52.08194],[61.86079,52.36962],[61.89798,52.80921],[62.017,53.77931],[62.06801,54.67703],[62.09883,55.04904],[62.19341,56.05323],[62.20935,56.20096],[62.20829,56.61364],[62.12859,56.69737],[62.05313,56.73445],[62.50372,57.07416],[62.17641,57.29007],[62.48034,57.5933],[62.83847,58.02691],[62.54091,58.07117],[63.23061,59.05263],[62.79596,59.10646],[60.83953,59.48624],[59.67269,59.78708],[59.53773,59.70634],[59.13071,59.81938],[59.19447,59.88218],[58.98725,59.95694],[58.68757,60.06579],[58.91817,60.21651],[59.26886,60.26196],[58.91817,60.21651],[58.68757,60.06579],[58.98725,59.95694],[59.19447,59.88218],[59.13071,59.81938],[59.53773,59.70634],[59.67269,59.78708],[60.83953,59.48624],[62.79596,59.10646],[63.23061,59.05263],[62.54091,58.07117],[62.83847,58.02691],[63.64081,57.84211],[63.80659,57.78828],[64.29968,58.19258],[63.80659,57.78828],[63.64081,57.84211],[62.83847,58.02691],[62.54091,58.07117],[63.23061,59.05263],[63.15515,59.0945],[63.36451,59.39055],[63.49947,59.58014],[63.72689,59.90431],[63.99575,60.00179],[64.53773,59.89533],[64.6525,59.94139],[64.76514,60.11423]]},"coordinates":[[36.51608,-4.88933],[36.5122086,-4.885071],[36.51009,-4.88606],[36.51052,-4.88508],[36.5099811,-4.8851036]]};
+  var directions=["right","left","upper-right","lower-right","lower-left","upper-left"];
+  // Barajado reproducible durante la visita: las fotos no saltan al cambiar de parada.
+  for(var k=directions.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=directions[k];directions[k]=directions[j];directions[j]=t;}
   var scene=document.createElement('section');scene.className='maqueta-v84';scene.hidden=true;scene.setAttribute('aria-label','Maqueta textil interactiva del recorrido 1');
-  scene.innerHTML='<picture><source media="(min-width: 760px) and (orientation: landscape)" srcset="ovillo/maqueta-v84-horizontal.webp"><img class="maqueta-fondo" src="ovillo/maqueta-v84-vertical.webp" alt="Maqueta artística de Marbella en ganchillo, junto al mar" width="941" height="1672"></picture><svg class="maqueta-hilo" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="maqueta-hilo-sombra"/><path class="maqueta-hilo-trazo"/><path class="maqueta-hilo-guia"/><path class="maqueta-hilo-ficha"/></svg><div class="maqueta-puntos" role="group" aria-label="Cinco paradas del recorrido 1"></div><article class="maqueta-ficha" aria-live="polite" hidden><div class="maqueta-capas"><img class="maqueta-memoria" alt=""><img class="maqueta-edificio" alt=""></div><div class="maqueta-ficha-texto"><strong></strong><a>Ver parada →</a><button type="button" class="maqueta-cerrar" aria-label="Cerrar imagen">×</button></div></article>';
+  scene.innerHTML='<picture><source media="(min-width: 760px) and (orientation: landscape)" srcset="ovillo/maqueta-v88-horizontal.webp"><img class="maqueta-fondo" src="ovillo/maqueta-v88-vertical.webp" alt="Maqueta textil de Marbella basada en calles, edificios y costa de OpenStreetMap" width="941" height="1672"></picture><svg class="maqueta-hilo" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="maqueta-hilo-sombra"/><path class="maqueta-hilo-trazo"/><path class="maqueta-hilo-guia"/><path class="maqueta-hilo-ficha"/><g class="maqueta-anclas"/></svg><div class="maqueta-puntos" role="group" aria-label="Cinco paradas del recorrido 1"></div><article class="maqueta-ficha" aria-live="polite" hidden><div class="maqueta-capas"><img class="maqueta-memoria" alt=""><img class="maqueta-edificio" alt=""></div><div class="maqueta-ficha-texto"><strong></strong><a>Ver parada →</a><button type="button" class="maqueta-cerrar" aria-label="Cerrar imagen">×</button></div></article>';
   stage.before(scene);
   var ficha=scene.querySelector('.maqueta-ficha'),photo=scene.querySelector('.maqueta-edificio'),memory=scene.querySelector('.maqueta-memoria'),link=ficha.querySelector('a');
   var buttons=stops.map(function(s,i){var b=document.createElement('button');b.type='button';b.className='maqueta-punto';b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>';b.setAttribute('aria-label','Parada '+(i+1)+': '+s.name);b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){openStop(i);});scene.querySelector('.maqueta-puntos').append(b);return b;});
@@ -16,40 +19,43 @@ function init(){
   function fit(){
     if(scene.hidden||!scene.clientWidth)return;
     var w=scene.clientWidth,h=scene.clientHeight,wide=desktop.matches;
-    // Rotación y proyección coherentes de las coordenadas del recorrido sobre la ilustración.
-    // La imagen de ganchillo no es una cartografía topográfica.
-    var angle=(wide?-43:-20)*Math.PI/180,cs=Math.cos(angle),sn=Math.sin(angle),origin=wide?[w*.35,h*.49]:[w*.23,h*.41];
-    var scale=w*(wide?.31:.38)/(wide?.0066015:.0052327);
-    var points=coords.map(function(c){var x=(c[1]-coords[0][1])*Math.cos(36.51*Math.PI/180),y=coords[0][0]-c[0];return [origin[0]+(x*cs-y*sn)*scale,origin[1]+(x*sn+y*cs)*scale*.82];});
-    var delta=wide?[[0,0],[0,0],[-13,17],[14,-22],[27,18]]:[[0,0],[0,0],[-23,13],[15,-25],[28,20]];
+    var map=wide?geometry.wide:geometry.portrait;
+    var project=function(p){return [p[0]*w/100,p[1]*h/100]};
+    var points=map.points.map(project);
+    // Las etiquetas se separan de los anclajes verdaderos solo cuando se solapan.
+    var delta=wide?[[0,0],[0,0],[-22,19],[15,-24],[33,20]]:[[0,0],[0,0],[-25,15],[11,-24],[29,24]];
     var anchors=points.map(function(p,i){return [p[0]+delta[i][0],p[1]+delta[i][1]]});
     buttons.forEach(function(b,i){b.style.left=anchors[i][0]+'px';b.style.top=anchors[i][1]+'px';});
     var svg=scene.querySelector('.maqueta-hilo');svg.setAttribute('viewBox','0 0 '+w+' '+h);
-    var d=points.map(function(p,i){return (i?'L':'M')+p.join(' ');}).join(' ');
+    var d=map.route.map(project).map(function(p,i){return (i?'L':'M')+p.join(' ');}).join(' ');
     svg.querySelectorAll('.maqueta-hilo-sombra,.maqueta-hilo-trazo').forEach(function(path){path.setAttribute('d',d);});
     svg.querySelector('.maqueta-hilo-guia').setAttribute('d',points.map(function(p,i){return 'M'+p.join(' ')+' L'+anchors[i].join(' ')}).join(' '));
+    svg.querySelector('.maqueta-anclas').innerHTML=points.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#68366d" stroke="#fff9ee" stroke-width="1"/>'}).join('');
     var guide=svg.querySelector('.maqueta-hilo-ficha');
     if(selected<0||ficha.hidden){guide.setAttribute('d','');return;}
-    var p=anchors[selected],side=selected%2===0,down=selected===2||selected===4||(wide&&selected===0);
-    ficha.classList.toggle('memoria-lateral',side);
-    ficha.classList.toggle('memoria-superior',!side);
-    ficha.classList.toggle('ficha-debajo',down);
-    var fw=ficha.offsetWidth,fh=ficha.offsetHeight;
-    var x=side?p[0]-fw*(ficha.classList.contains('tiene-memoria')?(selected===0&&wide?.60:.73):.50):p[0]-fw*.5;
-    if(wide&&!side)x=p[0]+34;
-    var y=down?p[1]+22:p[1]-fh-16;
-    // En móvil el encabezado tiene su propia zona, y todas las tarjetas permanecen dentro del mapa.
-    x=Math.max(9,Math.min(w-fw-9,x));y=Math.max(wide?78:h*.22,Math.min(h-fh-12,y));
-    ficha.style.left=x+'px';ficha.style.top=y+'px';
-    var endX=Math.max(x+10,Math.min(x+fw-10,p[0])),endY=down?y:y+fh;
+    var p=anchors[selected],fw=ficha.offsetWidth,fh=ficha.offsetHeight,gap=24;
+    var options=[[p[0]+gap,p[1]-fh/2],[p[0]-fw-gap,p[1]-fh/2],[p[0]+gap,p[1]-fh-gap],[p[0]+gap,p[1]+gap],[p[0]-fw-gap,p[1]+gap],[p[0]-fw-gap,p[1]-fh-gap]];
+    var title=document.querySelector('#inicio .municipal-home-intro'),sr=scene.getBoundingClientRect(),tr=title&&title.getBoundingClientRect();
+    var box=tr?[tr.left-sr.left,tr.top-sr.top,tr.right-sr.left,tr.bottom-sr.top]:[0,0,0,0];
+    var best=null,score=Infinity;
+    options.forEach(function(q,k){
+      var x=Math.max(9,Math.min(w-fw-9,q[0])),y=Math.max(8,Math.min(h-fh-12,q[1]));
+      var sc=Math.hypot(x-q[0],y-q[1])*2+(k===directions.indexOf(ficha.dataset.direction)?0:8);
+      var ov=Math.max(0,Math.min(x+fw,box[2])-Math.max(x,box[0]))*Math.max(0,Math.min(y+fh,box[3])-Math.max(y,box[1]));
+      sc+=ov*.1;
+      anchors.forEach(function(a){if(a[0]>x-20&&a[0]<x+fw+20&&a[1]>y-20&&a[1]<y+fh+20)sc+=300});
+      if(sc<score){score=sc;best=[x,y];}
+    });
+    var x=best[0],y=best[1];ficha.style.left=x+'px';ficha.style.top=y+'px';
+    var endX=Math.max(x,Math.min(x+fw,p[0])),endY=Math.max(y,Math.min(y+fh,p[1]));
     guide.setAttribute('d','M'+p.join(' ')+' L'+endX+' '+endY);
   }
   function openStop(i){
-    selected=i;var s=stops[i];buttons.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i));});ficha.hidden=false;ficha.classList.toggle('memoria-lateral',i%2===0);ficha.classList.toggle('memoria-superior',i%2!==0);
+    selected=i;var s=stops[i];buttons.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i));});ficha.hidden=false;ficha.dataset.direction=directions[i];
     photo.src=s.model||s.photo;photo.alt=s.model?'Recreación artística del Cortijo de Miraflores':'Imagen de '+s.name;
     ficha.classList.toggle('tiene-maqueta',!!s.model);ficha.classList.toggle('tiene-memoria',!!s.memory);
     memory.hidden=!s.memory;
-    if(s.memory){memory.src=s.memory;memory.alt='Otra fotografía del mismo lugar en blanco y negro';}else memory.removeAttribute('src');
+    if(s.memory){memory.src=s.memory;memory.alt='Fotografía de memoria en blanco y negro';}else memory.removeAttribute('src');
     ficha.querySelector('strong').textContent=String(i+1).padStart(2,'0')+' · '+s.name;
     link.href='#parada-'+(i+1);fit();
   }
@@ -59,7 +65,7 @@ function init(){
   host.querySelectorAll('[data-tejido-route]').forEach(function(b){b.addEventListener('click',function(){activate(Number(b.dataset.tejidoRoute));});});
   var replay=host.querySelector('#tejido-replay');if(replay)replay.addEventListener('click',function(){if(scene.hidden)return;scene.classList.remove('maqueta-replay');void scene.offsetWidth;scene.classList.add('maqueta-replay');openStop(0);});
   if(desktop.addEventListener)desktop.addEventListener('change',fit);else desktop.addListener(fit);
-  photo.addEventListener('load',fit);memory.addEventListener('load',fit);openStop(0);activate(0);if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(scene);else window.addEventListener('resize',fit);var credit=host.querySelector('.tejido-credit');if(credit)credit.textContent='Maqueta artística de Marbella · Posición relativa orientativa de las paradas; consulta el recorrido real en su ficha.';
+  photo.addEventListener('load',fit);memory.addEventListener('load',fit);openStop(0);activate(0);if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(scene);else window.addEventListener('resize',fit);var credit=host.querySelector('.tejido-credit');if(credit)credit.innerHTML='Maqueta textil sobre cartografía de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · Trayecto peatonal calculado, pendiente de validación presencial.';
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

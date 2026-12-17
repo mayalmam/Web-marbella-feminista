@@ -154,3 +154,22 @@ html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro{top:5%;left:5
 }
 
 @media screen and (min-width:760px) and (orientation:landscape){html body #inicio .maqueta-ficha.memoria-superior .maqueta-memoria{max-height:124px}html body #inicio .maqueta-ficha.memoria-superior .maqueta-edificio{max-height:130px}}
+
+/* v88 – seis composiciones de fotografías; cada visita mantiene su barajado. */
+@media screen{
+html body #inicio .maqueta-ficha.tiene-memoria{width:32%;max-width:400px}
+html body #inicio .maqueta-ficha.tiene-memoria .maqueta-capas{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:4px}
+html body #inicio .maqueta-ficha.tiene-memoria .maqueta-edificio,html body #inicio .maqueta-ficha.tiene-memoria .maqueta-memoria{grid-row:1;margin:0;align-self:center}
+html body #inicio .maqueta-ficha.tiene-memoria .maqueta-edificio{grid-column:1}
+html body #inicio .maqueta-ficha.tiene-memoria .maqueta-memoria{grid-column:2;transform:rotate(-3deg);opacity:.86;object-fit:contain}
+html body #inicio .maqueta-ficha:is([data-direction=left],[data-direction=upper-left],[data-direction=lower-left]) .maqueta-edificio{grid-column:2}
+html body #inicio .maqueta-ficha:is([data-direction=left],[data-direction=upper-left],[data-direction=lower-left]) .maqueta-memoria{grid-column:1;transform:rotate(3deg)}
+html body #inicio .maqueta-ficha:is([data-direction=upper-right],[data-direction=upper-left]) .maqueta-memoria{align-self:start;margin-bottom:clamp(20px,3vw,48px)}
+html body #inicio .maqueta-ficha:is([data-direction=upper-right],[data-direction=upper-left]) .maqueta-edificio{align-self:end;margin-top:clamp(20px,3vw,48px)}
+html body #inicio .maqueta-ficha:is([data-direction=lower-right],[data-direction=lower-left]) .maqueta-memoria{align-self:end;margin-top:clamp(20px,3vw,48px)}
+html body #inicio .maqueta-ficha:is([data-direction=lower-right],[data-direction=lower-left]) .maqueta-edificio{align-self:start;margin-bottom:clamp(20px,3vw,48px)}
+html body #inicio .maqueta-ficha:not(.tiene-maqueta) .maqueta-edificio{border-radius:11px;object-fit:contain}
+html body #inicio .maqueta-hilo-trazo{stroke-width:3.5}
+html body #inicio .maqueta-hilo-sombra{stroke-width:4.5}
+@media(max-width:759px),(orientation:portrait){html body #inicio .maqueta-ficha.tiene-memoria{width:65%;max-width:340px}}
+}
