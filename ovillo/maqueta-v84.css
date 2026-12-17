@@ -98,3 +98,38 @@ html body #recorrido .segments.v57-links .segment strong{font-size:clamp(18px,2v
 }
 @media(prefers-reduced-motion:reduce){html body #inicio .maqueta-replay .maqueta-hilo-trazo{animation:none}}
 }
+
+/* v85: plano geográfico con dirección coherente y fotografía de memoria visible. */
+@media screen{
+html body #inicio .maqueta-v84{background:#e8d9c3}
+html body #inicio .maqueta-v84 picture{opacity:.16;filter:blur(1px)}
+html body #inicio .maqueta-geografia{position:absolute;inset:0;overflow:hidden;background:#e8dbbd;isolation:isolate}
+html body #inicio .maqueta-realmap{position:absolute;transform-origin:center;z-index:0;background:#e8dbbd!important}
+html body #inicio .maqueta-realmap .leaflet-tile-pane{filter:sepia(.52) saturate(.72) contrast(1.02)}
+html body #inicio .maqueta-grano{position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(45deg,#fff3 0 1px,#725b3417 1px 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,#fff3 0 1px,transparent 1px 4px);mix-blend-mode:multiply;opacity:.5}
+html body #inicio .maqueta-atribucion{position:absolute;bottom:4px;right:4px;z-index:3;font:10px/1.3 Arial,sans-serif;background:#fff9;padding:2px 4px;border-radius:3px}
+html body #inicio .maqueta-geografia:not(.x){box-shadow:inset 0 0 35px #8c765744}
+html body #inicio .maqueta-v84:not(.geo-ready) .maqueta-geografia:before{content:'Cargando plano geográfico…';position:absolute;inset:0;display:grid;place-items:center;z-index:2;color:#524437;font-weight:600;pointer-events:none}
+html body #inicio .maqueta-v84.geo-unavailable .maqueta-geografia:before{content:'No se pudo cargar el plano geográfico'}
+html body #inicio .maqueta-guia-pins{stroke:#5a355e;stroke-width:1.5;stroke-dasharray:none}
+html body #inicio .maqueta-hilo-trazo{stroke-width:4;stroke-dasharray:6 2}
+html body #inicio .maqueta-ficha{left:4%!important;top:auto!important;bottom:5%!important;transform:none!important;width:54%;max-width:330px;z-index:10}
+html body #inicio .maqueta-capas{display:flex;flex-direction:column;align-items:flex-start;aspect-ratio:auto;gap:4px}
+html body #inicio .maqueta-memoria{position:relative;top:auto;left:auto;width:90%;height:auto;max-height:120px;aspect-ratio:1.65;object-fit:contain;opacity:.84;transform:rotate(-2deg);background:#eee3cf;border:1px solid #fff9}
+html body #inicio .maqueta-edificio,html body #inicio .maqueta-ficha.tiene-maqueta .maqueta-edificio{position:relative;left:8%;bottom:auto;width:92%;height:auto;max-height:135px;aspect-ratio:1.65;object-fit:contain;transform:rotate(1deg);margin:0}
+html body #inicio .maqueta-ficha:not(.tiene-maqueta) .maqueta-edificio{background:#f7ecd9}
+html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro{top:3%;left:5%;width:58%!important;background:#f2e8d7d9!important;border-radius:7px;padding:8px!important}
+@media(min-width:760px) and (orientation:landscape){
+html body #inicio .maqueta-geografia{left:29%;mask-image:linear-gradient(to right,transparent,#000 10%)}
+html body #inicio .maqueta-ficha{left:4%!important;top:auto!important;bottom:8%!important;width:25%;max-width:346px}
+html body #inicio .maqueta-memoria{width:93%;max-height:190px}
+html body #inicio .maqueta-edificio,html body #inicio .maqueta-ficha.tiene-maqueta .maqueta-edificio{max-height:195px}
+html body #inicio .wrap:has(.maqueta-activa) .municipal-home-intro{top:7%;left:4%;width:25%!important;background:none!important;padding:0!important}
+}
+@media(max-width:759px),(orientation:portrait){
+html body #inicio .maqueta-v84{aspect-ratio:941/1760}
+html body #inicio .maqueta-ficha{bottom:4%!important;left:4%!important;width:55%}
+html body #inicio .maqueta-memoria{max-height:105px}
+html body #inicio .maqueta-edificio,html body #inicio .maqueta-ficha.tiene-maqueta .maqueta-edificio{max-height:110px}
+}
+}
