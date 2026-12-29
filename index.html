@@ -281,9 +281,18 @@ function gallery(n,type){
  return '<div class="album" data-stop="'+n+'" data-kind="'+type+'"><div class="albumHead"><h2>'+info[3]+'</h2><small aria-live="polite"></small></div><button class="bigPic" aria-label="Ampliar fotografía"><img alt=""><i aria-hidden="true">⤢</i></button><div class="strip">'+ids.map((id,k)=>'<button aria-label="Fotografía '+(k+1)+'"><img loading="lazy" alt="" src="'+imgOf(id)+'"></button>').join('')+'</div><div class="controls"><button aria-label="Anterior">‹</button><b></b><button aria-label="Siguiente">›</button></div>'+(info[4]?'<p class="small">'+info[4]+'</p>':'')+'</div>'
 }
 function swipe(el,move){
- let x,y;
- el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
- el.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>40&&Math.abs(dx)>1.4*Math.abs(dy))move(dx<0?1:-1)},{passive:true})
+ let start=null;
+ el.addEventListener('touchstart',e=>{
+   const t=e.touches[0];
+   start=e.touches.length===1 && (window.visualViewport?.scale||1)<=1.01?[t.clientX,t.clientY]:null
+ },{passive:true});
+ el.addEventListener('touchcancel',()=>start=null,{passive:true});
+ el.addEventListener('touchend',e=>{
+   const point=start;start=null;
+   if(!point||e.touches.length||(window.visualViewport?.scale||1)>1.01)return;
+   const t=e.changedTouches[0],dx=t.clientX-point[0],dy=t.clientY-point[1];
+   if(Math.abs(dx)>40&&Math.abs(dx)>1.4*Math.abs(dy))move(dx<0?1:-1)
+ },{passive:true})
 }
 function setupAlbums(){
  panel.querySelectorAll('.album').forEach(box=>{
@@ -468,6 +477,48 @@ body:has(#detail[open]){overflow:hidden}
 #detail #title{font-size:14px;line-height:20px}
 #detail #viewer{gap:4px}
 }
+}
+</style><style>
+@media screen and (max-width:720px) and (orientation:portrait){
+ #loom .wrap{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ #loom .controls{max-width:calc(100% - 8px)}
+ #loom .controls button{flex:1 1 48px;min-width:0}
+ #loom div[aria-live]{width:100%}
+ #loom h3{display:grid;align-content:center;min-height:2.24em}
+ #loom #blurb{margin-inline:auto;min-height:66px}
+ #rack{height:clamp(208px,36svh,400px)}
+ #rack .orb{width:min(57vw,29svh)}
+ #map aside{line-height:14px;padding:4px 8px}
+ #map #status{font-size:13px;line-height:18px;padding:8px 12px}
+ #pages .mast{flex-wrap:wrap}
+}
+@media screen and (max-width:720px) and (max-height:730px) and (orientation:portrait){
+ #loom #question{font-size:26px;margin:0 12px}
+ #loom h3{font-size:22px;margin:4px auto}
+ #loom #blurb{font-size:15px;line-height:20px;min-height:60px}
+ #loom .controls{margin:8px 0}
+ #loom #apply{padding-block:12px}
+ #loom .wrap{padding-top:0}
+ main #hint{font-size:13px}
+}
+@media screen and (orientation:landscape) and (max-height:500px){
+ #map header{width:calc(100% - 16px);top:8px}
+ #map header button{font-size:12px;padding:8px}
+ #map #status{width:calc(100% - 248px);max-width:58%;font-size:12px;line-height:15px;padding:6px 8px}
+ #map aside{font-size:10px;padding:4px}
+ #map nav button{min-height:36px}
+ #loom .wrap{display:grid;grid-template-columns:48% 52%;grid-template-rows:auto auto 1fr auto auto;justify-items:center;padding:0 8px 8px}
+ #loom .top{grid-column:1/-1}
+ #loom #question{grid-column:2;font-size:22px;margin:0}
+ #loom #rack{grid-column:1;grid-row:2/6;height:70svh}
+ #loom #rack .orb{width:min(30vw,50svh)}
+ #loom #rack img{width:27%;left:10%}
+ #loom #rack img+img{left:auto;right:10%}
+ #loom h3{font-size:20px;margin:8px auto}
+ #loom p{font-size:14px;line-height:18px;width:94%;min-height:0}
+ #loom .controls{margin:8px 0;max-width:98%}
+ #loom .controls button{width:min(6.6vw,48px);height:40px}
+ #loom #apply{padding:8px 24px;min-height:44px}
 }
 </style><dialog id="loom" aria-labelledby="question"><div class="wrap">
 <div class="top"><button id="leave">← Volver</button><small>MARBELLA DIVERSA</small></div>
