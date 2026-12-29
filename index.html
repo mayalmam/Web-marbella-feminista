@@ -128,7 +128,7 @@ body,button,a{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Aria
 #emerge:after{content:attr(data-total);position:absolute;bottom:6px;right:6px;background:#19141dde;padding:5px 9px;border-radius:22px;color:white;font-size:12px}</style>
 <div id=map hidden><div id="surface"><canvas id=base></canvas><canvas id=ink></canvas><div id=pins></div><canvas id=mini width=128 height=128></canvas><button id=emerge aria-label="Ampliar foto de la parada"><img id=scene></button></div>
 <div id="mapTools" role="group" aria-label="Explorar el mapa">
-<button id="lessMap" aria-label="Alejar mapa">−</button><button id="fitMap" aria-label="Ver recorrido completo">100%</button><button id="moreMap" aria-label="Ampliar mapa">+</button>
+<button id="tiltMap" aria-label="Cambiar a vista cenital">Plano</button><button id="lessMap" aria-label="Alejar mapa">−</button><button id="fitMap" aria-label="Ver recorrido completo">100%</button><button id="moreMap" aria-label="Ampliar mapa">+</button>
 <button id="runMap">Pausar</button><button id="againMap" aria-label="Repetir recorrido">↻</button></div><header><button id=back>← Ovillo</button><button id="editThreads">Hilos · Todos ↓</button></header><div id=status role=status></div><nav><button>Del Cortijo al centro</button><button>Agua y memoria</button><button>De la plaza al mar</button></nav><aside>Trazo orientativo · 07 provisional · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a></aside></div>
 <div id=choices></div><div id=pages hidden></div><div id=extra hidden><div class="dock" role="navigation" aria-label="Secciones"><a href="#recorrido" aria-label="Recorridos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M9 5h8a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h8"/></svg><em>Recorridos</em></a><a href="#trivial" aria-label="Trivial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.05"/></svg><em>Trivial</em></a><a href="#historias" aria-label="Historias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><em>Historias</em></a><a href="#pasaporte" aria-label="Mi pasaporte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.6"/><circle cx="12" cy="10" r="4.1"/><path d="M8 10h8m-7 7h6M12 6q-3 4 0 8 3-4 0-8"/></svg><em>Pasaporte</em></a><a href="#recursos" aria-label="Guía y recursos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16m6-14v16"/></svg><em>Guía</em></a></div></div><main><article><small>RUTA POR LA IGUALDAD</small><h1>Marbella<br><span>Diversa</span></h1><p>La ciudad también se cuenta con voz de mujer.</p><button id=go>Tira del hilo ↓</button></article><section><canvas id=ball tabindex=0 aria-label="Gira el ovillo con el dedo o las flechas"></canvas><div id=hint>Toca o desliza el ovillo para cambiar de foto</div></section><button id=card tabindex=-1><img id=memory><b id=caption></b></button></main>
 <dialog id=detail aria-labelledby="title"><img id=full><b id=title></b><div id=viewer hidden><button id=previous aria-label="Foto anterior">‹</button><strong id=count aria-live=polite></strong><a id=sourcePhoto target="_blank" rel="noopener">Ver original ↗</a><button id=following aria-label="Foto siguiente">›</button></div><button id=readStop hidden>Ver parada</button><button id=closePic>Cerrar</button></dialog>
@@ -206,7 +206,8 @@ function textile(ctx,kind,s=1){
  }
  }else if(kind===3){
  for(let y=-6;y<=54;y+=6)for(let x=-16;x<=48;x+=16){
- loop(x,y,x+4,y-3,x+8,y,5.6);loop(x+8,y,x+12,y+3,x+16,y,5.6)
+ loop(x,y,x+4,y-3,x+8,y,5.6);
+ if(y%24===0){c.strokeStyle='#c9f8ee88';c.lineWidth=1;c.stroke()}loop(x+8,y,x+12,y+3,x+16,y,5.6)
  }
  }else{
  for(let y=-8;y<=56;y+=8)for(let x=-8;x<=56;x+=8){
@@ -217,10 +218,19 @@ function textile(ctx,kind,s=1){
  }
  const pat=ctx.createPattern(swatches.get(kind),'repeat');pat.setTransform(new DOMMatrix().scale(1/z/s));return pat
 }
+let modelView=true;
+$('tiltMap').onclick=()=>{
+ modelView=!modelView;
+ $('tiltMap').textContent=modelView?'Plano':'Maqueta';
+ $('tiltMap').setAttribute('aria-label',modelView?'Cambiar a vista cenital':'Ver maqueta inclinada');
+ play(route,previewMode,mapTime)
+};
 function layout(){
- let w=M.clientWidth,h=M.clientHeight,ctx=canvas('base'),top=$('status').offsetTop+$('status').offsetHeight+40,bot=h-$('mapTools').offsetTop+36,arr=paths.slice(route*4,route*4+4).flat(),bounds=[0,1].map(k=>[Math.min(...arr.map(p=>p[k])),Math.max(...arr.map(p=>p[k]))]),[[x,X],[y,Y]]=bounds;
+ const angle=modelView?-.16:0,cs=Math.cos(angle),sn=Math.sin(angle),ky=modelView?Math.cos(Math.PI/9):1;
+ const plane=([i,j])=>[cs*i-sn*j,ky*(sn*i+cs*j)];
+ let w=M.clientWidth,h=M.clientHeight,ctx=canvas('base'),top=$('status').offsetTop+$('status').offsetHeight+40,bot=h-$('mapTools').offsetTop+36,arr=paths.slice(route*4,route*4+4).flat().map(plane),bounds=[0,1].map(k=>[Math.min(...arr.map(p=>p[k])),Math.max(...arr.map(p=>p[k]))]),[[x,X],[y,Y]]=bounds;
  let s=Math.min((w-85)/(X-x),Math.max(100,h-top-bot)/(Y-y)),a=(w-s*(x+X))/2,b=(h+top-bot-s*(y+Y))/2;
- project=([i,j])=>[a+i*s,b+j*s];ctx.fillStyle=textile(ctx,0);ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(a,b);ctx.scale(s,s);ctx.lineJoin='round';ctx.lineCap='round';
+ project=pt=>{const [i,j]=plane(pt);return [a+i*s,b+j*s]};ctx.fillStyle=textile(ctx,0);ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(a,b);ctx.scale(s,s*ky);ctx.rotate(angle);ctx.lineJoin='round';ctx.lineCap='round';
  let coast=L.sea.split('M');ctx.fillStyle=textile(ctx,3,s);ctx.fill(new Path2D('M'+[1,2,7,8,3,6,4,5].map(i=>coast[i]).join(' ')+' L1800 3000 L-2500 3000Z'));
  // Maqueta de lino: cada planta conserva la posición de su huella.
  const block=new Path2D(L.house),green=new Path2D(L.park),roads=new Path2D(L.road);
@@ -232,18 +242,22 @@ function layout(){
  }
  const shore=new Path2D(L.sea);
  edge(shore,'#36555a66',8);edge(shore,'#f9e9cc',5);edge(shore,'#fffdf7',2.4,[4,3]);
- layer(green,'#68774f',1,2);layer(green,textile(ctx,2,s));edge(green,'#f5f1d6',1.25,[3,2]);
+ layer(green,'#475738',1.5,3);layer(green,textile(ctx,2,s));edge(green,'#f5f1d6',1.25,[3,2]);
  // Las sombras se desplazan, las huellas y los ejes conservan su proyección.
- const rise=Math.min(5,Math.max(1.6,s*3.5));
+ const rise=modelView?Math.min(6,Math.max(2.6,s*4)):1.2;
  for(let k=4;k>0;k--)layer(block,'#46263918',rise*k*.26,rise*(1+k*.32));
  layer(block,'#927059',rise*.55,rise);
  layer(block,'#c4a280',rise*.32,rise*.55);
  ctx.lineJoin='round';
- edge(roads,'#80634c88',6);edge(roads,'#f8ebd4',4.4);edge(roads,'#fffefa',1.8,[4,2.5]);
+ edge(roads,'#80634c88',6);edge(roads,'#ecddc6',4.4);edge(roads,'#fff7e6',1.5,[4,2.5]);
+ if(modelView){
+ for(let n=4;n>0;n--)layer(block,['','#ead4b5','#d7bb99','#c39f7c','#aa8565'][n],0,-rise*(1-n/4));
+ ctx.save();ctx.translate(0,-rise/s)
+ }
  layer(block,'#fff5df');ctx.globalAlpha=.78;layer(block,textile(ctx,1,s));ctx.globalAlpha=1;
- edge(block,'#fffae9',1.1);edge(block,'#91684380',.75,[2.5,2]);ctx.restore();
+ edge(block,'#fffae9',1.1);edge(block,'#91684380',.75,[2.5,2]);if(modelView)ctx.restore();ctx.restore();
  let glow=ctx.createLinearGradient(0,0,w,h);
- glow.addColorStop(0,'#fffae941');glow.addColorStop(.52,'#ffffff00');glow.addColorStop(1,'#48224c12');
+ glow.addColorStop(0,'#ffdf9652');glow.addColorStop(.52,'#ffffff00');glow.addColorStop(1,'#48224c22');
  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
   segments=paths.slice(route*4,route*4+4).map(pp=>{let line=pp.map(project),d=[0];for(let j=1;j<line.length;j++)d.push(d[j-1]+Math.hypot(line[j][0]-line[j-1][0],line[j][1]-line[j-1][1]));return{line,d}})
  const accent=tones[chosen[0]||0];M.style.setProperty('--yarn',accent);
@@ -252,7 +266,14 @@ function layout(){
  ctx.strokeStyle='#fffdf8';ctx.lineWidth=5;ctx.stroke();
  ctx.strokeStyle=accent;ctx.globalAlpha=.86;ctx.lineCap='round';ctx.lineWidth=2.4;ctx.setLineDash([4,5]);ctx.stroke();ctx.restore();
  $('pins').replaceChildren();markers=[];for(let i=4*route;i<4*route+5;i++){
- let [u,v]=project(stops[i]),cx=u,cy=v;for(let k=0;k<70&&markers.some(m=>Math.hypot(m.cx-cx,m.cy-cy)<41);k++){cx=u+Math.cos(k*2.4)*7*Math.sqrt(k);cy=v+Math.sin(k*2.4)*7*Math.sqrt(k)}
+ let [u,v]=project(stops[i]),cx=u,cy=v;const clearance=(x,y)=>markers.reduce((d,m)=>Math.min(d,Math.hypot(m.cx-x,m.cy-y)),100);
+ let best=-Infinity;
+ for(let k=0;k<=320;k++){
+ const rad=5*Math.sqrt(k),px=Math.max(26,Math.min(w-26,u+Math.cos(k*2.4)*rad)),py=Math.max(top-10,Math.min(h-bot+4,v+Math.sin(k*2.4)*rad));
+ const score=Math.min(53,clearance(px,py))*18-Math.hypot(px-u,py-v);
+ if(score>best){best=score;cx=px;cy=py}
+ if(best>=954)break
+ }
  ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(cx,cy);ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.stroke();
  let pin=document.createElement('button');pin.textContent=num(i);let colors=hits(i).map(k=>tones[k]);pin.style.background=colors.length>1?'linear-gradient(120deg,'+colors.join(',')+')':colors[0]||'#655e67';pin.style.color='white';pin.style.left=cx+'px';pin.style.top=cy+'px';pin.setAttribute('aria-label',cap(i));pin.onclick=()=>enterStop(i,pin,albumIds(i)[0]);$('pins').append(pin);markers.push({cx,cy,pin})}
 }
@@ -359,6 +380,21 @@ function play(r,preview=false,elapsed=null){
  strand('#ffffff61',1.9,[3,3],-.8,-1.7);
  strand('#ffffff48',1.7,[3,3],0,0,-1.6);
  strand('#ffffff32',1.6,[3,3],.6,1.6,-3.2);
+ ctx.restore();
+ // Puntadas en diagonal siguiendo la tangente local del recorrido.
+ ctx.save();ctx.lineCap='round';ctx.lineWidth=1.35;
+ for(let k=0;k<4&&k<p;k++){
+ const {line,d}=segments[k],t=Math.min(1,p-k),limit=t*t*(3-2*t)*d.at(-1);
+ let n=1;
+ for(let q=2;q<limit;q+=5){
+ while(n<d.length-1&&d[n]<q)n++;
+ const len=d[n]-d[n-1];if(!len)continue;
+ const [ax,ay]=line[n-1],vx=(line[n][0]-ax)/len,vy=(line[n][1]-ay)/len;
+ ctx.save();ctx.transform(vx,vy,-vy,vx,ax+(q-d[n-1])*vx,ay+(q-d[n-1])*vy);
+ for(const off of [1,0]){ctx.strokeStyle=off?'#200d305c':'#fff7e994';ctx.beginPath();ctx.moveTo(-2+off,2.9);ctx.quadraticCurveTo(off,-1,2+off,-2.9);ctx.stroke()}
+ ctx.restore()
+ }
+ }
  ctx.restore();
   mini.hidden=preview||p===end||local<hold;mini.style.left=x+'px';mini.style.top=y+'px';if(smallDraw)smallDraw(-p*5,p*2);else mini.hidden=true;
  if(last!==j&&relevant.includes(j)){$('status').textContent=preview?'Elige un recorrido para empezar':cap(4*r+j);last=j;if(!preview&&matchStop(4*r+j))popup(j);markers.forEach((m,k)=>{m.pin.classList.toggle('active',k===j);m.pin.style.opacity=!matchStop(4*r+k)?.56:k<=j?1:.92})}
@@ -923,7 +959,11 @@ $('apply').onclick=()=>{
 #map #pins button{transform:translate(-50%,-50%) scale(var(--inv,1));width:36px;height:36px;font-size:14px}
 #map #pins button:before{content:'';position:absolute;inset:-7px;border-radius:50%}
 #mapTools{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);display:flex;border-radius:28px;background:#ffffffed;backdrop-filter:blur(16px);box-shadow:0 4px 16px #30133922;z-index:6}
-#mapTools button{background:transparent;color:#281a30;padding:0;min-width:44px;height:44px;font:600 22px system-ui}
+#mapTools button{flex-shrink:0;background:transparent;color:#281a30;padding:0;min-width:44px;height:44px;font:600 22px system-ui}
+#map:not([hidden])~#extra{background:#fcfaf7}
+#mapTools #tiltMap{font-size:12px;min-width:64px;color:var(--yarn);background:#f3ecf5}
+#map #pins button:after{content:'';position:absolute;inset:1px;border-radius:50%;box-shadow:inset 1px 2px 3px #ffffff57,inset -2px -3px 4px #180e3044;pointer-events:none}
+@media(max-width:370px){#map #mapTools #runMap{width:75px;font-size:12px}#map #mapTools #fitMap{min-width:44px}#map #mapTools #tiltMap{min-width:58px;padding:0}}
 #mapTools button:disabled{opacity:.42}
 #mapTools #fitMap,#mapTools #runMap{font-size:13px;color:var(--yarn);min-width:52px}
 #mapTools #runMap{width:96px;border-left:1px solid #35213724;border-radius:0}
