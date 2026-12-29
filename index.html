@@ -382,7 +382,50 @@ window.addEventListener('hashchange',render);
 #loom #apply{background:var(--tone);color:white;padding:16px 30px;font-weight:bold}
 @media(max-width:600px){#rack img{left:10%}#rack img+img{right:10%}#loom h2{max-width:330px;font-size:36px}#loom p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){#rack .orb{transition:none}}
-</style>
+main,#loom{font-family:Inter,system-ui,sans-serif;color:#211926}
+main{background:radial-gradient(ellipse at 75% 52%,#ead7f5,transparent 45%),linear-gradient(135deg,#fffefa,#faf7f5);gap:16px}
+main article{width:min(42vw,640px)}
+main article small,#loom small{font:700 12px/16px system-ui;letter-spacing:.12em}
+main article small{color:#712387}
+main h1{font-size:clamp(48px,9vw,96px);letter-spacing:-.07em;line-height:.98;margin:16px 0}
+main article p{font-size:clamp(18px,2vw,24px);line-height:1.35;max-width:19em;margin:0 0 24px}
+main section:before{inset:86% 8% -1%;background:radial-gradient(ellipse,#35114140,transparent 68%)}
+main #go,#loom #apply{font:650 16px/24px system-ui;padding:16px 32px;border-radius:48px;box-shadow:0 8px 24px #25132d20}
+#hint{font:14px/20px system-ui;top:calc(100% + 8px)}
+#loom{overflow-x:hidden}
+#loom .wrap{padding:16px 0 24px;position:relative;isolation:isolate}
+#loom .top{width:min(calc(100% - 32px),960px);font-size:14px}
+#loom #leave{padding:8px;min-height:48px}
+#loom h2{font:720 clamp(32px,4vw,48px)/1.08 system-ui;letter-spacing:-.055em;margin:16px 24px 0;text-wrap:balance}
+#rack{height:clamp(240px,42svh,496px);overflow:hidden}
+#rack:before{content:"";position:absolute;inset:0 0;background:var(--tone);opacity:.19;mask-image:radial-gradient(ellipse,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse,#000,transparent 70%);transition:background-color .5s;pointer-events:none}
+#rack .orb{width:min(57vw,35svh,424px);top:54%}
+#rack img{border:4px solid white;box-shadow:0 8px 24px #2c183530}
+#loom h3{font:750 clamp(24px,3vw,40px)/1.12 system-ui;letter-spacing:-.04em;margin:8px auto}
+#loom p{font:16px/24px system-ui;max-width:min(calc(100vw - 48px),480px);margin:0 auto;min-height:48px;text-wrap:balance}
+#loom .controls{gap:0;margin:16px 0;padding:0 4px;background:#ffffffb8;border:1px solid white;backdrop-filter:blur(16px);border-radius:40px;box-shadow:0 8px 24px #39204014}
+#loom .controls button{width:clamp(44px,12vw,48px);height:48px}
+#loom .controls i{width:12px;height:12px}
+#loom #apply{transition:background-color .35s}
+#loom button:focus-visible,main :focus-visible{outline:3px solid #622478;outline-offset:2px}
+@media(max-width:720px) and (orientation:portrait){
+main{padding:24px 0 56px;background:radial-gradient(ellipse 75% 34% at 50% 70%,#ebd7f6,transparent),#fcfaf7}
+main article{width:calc(100% - 48px)}
+main h1{font-size:clamp(44px,6.8svh,64px);margin:8px 0}
+main article p{margin-bottom:16px;max-width:18em}
+main section{width:min(91vw,44svh)}
+#hint{font:14px/20px system-ui;width:94vw;left:50%;transform:translateX(-50%)}
+#loom .top small{font-size:11px;letter-spacing:.08em}
+#loom h2{font-size:32px;max-width:360px}
+#loom .wrap{padding:8px 0 16px}
+#loom h2{margin-top:8px}
+#loom .controls{margin:8px 0 16px}
+#loom h3{font-size:24px}
+#loom p{line-height:22px}
+#rack{height:clamp(224px,38svh,400px)}
+#rack .orb{width:min(57vw,31svh)}
+}
+@media(prefers-reduced-motion:reduce){#rack:before,#loom #apply{transition:none}}</style>
 <dialog id="loom" aria-labelledby="question"><div class="wrap">
 <div class="top"><button id="leave">← Volver</button><small>MARBELLA DIVERSA</small><b id="pageN"></b></div>
 <h2 id="question">¿De qué hilo quieres tirar?</h2>
@@ -392,7 +435,7 @@ window.addEventListener('hashchange',render);
 <div class="controls"><button id="prevBall" aria-label="Anterior">←</button><button id="nextBall" aria-label="Siguiente">→</button></div>
 <button id="apply">Seguir este hilo →</button></div></dialog>
 <script>
-const tones=['#78148c','#2562ac','#337845','#c65714','#c32779'],labels=['Todas las historias','Marbella histórica','Marbella de la intrahistoria','Marbella contemporánea','Por tejer'],tags=['12','23','13','123','14','1','24','13','12','14','123','34','1'];
+const tones=['#78148c','#2562ac','#337845','#ad470e','#c32779'],labels=['Todas las historias','Marbella histórica','Marbella de la intrahistoria','Marbella contemporánea','Por tejer'],tags=['12','23','13','123','14','1','24','13','12','14','123','34','1'];
 let chosen=[],draft=[],fromMap=false;
 const hits=(i,a=chosen)=>a.length?a.filter(k=>tags[i].includes(k)):[0],matchStop=i=>hits(i).length>0;
 const tint=a=>a.length===1?'hue-rotate('+[0,-65,-150,115,55][a[0]]+'deg)':'none';
