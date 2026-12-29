@@ -917,7 +917,7 @@ $('apply').onclick=()=>{
  if(fromMap)play(route);else launch()
 };
 </script>
-<script>if(location.hash)render()</script><style>
+<style>
 #surface{position:absolute;inset:0;transform-origin:0 0;touch-action:none;user-select:none}
 #surface img{-webkit-user-drag:none}
 #map #pins button{transform:translate(-50%,-50%) scale(var(--inv,1));width:36px;height:36px;font-size:14px}
@@ -931,4 +931,4 @@ $('apply').onclick=()=>{
 #map #emerge{scale:var(--inv,1);transform-origin:0 0}
 #map #pins button{border:2px dashed #fff9e0;box-shadow:0 0 0 2px #fff9ed,1px 4px 0 #715046,2px 6px 8px #31182c70,inset 1px 2px 4px #ffffff57,inset -2px -3px 4px #210c2844;text-shadow:0 1px 2px #321533}
 @media(max-height:500px){#mapTools{bottom:72px}#map #editThreads{max-width:106px;font-size:11px}}
-</style></html>
+</style><script>if(location.hash)render()</script></html>
