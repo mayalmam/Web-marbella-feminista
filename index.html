@@ -219,7 +219,7 @@ function layout(){
  $('pins').replaceChildren();markers=[];for(let i=4*route;i<4*route+5;i++){
  let [u,v]=project(stops[i]),cx=u,cy=v;for(let k=0;k<70&&markers.some(m=>Math.hypot(m.cx-cx,m.cy-cy)<41);k++){cx=u+Math.cos(k*2.4)*7*Math.sqrt(k);cy=v+Math.sin(k*2.4)*7*Math.sqrt(k)}
  ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(cx,cy);ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.stroke();
- let pin=document.createElement('button');pin.textContent=num(i);let colors=hits(i).map(k=>tones[k]);pin.style.background=colors.length>1?'linear-gradient(120deg,'+colors.join(',')+')':colors[0]||'#655e67';pin.style.color='white';pin.style.left=cx+'px';pin.style.top=cy+'px';pin.setAttribute('aria-label',cap(i));pin.onclick=()=>openAlbum(i,coverFor(i));$('pins').append(pin);markers.push({cx,cy,pin})}
+ let pin=document.createElement('button');pin.textContent=num(i);let colors=hits(i).map(k=>tones[k]);pin.style.background=colors.length>1?'linear-gradient(120deg,'+colors.join(',')+')':colors[0]||'#655e67';pin.style.color='white';pin.style.left=cx+'px';pin.style.top=cy+'px';pin.setAttribute('aria-label',cap(i));pin.onclick=()=>enterStop(i,pin,albumIds(i)[0]);$('pins').append(pin);markers.push({cx,cy,pin})}
 }
 let previewMode=false,started=0;
 function coverFor(i){return groups[i][1][0]??groups[i][0][0]}
@@ -236,7 +236,7 @@ function popup(j){
  }
  el.style.left=point[0]+'px';el.style.top=point[1]+'px';
  const id=coverFor(i);
- $('scene').src=imgOf(id);$('scene').alt=assets[id][2]||cap(i);el.style.setProperty('--angle',i%2?'3deg':'-3deg');el.setAttribute('aria-label','Ver galería de '+cap(i));el.dataset.total=albumIds(i).length+' '+(albumIds(i).length===1?'foto':'fotos');el.onclick=()=>openAlbum(i,id);el.classList.add('visible');
+ $('scene').src=imgOf(id);$('scene').alt=assets[id][2]||cap(i);el.style.setProperty('--angle',i%2?'3deg':'-3deg');el.setAttribute('aria-label','Ver ficha de '+cap(i));el.dataset.total=albumIds(i).length+' '+(albumIds(i).length===1?'foto':'fotos');el.onclick=()=>enterStop(i,el,id);el.classList.add('visible');
  if(!reduced){let dx=m.cx-parseFloat(el.style.left),dy=m.cy-parseFloat(el.style.top);el.getAnimations().forEach(a=>a.cancel());el.animate([{transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale(.08)',opacity:0},{transform:'translate(-50%,-50%) rotate(var(--angle)) scale(1)',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})}
 }
 function play(r,preview=false,elapsed=0){
@@ -383,7 +383,98 @@ function openAlbum(n,id){
 $('previous').onclick=()=>advance(-1);$('following').onclick=()=>advance(1);swipe($('full'),advance);
 $('detail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft')advance(-1)});
 
+let cleanupStop,arrival;
+function enterStop(i,el,id){
+ arrival={i,rect:el.getBoundingClientRect(),id};location.hash='parada-'+(i+1)
+}
+function stopPage(n){
+ mark('recorrido');panel.replaceChildren();panel.classList.add('stopMode');
+ const host=document.createElement('div');panel.append(host);
+ const root=host.attachShadow({mode:'open'}),[place,...sub]=stops[n][2].split(' – ');
+ root.innerHTML=`<style>
+*{box-sizing:border-box}:host{display:block;margin:0;color:#231930;background:#eae5ee;font:16px/1.5 system-ui,sans-serif}main{max-width:640px;margin:auto;background:#fcfaf7;box-shadow:0 0 64px #32134018;overflow:hidden}button,a{color:inherit;font:inherit;cursor:pointer}button{border:none;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #ca63f7}header{position:relative;background:#32203e;color:white}#hero{display:block;width:100%;height:clamp(340px,51svh,510px);overflow:hidden;touch-action:pan-y}#hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}#hero:after{content:'';position:absolute;inset:0;background:linear-gradient(#1b112551,transparent 33%,#130c1bd9)}nav,.bottom{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}nav{top:20px}nav a,nav button,.glass{background:#fffc;border:1px solid #fff9;backdrop-filter:blur(16px);border-radius:48px;color:#271c30;padding:10px 16px;text-decoration:none;font-size:14px;font-weight:600}nav button{width:44px;height:44px;padding:0;font-size:22px}.bottom{bottom:42px;display:block;pointer-events:none}small{font-size:11px;font-weight:750;letter-spacing:.15em}h1,h2,h3{letter-spacing:-.05em;line-height:1.04;margin:8px 0}h1{font-size:clamp(38px,10vw,62px)}h2{font-size:30px}h3{font-size:22px}.paper{position:relative;background:#fcfaf7;border-radius:28px 28px 0 0;margin-top:-24px;padding:20px 6% 120px}.strip{display:flex;gap:6px}.strip button{flex:1;min-width:0;height:54px}.strip img{width:100%;height:100%;object-fit:cover;border-radius:10px}.strip [aria-pressed=true] img{outline:2px solid #7d209a;outline-offset:2px}.intro{font-size:19px;letter-spacing:-.025em;margin:24px 0 16px}.paper small,dialog small{color:#79268b}.thread{width:115%;margin:0 -7%;display:block;height:48px}.story{display:grid;grid-template-columns:30% 1fr 20px;align-items:center;gap:16px;text-align:left;width:100%;padding:16px 0;border-bottom:1px solid #e6deea}.story img{width:100%;border-radius:16px;box-shadow:0 5px 16px #30132b1a}.story b{font-size:24px;color:#781290}.story span{display:block;font-size:18px;font-weight:700;letter-spacing:-.03em;line-height:1.18;margin-top:6px}.stamp{margin:32px 0 12px;width:100%;padding:16px;display:flex;align-items:center;gap:16px;background:#efe6f5;border-radius:24px;text-align:left;font-weight:650}.stamp b{border:3px double;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;transform:rotate(-14deg);font:700 24px Georgia;color:#712483}.stamp[aria-pressed=true]{background:#daf1c9}.next{display:block;padding:16px 0;text-decoration:none;color:#712483;font-weight:600}dialog{border:none;background:#fcfaf7;color:inherit;width:min(100%,640px);height:100dvh;max-height:100dvh;max-width:100%;padding:0;overscroll-behavior:contain}dialog::backdrop{background:#130e20bb}body:has(dialog[open]){overflow:hidden}dialog .close{position:fixed;top:12px;right:max(12px,calc(50vw - 304px));margin:0;z-index:3;font-size:18px}#reader img{display:block;width:100%;margin-top:0;clear:both;max-height:48svh;object-fit:contain;background:#f0e5f6}article{padding:24px 7% 144px}article p{font:19px/1.65 Georgia,serif}article .relato-vinculo,article .ovillo-relato-source,article p:last-child{font:14px/1.5 system-ui;color:#66556c}.voice{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,600px);display:flex;align-items:center;gap:4px;padding:8px;border-radius:32px;box-shadow:0 6px 32px #290b4033;z-index:4}.voice button{min-width:44px;height:44px}.voice button:first-child{background:#70208b;color:white;border-radius:28px;padding:0 14px;flex:1}.voice output{font-size:12px}#viewer{background:#130f18;color:white;width:100%}#viewer[open]{display:flex;flex-direction:column;justify-content:center;align-items:center}#viewer img{width:100%;height:75dvh;object-fit:contain;touch-action:pan-y pinch-zoom}#viewer button{min-width:48px;height:48px;font-size:23px}#viewer .close{position:absolute;right:8px;padding:0}#viewer div{display:flex;align-items:center;gap:16px}.note{font-size:14px;color:#67576e}.story:hover img{transform:rotate(-2deg)}@media(prefers-reduced-motion:no-preference){dialog[open]{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(20px)}}}
+
+main{max-width:760px}h1{font-size:clamp(34px,10vw,56px);text-wrap:balance;overflow-wrap:anywhere;outline:none}
+.strip{overflow-x:auto;padding:5px;margin:-5px;scrollbar-width:thin}
+.strip button{flex:1 0 44px;max-width:84px}
+.strip img{display:block}
+#hero{height:clamp(360px,51svh,520px)}
+#hero:after{background:linear-gradient(#19112455,transparent 26%,#160c20ef)}
+#hero.archive img{object-fit:contain}
+.paper{padding-bottom:144px}
+details{margin-top:24px;border-block:1px solid #e6deea}
+summary{cursor:pointer;padding:18px 0;font-weight:650;color:#70208b}
+.small{color:#67576e;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.foot a{font-size:14px;padding:12px 16px;background:#f1e7f6;color:#571471;border-radius:32px;text-decoration:none}
+[hidden]{display:none!important}
+#reader .voice{bottom:max(12px,env(safe-area-inset-bottom))}
+#reader article{padding-bottom:152px}
+#reader .close{z-index:5}
+#reader img{max-height:52svh}
+#reader .voice button{font-size:14px}
+@media(max-width:370px){.voice button:first-child{padding:0 6px}.voice button{min-width:36px}}
+@media print{.voice,nav,.strip,.foot,.next{display:none}.paper{padding-bottom:0}}
+</style>
+<main id="stopPage"><header><button id="hero" aria-label="Ampliar foto"><img id="cover"></button><nav><a href="#recorrido">← Mapa</a><button id="expand" aria-label="Abrir galería">⛶</button></nav><div class="bottom"><small>MARBELLA DIVERSA　 /　 PARADA ${num(n)}${n===6?" · PROVISIONAL":""}</small><h1 tabindex="-1">${n===0?"Cortijo de<br>Miraflores":place}</h1>${sub.join(" · ")}</div></header>
+<section class="paper"><div class="strip"></div><p class="intro">${n===0?"¿Qué se contaba en el Cortijo de Miraflores? Una niña, una médium y un espanto nos acercan a la memoria oral de la Marbella agrícola.":notes[n][0]}</p>
+<svg class="thread" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path id="line" d="M-5 25 C80 0 180 56 216 27 S182 4 200 24 S327 2 405 24" fill="none" stroke="#712483" stroke-width="3"/></svg>
+<div id="local"><small>MEMORIA ORAL</small><h2>${n===0?'Tres relatos del Cortijo':'Relatos del lugar'}</h2><div id="list"></div></div>
+<div id="more"><br><small>${n===0?'OTRAS VOCES DEL CAMPO':'RELATOS RELACIONADOS'}</small><div id="related"></div>${n===0?'<p class="note">Este episodio transcurre cerca de la Venta los Pacos. Lo une al Cortijo la vida rural y el comercio ambulante.</p>':''}</div>
+<details id="history"><summary>Leer la historia completa</summary>${notes[n][1]}</details>
+<button class="stamp" id="stamp"><b>${num(n)}</b><span aria-live="polite">Leer la historia y conseguir el sello</span></button>
+<div class="foot"><a href="#pasaporte">Mi pasaporte</a>${tours.map((_,k)=>n>=4*k&&n<=4*k+4?link('paseo-'+(k+1),'Recorrido '+(k+1)):'').join('')}<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stops[n][2]+' Marbella España')}">Google Maps ↗</a></div>
+<a class="next" href="${n===12?'#pasaporte':'#parada-'+(n+2)}">${n===12?'Ver mi pasaporte':'Siguiente parada · '+stops[n+1][2].split(' – ')[0]} →</a>
+<p class="note">${notes[n][2].length?'Las ilustraciones interpretan los relatos. ':''}${groups[n][1].length?'Las fotografías temáticas muestran el contexto y pueden corresponder a otros lugares.':''}</p></section></main>
+<dialog id="reader" aria-labelledby="name"><button class="close glass" aria-label="Cerrar">×</button><img id="art" alt=""><article><small>MARBELLA DIVERSA / ${num(n)}</small><h2 id="name"></h2><p class="note" id="info">Lectura con la voz del dispositivo</p><div id="copy"></div></article><div class="voice glass"><button id="listen">▶ Escuchar</button><button id="back" aria-label="Párrafo anterior">‹</button><output id="pos"></output><button id="forward" aria-label="Párrafo siguiente">›</button><button id="rate" aria-label="Velocidad">1×</button></div></dialog>
+`;
+ const $=id=>root.getElementById(id),reader=$('reader'),synth=window.speechSynthesis;
+ let i=0,part=0,lines=[],playing=false,rate=1,token=0;
+ const ids=albumIds(n),strip=root.querySelector('.strip');
+ ids.forEach((id,k)=>{let b=document.createElement('button');b.innerHTML='<img alt="Foto '+(k+1)+'" src="'+imgOf(id)+'">';b.onclick=()=>select(k);strip.append(b)});
+ function select(k){
+ i=(k+ids.length)%ids.length;
+ const id=ids[i],subject=groups[n][1].includes(id);
+ $('cover').src=imgOf(id);$('cover').alt=assets[id][2]||cap(n);
+ $('hero').classList.toggle('archive',subject);
+ [...strip.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ let b=strip.children[i];strip.scrollLeft=b.offsetLeft-strip.offsetLeft-(strip.clientWidth-b.offsetWidth)/2;
+ }
+ const source=arrival?.i===n?arrival:null;arrival=null;
+ select(Math.max(0,ids.indexOf(source?.id)));
+ $('hero').onclick=$('expand').onclick=()=>openAlbum(n,ids[i]);
+ swipe($('hero'),step=>select(i+step));
+ function stop(){token++;playing=false;synth?.cancel();if(synth?.paused)synth.resume();$('listen').textContent='▶ Escuchar'}
+function position(){$('pos').value=(part+1)+'/'+lines.length}
+function speak(){stop();playing=true;let current=token,u=new SpeechSynthesisUtterance(lines[part]);u.lang='es-ES';u.rate=rate;$('listen').textContent='Ⅱ Pausa';u.onend=()=>{if(current!==token)return;if(++part>=lines.length){part=0;stop()}else speak();position()};u.onerror=()=>{if(current===token){stop();$('info').textContent='No hay voz disponible. Puedes leer el relato aquí.'}};synth.speak(u)}
+$('listen').onclick=()=>{if(!playing)return speak();if(synth.paused){synth.resume();$('listen').textContent='Ⅱ Pausa'}else{synth.pause();$('listen').textContent='▶ Seguir'}};
+function move(d){part=Math.min(lines.length-1,Math.max(0,part+d));position();if(playing)speak()}
+$('back').onclick=()=>move(-1);$('forward').onclick=()=>move(1);$('rate').onclick=()=>{rate=rate===1?1.25:rate===1.25?1.5:rate===1.5 ? 0.85 : 1;$('rate').textContent=rate+'×';if(playing)speak()};
+reader.onclose=()=>{stop();document.body.style.overflow=''};
+notes[n][2].forEach((idx,j)=>{let [title,copy,art]=books[idx],b=document.createElement('button');const local=copy.includes('Geográfica · Parada '+num(n));b.className='story';b.innerHTML='<img alt="" src="'+art+'"><div><small>'+(local?'RELATO '+num($('list').childElementCount):'RELATO RELACIONADO')+'</small><span>'+title+'</span></div><b>›</b>';b.onclick=()=>{$('art').src=art;$('name').textContent=title;$('copy').innerHTML=copy;$('copy').querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>reader.close());lines=[title,...Array.from($('copy').querySelectorAll('p:not([class])'),p=>p.textContent).filter(t=>t.trim()&&!t.includes('Consultar documento original'))];part=0;position();$('info').textContent=synth?'Lectura con la voz del dispositivo':'Lectura en voz alta no disponible en este navegador';$('listen').disabled=!synth;reader.showModal();document.body.style.overflow='hidden';reader.scrollTop=0};$(local?'list':'related').append(b)});
+
+ $('local').hidden=!$('list').childElementCount;$('more').hidden=!$('related').childElementCount;
+ const stamp=$('stamp'),historyBox=$('history');
+ function seal(animate){
+ stamp.setAttribute('aria-pressed','true');stamp.querySelector('span').textContent='Sello '+num(n)+' conseguido · Mi pasaporte →';
+ if(animate&&!reduced)stamp.querySelector('b').animate([{transform:'scale(1.7) rotate(-30deg)',opacity:0},{transform:'scale(.9) rotate(-10deg)',opacity:1,offset:.7},{transform:'scale(1) rotate(-14deg)'}],{duration:480})
+ }
+ if(stamps.has(n+1))seal(false);
+ historyBox.ontoggle=()=>{if(historyBox.open&&!stamps.has(n+1)){stamps.add(n+1);save();seal(true)}};
+ stamp.onclick=()=>{if(stamps.has(n+1))location.hash='pasaporte';else{historyBox.open=true;historyBox.scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'})}};
+ window.scrollTo(0,0);root.querySelector('h1').focus({preventScroll:true});
+ let observer;
+ if(!reduced){
+ const line=$('line'),len=line.getTotalLength();line.style.strokeDasharray=len;line.style.strokeDashoffset=len;
+ observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){line.style.transition='stroke-dashoffset 1.2s ease-out';line.style.strokeDashoffset=0;observer.disconnect()}});
+ observer.observe(line);
+ if(source){const a=source.rect,b=$('hero').getBoundingClientRect();root.querySelector('header').animate([{transformOrigin:'0 0',transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+a.width/b.width+','+a.height/b.height+')',borderRadius:'24px'},{transformOrigin:'0 0',transform:'none',borderRadius:'0'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})}
+ }
+ cleanupStop=()=>{observer?.disconnect();if(reader.open){reader.close();document.body.style.overflow=''}stop();panel.classList.remove('stopMode');panel.replaceChildren()};
+}
 function render(){
+ if(cleanupStop){cleanupStop();cleanupStop=null}
+ if($('detail').open)$('detail').close();
  let raw=location.hash.slice(1),path=({'ruta-uno':'ruta-1','mapa-agua':'ruta-2','ruta-tres':'ruta-3',mapa:'recorrido',paradas:'recursos',contenido:'inicio'})[raw]||raw,n=Number(path.split('-').at(-1))-1;
  window.speechSynthesis?.cancel();hide();cancelAnimationFrame(raf);
  if(!path||path==='inicio')return home();
@@ -405,9 +496,8 @@ function render(){
  }else if(path==='pasaporte'){
  title='Mi <span>pasaporte</span>';intro=stamps.size+' de 13 sellos. Abre una parada y pulsa «Leer la historia completa» para conseguir su sello.';
  content='<progress aria-label="Sellos" value="'+stamps.size+'" max="13"></progress><p class="small">'+(persisted?'El progreso se guarda en este navegador.':'El progreso solo se conserva durante esta sesión.')+'</p>'+stops.map((_,i)=>stopLink(i,true)).join('')+'<button class="primary" onclick="window.print()">Imprimir pasaporte</button><button class="secondary" id="resetBook">Reiniciar</button>'
- }else if(path.startsWith('parada-')&&notes[n]){
- tab='recorrido';title=stops[n][2];intro=notes[n][0];let ids=notes[n][2];
- content=gallery(n,0)+gallery(n,1)+'<details id="stamp"><summary>Leer la historia completa</summary>'+notes[n][1]+'<p id="earned"></p>'+link('pasaporte','Mi pasaporte','secondary')+'</details>'+ (ids.length?'<h2>Historias de esta parada</h2>'+grid(ids.map(book).join('')):'')+tours.map((_,k)=>n>=4*k&&n<=4*k+4?link('paseo-'+(k+1),'Ver recorrido '+(k+1)):'').join('')+'<a class="secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+stops[n].slice(0,2).join(',')+'">Google Maps ↗</a>'
+ }else if(/^parada-\d+$/.test(path)&&notes[n]){
+ return stopPage(n)
  }else{
  tab='recursos';title='Guía y <span>recursos</span>';intro='13 paradas · 3 recorridos. El orden, las distancias y la accesibilidad están pendientes de comprobación sobre el terreno. La parada 07 es provisional.';
  content='<button class="primary" onclick="window.print()">Imprimir o guardar PDF</button>'+grid(walks.map((url,i)=>'<div class="tile"><small>RECORRIDO '+num(i)+'</small><h2>'+buttons[i].textContent+'</h2>'+link('paseo-'+(i+1),'Ver recorrido')+'<a class="secondary" target="_blank" rel="noopener" href="'+url+'">Google Maps ↗</a>'+stops.slice(i*4,i*4+5).map((_,j)=>stopLink(i*4+j)).join('')+'</div>').join(''))+'<p class="small">Guía de trabajo. El vídeo y los códigos QR definitivos están pendientes.</p><a class="secondary" href="version-49.html#recursos">Consultar la versión anterior</a>'
@@ -415,7 +505,7 @@ function render(){
  mark(tab);
  panel.innerHTML='<div class="mast"><a class="word" href="#inicio">Marbella <span>Diversa</span></a>'+link('recorrido','Ver mapa','secondary')+'</div><small>RUTA POR LA IGUALDAD'+(path.startsWith('parada-')?' · PARADA '+num(n):'')+'</small><h1 tabindex="-1" class="pageTitle">'+title+'</h1><p>'+intro+'</p>'+content;
  if($('previewBall')){const p=$('previewBall'),paint=()=>renderer(p)(0,0);if(photo.naturalWidth)paint();else photo.addEventListener('load',paint,{once:true})}setupAlbums();window.scrollTo(0,0);panel.querySelector('h1').focus({preventScroll:true});
- if($('stamp'))$('stamp').ontoggle=()=>{if($('stamp')?.open){stamps.add(n+1);save();$('earned').textContent='✓ Sello '+num(n)+' conseguido.'}};
+
  if($('resetBook'))$('resetBook').onclick=()=>{if(confirm('¿Borrar los sellos de este pasaporte?')){stamps.clear();save();render()}};
  if($('speak')){let speech;$('speak').onclick=()=>{if(speechSynthesis.speaking||speechSynthesis.paused){if(speechSynthesis.paused){speechSynthesis.resume();$('speak').textContent='Pausar'}else{speechSynthesis.pause();$('speak').textContent='Continuar'}return}speech=new SpeechSynthesisUtterance([...panel.querySelectorAll('.reading p')].map(e=>e.innerText).join(' '));speech.lang='es-ES';speech.onend=()=>{if($('speak'))$('speak').textContent='Escuchar relato'};speechSynthesis.speak(speech);$('speak').textContent='Pausar'};$('stopVoice').onclick=()=>{speechSynthesis.cancel();$('speak').textContent='Escuchar relato'}}
 }
@@ -585,7 +675,7 @@ body:has(#detail[open]){overflow:hidden}
 #map #emerge:after{bottom:8px;right:8px}
 #map #status{border-top:3px solid var(--yarn)}
 @media(prefers-reduced-motion:reduce){#map #pins button{transition:none}}
-</style><dialog id="loom" aria-labelledby="question"><div class="wrap">
+</style><style>#pages.stopMode{padding:0;max-width:none;background:#efeaf1}#pages.stopMode[hidden]{display:none}</style><dialog id="loom" aria-labelledby="question"><div class="wrap">
 <div class="top"><button id="leave">← Volver</button><small>MARBELLA DIVERSA</small></div>
 <h2 id="question">¿De qué hilo quieres tirar?</h2>
 <div id="rack"><img id="snapA" alt=""><img id="snapB" alt=""></div>
