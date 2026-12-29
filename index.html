@@ -383,15 +383,7 @@ function openAlbum(n,id){
 $('previous').onclick=()=>advance(-1);$('following').onclick=()=>advance(1);swipe($('full'),advance);
 $('detail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft')advance(-1)});
 
-let cleanupStop,arrival;
-function enterStop(i,el,id){
- arrival={i,rect:el.getBoundingClientRect(),id};location.hash='parada-'+(i+1)
-}
-function stopPage(n){
- mark('recorrido');panel.replaceChildren();panel.classList.add('stopMode');
- const host=document.createElement('div');panel.append(host);
- const root=host.attachShadow({mode:'open'}),[place,...sub]=stops[n][2].split(' – ');
- root.innerHTML=`<style>
+const sheetStyle=`<style>
 *{box-sizing:border-box}:host{display:block;margin:0;color:#231930;background:#eae5ee;font:16px/1.5 system-ui,sans-serif}main{max-width:640px;margin:auto;background:#fcfaf7;box-shadow:0 0 64px #32134018;overflow:hidden}button,a{color:inherit;font:inherit;cursor:pointer}button{border:none;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #ca63f7}header{position:relative;background:#32203e;color:white}#hero{display:block;width:100%;height:clamp(340px,51svh,510px);overflow:hidden;touch-action:pan-y}#hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}#hero:after{content:'';position:absolute;inset:0;background:linear-gradient(#1b112551,transparent 33%,#130c1bd9)}nav,.bottom{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}nav{top:20px}nav a,nav button,.glass{background:#fffc;border:1px solid #fff9;backdrop-filter:blur(16px);border-radius:48px;color:#271c30;padding:10px 16px;text-decoration:none;font-size:14px;font-weight:600}nav button{width:44px;height:44px;padding:0;font-size:22px}.bottom{bottom:42px;display:block;pointer-events:none}small{font-size:11px;font-weight:750;letter-spacing:.15em}h1,h2,h3{letter-spacing:-.05em;line-height:1.04;margin:8px 0}h1{font-size:clamp(38px,10vw,62px)}h2{font-size:30px}h3{font-size:22px}.paper{position:relative;background:#fcfaf7;border-radius:28px 28px 0 0;margin-top:-24px;padding:20px 6% 120px}.strip{display:flex;gap:6px}.strip button{flex:1;min-width:0;height:54px}.strip img{width:100%;height:100%;object-fit:cover;border-radius:10px}.strip [aria-pressed=true] img{outline:2px solid #7d209a;outline-offset:2px}.intro{font-size:19px;letter-spacing:-.025em;margin:24px 0 16px}.paper small,dialog small{color:#79268b}.thread{width:115%;margin:0 -7%;display:block;height:48px}.story{display:grid;grid-template-columns:30% 1fr 20px;align-items:center;gap:16px;text-align:left;width:100%;padding:16px 0;border-bottom:1px solid #e6deea}.story img{width:100%;border-radius:16px;box-shadow:0 5px 16px #30132b1a}.story b{font-size:24px;color:#781290}.story span{display:block;font-size:18px;font-weight:700;letter-spacing:-.03em;line-height:1.18;margin-top:6px}.stamp{margin:32px 0 12px;width:100%;padding:16px;display:flex;align-items:center;gap:16px;background:#efe6f5;border-radius:24px;text-align:left;font-weight:650}.stamp b{border:3px double;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;transform:rotate(-14deg);font:700 24px Georgia;color:#712483}.stamp[aria-pressed=true]{background:#daf1c9}.next{display:block;padding:16px 0;text-decoration:none;color:#712483;font-weight:600}dialog{border:none;background:#fcfaf7;color:inherit;width:min(100%,640px);height:100dvh;max-height:100dvh;max-width:100%;padding:0;overscroll-behavior:contain}dialog::backdrop{background:#130e20bb}body:has(dialog[open]){overflow:hidden}dialog .close{position:fixed;top:12px;right:max(12px,calc(50vw - 304px));margin:0;z-index:3;font-size:18px}#reader img{display:block;width:100%;margin-top:0;clear:both;max-height:48svh;object-fit:contain;background:#f0e5f6}article{padding:24px 7% 144px}article p{font:19px/1.65 Georgia,serif}article .relato-vinculo,article .ovillo-relato-source,article p:last-child{font:14px/1.5 system-ui;color:#66556c}.voice{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,600px);display:flex;align-items:center;gap:4px;padding:8px;border-radius:32px;box-shadow:0 6px 32px #290b4033;z-index:4}.voice button{min-width:44px;height:44px}.voice button:first-child{background:#70208b;color:white;border-radius:28px;padding:0 14px;flex:1}.voice output{font-size:12px}#viewer{background:#130f18;color:white;width:100%}#viewer[open]{display:flex;flex-direction:column;justify-content:center;align-items:center}#viewer img{width:100%;height:75dvh;object-fit:contain;touch-action:pan-y pinch-zoom}#viewer button{min-width:48px;height:48px;font-size:23px}#viewer .close{position:absolute;right:8px;padding:0}#viewer div{display:flex;align-items:center;gap:16px}.note{font-size:14px;color:#67576e}.story:hover img{transform:rotate(-2deg)}@media(prefers-reduced-motion:no-preference){dialog[open]{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(20px)}}}
 
 main{max-width:760px}h1{font-size:clamp(34px,10vw,56px);text-wrap:balance;overflow-wrap:anywhere;outline:none}
@@ -415,7 +407,113 @@ summary{cursor:pointer;padding:18px 0;font-weight:650;color:#70208b}
 #reader .voice button{font-size:14px}
 @media(max-width:370px){.voice button:first-child{padding:0 6px}.voice button{min-width:36px}}
 @media print{.voice,nav,.strip,.foot,.next{display:none}.paper{padding-bottom:0}}
-</style>
+</style>`;
+const readerMarkup=`<dialog id="reader" aria-labelledby="name"><button class="close glass" aria-label="Cerrar">×</button><img id="art" alt=""><article><small><span id="storyNumber"></span></small><h2 id="name"></h2><p class="note" id="info">Lectura con la voz del dispositivo</p><div id="copy"></div><div class="foot"><button id="allStories">Todos los relatos</button><button id="nextStory">Siguiente relato →</button></div></article><div class="voice glass"><button id="listen">▶ Escuchar</button><button id="back" aria-label="Párrafo anterior">‹</button><output id="pos"></output><button id="forward" aria-label="Párrafo siguiente">›</button><button id="rate" aria-label="Velocidad">1×</button></div></dialog><style>#reader .foot button{padding:12px;color:#712483;font-weight:650}#reader .foot{justify-content:space-between}#reader .foot button:last-child{background:#efe6f5;border-radius:32px}#reader #copy p:not([class]){white-space:pre-line}#reader .voice{background:#fffc;backdrop-filter:blur(20px)}</style>`;
+function mountReader(root){
+ const $=id=>root.getElementById(id),reader=$('reader'),synth=window.speechSynthesis;
+ let part=0,lines=[],playing=false,rate=1,token=0;
+ function stop(){token++;playing=false;synth?.cancel();if(synth?.paused)synth.resume();$('listen').textContent='▶ Escuchar'}
+function position(){$('pos').value=(part+1)+'/'+lines.length}
+function speak(){stop();playing=true;let current=token,u=new SpeechSynthesisUtterance(lines[part]);u.lang='es-ES';u.rate=rate;$('listen').textContent='Ⅱ Pausa';u.onend=()=>{if(current!==token)return;if(++part>=lines.length){part=0;stop()}else speak();position()};u.onerror=()=>{if(current===token){stop();$('info').textContent='No hay voz disponible. Puedes leer el relato aquí.'}};synth.speak(u)}
+$('listen').onclick=()=>{if(!playing)return speak();if(synth.paused){synth.resume();$('listen').textContent='Ⅱ Pausa'}else{synth.pause();$('listen').textContent='▶ Seguir'}};
+function move(d){part=Math.min(lines.length-1,Math.max(0,part+d));position();if(playing)speak()}
+$('back').onclick=()=>move(-1);$('forward').onclick=()=>move(1);$('rate').onclick=()=>{rate=rate===1?1.25:rate===1.25?1.5:rate===1.5 ? 0.85 : 1;$('rate').textContent=rate+'×';if(playing)speak()};
+reader.onclose=()=>{if(reader.isConnected&&!reader.open){stop();document.body.style.overflow=''}};
+
+ reader.querySelector('.close').onclick=()=>reader.close();
+ $('allStories').onclick=()=>{reader.close();if(!location.hash.startsWith('#historias-relato-'))location.hash='historias'};
+ function open(idx,autoplay=false){
+ stop();const [title,copy,art]=books[idx];
+ $('storyNumber').textContent='MARBELLA DIVERSA / RELATO '+num(idx);
+ $('art').src=art;$('name').textContent=title;$('copy').innerHTML=copy;$('copy').querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>reader.close());lines=[title,...Array.from($('copy').querySelectorAll('p:not([class])'),p=>p.textContent).filter(t=>t.trim()&&!t.includes('Consultar documento original'))];part=0;position();$('info').textContent=synth?'Lectura con la voz del dispositivo':'Lectura en voz alta no disponible en este navegador';$('listen').disabled=!synth;if(!reader.open)reader.showModal();reader.querySelector('.close').focus({preventScroll:true});document.body.style.overflow='hidden';reader.scrollTop=0;
+ $('nextStory').onclick=()=>{let next=(idx+1)%books.length;if(location.hash.startsWith('#historias-relato-'))history.replaceState(null,'','#historias-relato-'+(next+1));open(next)};
+ if(autoplay&&synth)speak()
+ }
+ return {open,dispose(){if(reader.open){reader.close();document.body.style.overflow=''}stop()}}
+}
+const storyThemes=['Vida cotidiana','Leyendas','Leyendas','Vida cotidiana','Leyendas','Leyendas','Oficios','Educación','Vida cotidiana','Vida cotidiana','Derechos','Oficios','Derechos'];
+const storyPlaces=books.map((_,i)=>notes.flatMap((note,k)=>note[2].includes(i)?[k]:[]));
+const catalogState={theme:'',place:''};
+function storyIndex(direct){
+ mark('historias');panel.replaceChildren();panel.classList.add('stopMode');
+ const host=document.createElement('div');panel.append(host);
+ const root=host.attachShadow({mode:'open'}),$=id=>root.getElementById(id);
+ root.innerHTML=sheetStyle+readerMarkup+`<style>
+ #journal{max-width:980px;padding-bottom:144px}
+ #lead{position:relative;background:#211238;color:#fff;isolation:isolate;min-height:clamp(390px,56svh,530px);display:flex;align-items:end}
+ #lead>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+ #lead:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#10072a55,transparent 27%,#170c2fe8 96%);z-index:-1}
+ #lead nav{left:5%;right:5%;gap:8px}
+ #lead nav small{text-shadow:0 1px 5px #170c2f}
+ .lede{padding:80px 5% 56px}
+ #lead h1{font-size:clamp(40px,7vw,72px);max-width:13ch;line-height:1;margin:8px 0 16px}
+ #lead button{padding:12px 20px;font-size:15px}
+ .index{position:relative;background:#fcfaf7;border-radius:28px 28px 0 0;margin-top:-24px;padding:24px 5% 0}
+ .index h2{font-size:clamp(26px,4vw,36px);margin:0 0 20px}
+ .filters{display:grid;grid-template-columns:2fr 3fr;gap:8px}
+ label{font-size:13px;font-weight:650;min-width:0}
+ select{font:500 16px system-ui;width:100%;padding:12px 8px;border:1px solid #dfd6e5;border-radius:14px;background:white;color:#311e42;margin-top:6px;text-overflow:ellipsis}
+ .count{display:flex;align-items:center;justify-content:space-between;font-size:14px;min-height:48px;color:#664677}
+ #reset{font-weight:650;padding:12px 0;text-decoration:underline}
+ #rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:32px}
+ .entry{display:grid;grid-template-columns:31% 1fr;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid #e8dfeb}
+ .entry img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;display:block}
+ .entry small{color:#742383;letter-spacing:.08em}
+ .entry h3{line-height:1.13;font-size:clamp(19px,2.4vw,23px)}
+ .entry a{text-decoration:none}
+ .entry p{margin:0;color:#66556c;font-size:14px;line-height:1.4}
+ .entry button{color:#742383;font-size:14px;font-weight:650;min-height:44px}
+ .entry button+button{margin-left:16px}
+ .entry button:hover,.entry a:hover{text-decoration:underline}
+ @media(max-width:370px){.entry{gap:12px}.entry button+button{margin-left:8px}.entry button{font-size:13px}.filters{grid-template-columns:1fr}}
+ @media(prefers-reduced-motion:no-preference){.thread path{stroke-dasharray:520;animation:drawStory 1.5s ease-out}@keyframes drawStory{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}}
+ </style>
+ <main id="journal"><header id="lead"><img alt="" src="${books[2][2]}"><nav><a href="#recorrido">← Mapa</a><small>MARBELLA DIVERSA</small></nav>
+ <div class="lede"><small>RELATO DESTACADO</small><h1>${books[2][0]}</h1><button class="glass" id="featured">Leer relato →</button></div></header>
+ <section class="index"><small style="color:#78268d">CUADERNO DE MEMORIA ORAL</small><h2>Historias que dejan huella</h2>
+ <div class="filters"><label>Tema<select id="theme"><option value="">Todos</option>${[...new Set(storyThemes)].sort().map(v=>'<option>'+v+'</option>').join('')}</select></label>
+ <label>Parada<select id="place"><option value="">Todas</option>${stops.map((v,k)=>'<option value="'+k+'">'+num(k)+' · '+v[2].split(' – ')[0]+'</option>').join('')}</select></label></div>
+ <div class="count"><span id="results" role="status"></span><button id="reset">Quitar filtros</button></div>
+ <svg class="thread" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 25 C80 0 180 56 216 27 S182 4 200 24 S327 2 405 24" fill="none" stroke="#712483" stroke-width="2.5"/></svg>
+ <div id="rows"></div></section></main>`;
+ const player=mountReader(root);
+ function openStory(idx,listen=false){
+ if(!location.hash.startsWith('#historias-relato-'))history.replaceState({fromIndex:true},'', '#historias-relato-'+(idx+1));
+ else history.replaceState(history.state,'','#historias-relato-'+(idx+1));
+ player.open(idx,listen);
+ }
+ $('reader').addEventListener('close',()=>{if(host.isConnected&&location.hash.startsWith('#historias-relato-'))history.replaceState(null,'','#historias')});
+ $('featured').onclick=()=>openStory(2);
+ function list(){
+ const ids=books.flatMap((b,i)=>(!catalogState.theme||storyThemes[i]===catalogState.theme)&&(catalogState.place===''||storyPlaces[i].includes(+catalogState.place))?[i]:[]);
+ $('results').textContent=ids.length===1?'1 relato':ids.length+' relatos';
+ $('reset').hidden=!catalogState.theme&&!catalogState.place;
+ $('rows').replaceChildren();
+ if(!ids.length)$('rows').innerHTML='<p>Esta selección no tiene relatos asociados. '+(catalogState.place!==''?'<a href="#parada-'+(+catalogState.place+1)+'">Ver la ficha de la parada →</a>':'')+'</p>';
+ ids.forEach(i=>{
+ const row=document.createElement('div');row.className='entry';
+ row.innerHTML=`<a href="#historias-relato-${i+1}" aria-label="Leer ${books[i][0]}"><img loading="lazy" src="${books[i][2]}" alt=""></a><div><small>${num(i)} · ${storyThemes[i].toUpperCase()}</small><h3>${books[i][0]}</h3><p>${storyPlaces[i].map(k=>'<a href="#parada-'+(k+1)+'">'+num(k)+' · '+stops[k][2].split(' – ')[0]+'</a>').join(' / ')}</p><button>Leer →</button><button>▶ Escuchar</button></div>`;
+ row.querySelector('a').onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();openStory(i)}};
+ const [read,listen]=row.querySelectorAll('button');read.setAttribute('aria-label','Leer '+books[i][0]);listen.setAttribute('aria-label','Escuchar '+books[i][0]);read.onclick=()=>openStory(i);listen.onclick=()=>openStory(i,true);listen.hidden=!window.speechSynthesis;
+ $('rows').append(row)
+ })
+ }
+ for(const k of ['place','theme']){$(k).value=catalogState[k];$(k).onchange=()=>{catalogState[k]=$(k).value;list()}}
+ $('reset').onclick=()=>{catalogState.theme=catalogState.place=$('place').value=$('theme').value='';list();$('theme').focus()};
+ list();window.scrollTo(0,0);
+ cleanupStop=()=>{player.dispose();panel.classList.remove('stopMode');panel.replaceChildren()};
+ if(direct!=null)player.open(direct)
+}
+
+let cleanupStop,arrival;
+function enterStop(i,el,id){
+ arrival={i,rect:el.getBoundingClientRect(),id};location.hash='parada-'+(i+1)
+}
+function stopPage(n){
+ mark('recorrido');panel.replaceChildren();panel.classList.add('stopMode');
+ const host=document.createElement('div');panel.append(host);
+ const root=host.attachShadow({mode:'open'}),[place,...sub]=stops[n][2].split(' – ');
+ root.innerHTML=`${sheetStyle}
 <main id="stopPage"><header><button id="hero" aria-label="Ampliar foto"><img id="cover"></button><nav><a href="#recorrido">← Mapa</a><button id="expand" aria-label="Abrir galería">⛶</button></nav><div class="bottom"><small>MARBELLA DIVERSA　 /　 PARADA ${num(n)}${n===6?" · PROVISIONAL":""}</small><h1 tabindex="-1">${n===0?"Cortijo de<br>Miraflores":place}</h1>${sub.join(" · ")}</div></header>
 <section class="paper"><div class="strip"></div><p class="intro">${n===0?"¿Qué se contaba en el Cortijo de Miraflores? Una niña, una médium y un espanto nos acercan a la memoria oral de la Marbella agrícola.":notes[n][0]}</p>
 <svg class="thread" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path id="line" d="M-5 25 C80 0 180 56 216 27 S182 4 200 24 S327 2 405 24" fill="none" stroke="#712483" stroke-width="3"/></svg>
@@ -426,10 +524,10 @@ summary{cursor:pointer;padding:18px 0;font-weight:650;color:#70208b}
 <div class="foot"><a href="#pasaporte">Mi pasaporte</a>${tours.map((_,k)=>n>=4*k&&n<=4*k+4?link('paseo-'+(k+1),'Recorrido '+(k+1)):'').join('')}<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stops[n][2]+' Marbella España')}">Google Maps ↗</a></div>
 <a class="next" href="${n===12?'#pasaporte':'#parada-'+(n+2)}">${n===12?'Ver mi pasaporte':'Siguiente parada · '+stops[n+1][2].split(' – ')[0]} →</a>
 <p class="note">${notes[n][2].length?'Las ilustraciones interpretan los relatos. ':''}${groups[n][1].length?'Las fotografías temáticas muestran el contexto y pueden corresponder a otros lugares.':''}</p></section></main>
-<dialog id="reader" aria-labelledby="name"><button class="close glass" aria-label="Cerrar">×</button><img id="art" alt=""><article><small>MARBELLA DIVERSA / ${num(n)}</small><h2 id="name"></h2><p class="note" id="info">Lectura con la voz del dispositivo</p><div id="copy"></div></article><div class="voice glass"><button id="listen">▶ Escuchar</button><button id="back" aria-label="Párrafo anterior">‹</button><output id="pos"></output><button id="forward" aria-label="Párrafo siguiente">›</button><button id="rate" aria-label="Velocidad">1×</button></div></dialog>
+${readerMarkup}
 `;
- const $=id=>root.getElementById(id),reader=$('reader'),synth=window.speechSynthesis;
- let i=0,part=0,lines=[],playing=false,rate=1,token=0;
+ const $=id=>root.getElementById(id),player=mountReader(root);
+ let i=0;
  const ids=albumIds(n),strip=root.querySelector('.strip');
  ids.forEach((id,k)=>{let b=document.createElement('button');b.innerHTML='<img alt="Foto '+(k+1)+'" src="'+imgOf(id)+'">';b.onclick=()=>select(k);strip.append(b)});
  function select(k){
@@ -444,14 +542,7 @@ summary{cursor:pointer;padding:18px 0;font-weight:650;color:#70208b}
  select(Math.max(0,ids.indexOf(source?.id)));
  $('hero').onclick=$('expand').onclick=()=>openAlbum(n,ids[i]);
  swipe($('hero'),step=>select(i+step));
- function stop(){token++;playing=false;synth?.cancel();if(synth?.paused)synth.resume();$('listen').textContent='▶ Escuchar'}
-function position(){$('pos').value=(part+1)+'/'+lines.length}
-function speak(){stop();playing=true;let current=token,u=new SpeechSynthesisUtterance(lines[part]);u.lang='es-ES';u.rate=rate;$('listen').textContent='Ⅱ Pausa';u.onend=()=>{if(current!==token)return;if(++part>=lines.length){part=0;stop()}else speak();position()};u.onerror=()=>{if(current===token){stop();$('info').textContent='No hay voz disponible. Puedes leer el relato aquí.'}};synth.speak(u)}
-$('listen').onclick=()=>{if(!playing)return speak();if(synth.paused){synth.resume();$('listen').textContent='Ⅱ Pausa'}else{synth.pause();$('listen').textContent='▶ Seguir'}};
-function move(d){part=Math.min(lines.length-1,Math.max(0,part+d));position();if(playing)speak()}
-$('back').onclick=()=>move(-1);$('forward').onclick=()=>move(1);$('rate').onclick=()=>{rate=rate===1?1.25:rate===1.25?1.5:rate===1.5 ? 0.85 : 1;$('rate').textContent=rate+'×';if(playing)speak()};
-reader.onclose=()=>{stop();document.body.style.overflow=''};
-notes[n][2].forEach((idx,j)=>{let [title,copy,art]=books[idx],b=document.createElement('button');const local=copy.includes('Geográfica · Parada '+num(n));b.className='story';b.innerHTML='<img alt="" src="'+art+'"><div><small>'+(local?'RELATO '+num($('list').childElementCount):'RELATO RELACIONADO')+'</small><span>'+title+'</span></div><b>›</b>';b.onclick=()=>{$('art').src=art;$('name').textContent=title;$('copy').innerHTML=copy;$('copy').querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>reader.close());lines=[title,...Array.from($('copy').querySelectorAll('p:not([class])'),p=>p.textContent).filter(t=>t.trim()&&!t.includes('Consultar documento original'))];part=0;position();$('info').textContent=synth?'Lectura con la voz del dispositivo':'Lectura en voz alta no disponible en este navegador';$('listen').disabled=!synth;reader.showModal();document.body.style.overflow='hidden';reader.scrollTop=0};$(local?'list':'related').append(b)});
+ notes[n][2].forEach((idx,j)=>{let [title,copy,art]=books[idx],b=document.createElement('button');const local=copy.includes('Geográfica · Parada '+num(n));b.className='story';b.innerHTML='<img alt="" src="'+art+'"><div><small>'+(local?'RELATO '+num($('list').childElementCount):'RELATO RELACIONADO')+'</small><span>'+title+'</span></div><b>›</b>';b.onclick=()=>player.open(idx);$(local?'list':'related').append(b)});
 
  $('local').hidden=!$('list').childElementCount;$('more').hidden=!$('related').childElementCount;
  const stamp=$('stamp'),historyBox=$('history');
@@ -470,7 +561,7 @@ notes[n][2].forEach((idx,j)=>{let [title,copy,art]=books[idx],b=document.createE
  observer.observe(line);
  if(source){const a=source.rect,b=$('hero').getBoundingClientRect();root.querySelector('header').animate([{transformOrigin:'0 0',transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+a.width/b.width+','+a.height/b.height+')',borderRadius:'24px'},{transformOrigin:'0 0',transform:'none',borderRadius:'0'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})}
  }
- cleanupStop=()=>{observer?.disconnect();if(reader.open){reader.close();document.body.style.overflow=''}stop();panel.classList.remove('stopMode');panel.replaceChildren()};
+ cleanupStop=()=>{observer?.disconnect();player.dispose();panel.classList.remove('stopMode');panel.replaceChildren()};
 }
 function render(){
  if(cleanupStop){cleanupStop();cleanupStop=null}
@@ -488,11 +579,8 @@ function render(){
  }else if(path==='trivial'){
  title='Trivial';intro='Pon a prueba lo que sabes sobre Marbella y las historias de sus mujeres.';
  content='<div class="soon"><canvas id="previewBall" width="300" height="300" style="width:min(70%,270px)"></canvas><small>PRÓXIMAMENTE</small><h2>¿Cuánto sabes de Marbella?</h2><p>Estamos preparando las preguntas del juego. Mientras tanto, descubre a las protagonistas de los relatos.</p>'+link('historias','Leer historias →')+'</div>'
- }else if(path==='historias'){
- title='Historias';intro='El cuaderno de la memoria · 13 relatos de Marbella';content=grid(books.map((_,i)=>book(i)).join(''))
- }else if(path.startsWith('historias-relato-')&&books[n]){
- tab='historias';title=books[n][0];intro='Relato '+num(n)+' de 13';
- content='<div class="reading"><img class="photoHero" src="'+books[n][2]+'" alt="">'+('speechSynthesis' in window?'<button id="speak" class="secondary">Escuchar relato</button><button id="stopVoice" class="secondary">Detener</button>':'')+books[n][1]+link('historias','Todos los relatos','secondary')+link('historias-relato-'+((n+1)%13+1),'Siguiente →')+'</div>'
+ }else if(path==='historias'||path.startsWith('historias-relato-')){
+ return storyIndex(books[n]?n:null)
  }else if(path==='pasaporte'){
  title='Mi <span>pasaporte</span>';intro=stamps.size+' de 13 sellos. Abre una parada y pulsa «Leer la historia completa» para conseguir su sello.';
  content='<progress aria-label="Sellos" value="'+stamps.size+'" max="13"></progress><p class="small">'+(persisted?'El progreso se guarda en este navegador.':'El progreso solo se conserva durante esta sesión.')+'</p>'+stops.map((_,i)=>stopLink(i,true)).join('')+'<button class="primary" onclick="window.print()">Imprimir pasaporte</button><button class="secondary" id="resetBook">Reiniciar</button>'
@@ -507,7 +595,7 @@ function render(){
  if($('previewBall')){const p=$('previewBall'),paint=()=>renderer(p)(0,0);if(photo.naturalWidth)paint();else photo.addEventListener('load',paint,{once:true})}setupAlbums();window.scrollTo(0,0);panel.querySelector('h1').focus({preventScroll:true});
 
  if($('resetBook'))$('resetBook').onclick=()=>{if(confirm('¿Borrar los sellos de este pasaporte?')){stamps.clear();save();render()}};
- if($('speak')){let speech;$('speak').onclick=()=>{if(speechSynthesis.speaking||speechSynthesis.paused){if(speechSynthesis.paused){speechSynthesis.resume();$('speak').textContent='Pausar'}else{speechSynthesis.pause();$('speak').textContent='Continuar'}return}speech=new SpeechSynthesisUtterance([...panel.querySelectorAll('.reading p')].map(e=>e.innerText).join(' '));speech.lang='es-ES';speech.onend=()=>{if($('speak'))$('speak').textContent='Escuchar relato'};speechSynthesis.speak(speech);$('speak').textContent='Pausar'};$('stopVoice').onclick=()=>{speechSynthesis.cancel();$('speak').textContent='Escuchar relato'}}
+
 }
 window.addEventListener('hashchange',render);
 
