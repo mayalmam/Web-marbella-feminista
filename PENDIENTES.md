@@ -110,6 +110,18 @@ Lista abierta para reunir propuestas y revisarlas más adelante. Anotar una idea
 - **Estado:** pestaña preparada; preguntas y respuestas pendientes de recepción.
 - **Objetivo:** implementar el juego con el material definitivo, sin inventar preguntas ni respuestas.
 
+### P-015 · Giro libre del ovillo
+
+- **Fecha de incorporación:** 30 de diciembre de 2026.
+- **Estado:** pendiente de implementación técnica; recordado por Mayte.
+- **Objetivo:** permitir girar el ovillo libremente con dedo o ratón, conservando su aspecto realista y su relación con las fotografías emergentes.
+- **Diagnóstico:** el renderer actual dibuja un atlas de tres vistas en Canvas 2D; cambia de imagen por pasos y no representa una rotación 3D continua.
+- [ ] Preparar geometría 3D, mediante modelo o generación procedural, y su material textil.
+- [ ] Implementar el giro horizontal y vertical, con continuidad al arrastrar y un comportamiento de toque claramente diferenciado.
+- [ ] Mantener la animación de entrada, las fotografías emergentes y el retorno al título.
+- [ ] Comprobar móvil, ratón, teclado y movimiento reducido.
+- [ ] Revisar el resultado visual antes de sustituir el ovillo aprobado.
+
 ## Cómo ampliar esta lista
 
 Añadir cada nueva idea con identificador, fecha, objetivo y estado (por revisar / aprobada / en curso / completada / descartada). Conservar las decisiones y referencias para poder retomarlas.

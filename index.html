@@ -574,6 +574,7 @@ summary{cursor:pointer;padding:18px 0;font-weight:650;color:#70208b}
 #reader img{max-height:52svh}
 #reader .voice button{font-size:14px}
 @media(max-width:370px){.voice button:first-child{padding:0 6px}.voice button{min-width:36px}}
+nav #expand{width:auto;min-width:44px;height:44px;padding:0 16px;font-size:14px;line-height:1.2;white-space:nowrap}
 .stopNavigation{margin-top:24px;padding-top:16px;border-top:1px solid #e6deea}
 .stopPosition{font-size:13px;color:#67576e;margin:0 0 8px}
 .stopLinks{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
@@ -695,7 +696,7 @@ function stopPage(n){
  const host=document.createElement('div');panel.append(host);
  const root=host.attachShadow({mode:'open'}),[place,...sub]=stops[n][2].split(' – ');
  root.innerHTML=`${sheetStyle}
-<main id="stopPage"><header><button id="hero" aria-label="Ampliar foto"><img id="cover"></button><nav><a href="#recorrido">← Mapa</a><button id="expand" aria-label="Abrir galería">⛶</button></nav><div class="bottom"><small>MARBELLA DIVERSA　 /　 PARADA ${num(n)}${n===6?" · PROVISIONAL":""}</small><h1 tabindex="-1">${n===0?"Cortijo de<br>Miraflores":place}</h1>${sub.join(" · ")}</div></header>
+<main id="stopPage"><header><button id="hero" aria-label="Ampliar foto"><img id="cover"></button><nav><a href="#recorrido">← Mapa</a><button id="expand">Ver ${albumIds(n).length===1?'foto':albumIds(n).length+' fotos'}</button></nav><div class="bottom"><small>MARBELLA DIVERSA　 /　 PARADA ${num(n)}${n===6?" · PROVISIONAL":""}</small><h1 tabindex="-1">${n===0?"Cortijo de<br>Miraflores":place}</h1>${sub.join(" · ")}</div></header>
 <section class="paper"><div class="strip" aria-label="Fotografías de la parada"></div><div class="photoCaption" aria-live="polite" aria-atomic="true"><small id="photoKind"></small><p id="photoTitle"></p><p id="photoNote"></p></div><p class="intro">${notes[n][0]}</p>
 <svg class="thread" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path id="line" d="M-5 25 C80 0 180 56 216 27 S182 4 200 24 S327 2 405 24" fill="none" stroke="#712483" stroke-width="3"/></svg>
 <div id="local"><small>MEMORIA ORAL</small><h2>${n===0?'Tres relatos del Cortijo':'Relatos del lugar'}</h2><div id="list"></div></div>
@@ -715,7 +716,7 @@ ${readerMarkup}
  i=(k+ids.length)%ids.length;
  const id=ids[i],subject=groups[n][1].includes(id);
  $('cover').src=imgOf(id);$('cover').alt=photoTitle(n,id);
- $('photoKind').textContent=photoKind(n,id);
+ $('photoKind').textContent=photoKind(n,id)+' · '+(i+1)+' de '+ids.length;
  $('photoTitle').textContent=photoTitle(n,id);
  $('photoNote').textContent=photoNote(n,id);
  $('hero').classList.toggle('archive',subject);
