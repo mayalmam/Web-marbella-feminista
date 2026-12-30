@@ -128,7 +128,7 @@ body,button,a{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Aria
 #emerge:after{content:attr(data-total);position:absolute;bottom:6px;right:6px;background:#19141dde;padding:5px 9px;border-radius:22px;color:white;font-size:12px}</style>
 <div id=map hidden><div id="surface"><canvas id=base></canvas><canvas id=ink></canvas><div id=pins></div><canvas id=mini width=128 height=128></canvas><button id=emerge aria-label="Ampliar foto de la parada"><img id=scene></button></div>
 <div id="mapTools" role="group" aria-label="Explorar el mapa">
-<button id="tiltMap" aria-label="Cambiar a vista cenital">Plano</button><button id="lessMap" aria-label="Alejar mapa">−</button><button id="fitMap" aria-label="Ver recorrido completo">100%</button><button id="moreMap" aria-label="Ampliar mapa">+</button>
+<button id="tiltMap" aria-label="Cambiar a vista cenital">Plano</button>
 <button id="runMap">Pausar</button><button id="againMap" aria-label="Repetir recorrido">↻</button></div><header><button id=back>← Ovillo</button><button id="editThreads">Hilos · Todos ↓</button></header><div id=status role=status></div><nav><button>Del Cortijo al centro</button><button>Agua y memoria</button><button>De la plaza al mar</button></nav><aside>Trazo orientativo · 07 provisional · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a></aside></div>
 <div id=choices></div><div id=pages hidden></div><div id=extra hidden><div class="dock" role="navigation" aria-label="Secciones"><a href="#recorrido" aria-label="Recorridos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M9 5h8a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h8"/></svg><em>Recorridos</em></a><a href="#trivial" aria-label="Trivial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.05"/></svg><em>Trivial</em></a><a href="#historias" aria-label="Historias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><em>Historias</em></a><a href="#pasaporte" aria-label="Mi pasaporte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.6"/><circle cx="12" cy="10" r="4.1"/><path d="M8 10h8m-7 7h6M12 6q-3 4 0 8 3-4 0-8"/></svg><em>Pasaporte</em></a><a href="#recursos" aria-label="Guía y recursos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16m6-14v16"/></svg><em>Guía</em></a></div></div><main><article><small>RUTA POR LA IGUALDAD</small><h1>Marbella<br><span>Diversa</span></h1><p>La ciudad también se cuenta con voz de mujer.</p><button id=go>Tira del hilo ↓</button></article><section><canvas id=ball tabindex=0 aria-label="Gira el ovillo con el dedo o las flechas"></canvas><div id=hint>Toca o desliza el ovillo para cambiar de foto</div></section><button id=card tabindex=-1><img id=memory><b id=caption></b></button></main>
 <dialog id=detail aria-labelledby="title"><img id=full><b id=title></b><div id=viewer hidden><button id=previous aria-label="Foto anterior">‹</button><strong id=count aria-live=polite></strong><a id=sourcePhoto target="_blank" rel="noopener">Ver original ↗</a><button id=following aria-label="Foto siguiente">›</button></div><button id=readStop hidden>Ver parada</button><button id=closePic>Cerrar</button></dialog>
@@ -304,16 +304,16 @@ function viewMap(z,x=0,y=0){
  surfaceMap.style.transform='translate('+txMap+'px,'+tyMap+'px) scale('+z+')';
  surfaceMap.style.setProperty('--inv',1/z);
  surfaceMap.style.cursor=z>1?'grab':'';
- $('fitMap').textContent=Math.round(z*100)+'%';
- $('lessMap').disabled=z===1;$('moreMap').disabled=z===4;
+
+
 }
 function mapZoom(f,x=M.clientWidth/2,y=M.clientHeight/2,dx=0,dy=0){
  const z=Math.min(4,Math.max(1,zoomMap*f));
  viewMap(z,x+dx-(x-txMap)*z/zoomMap,y+dy-(y-tyMap)*z/zoomMap)
 }
-$('moreMap').onclick=()=>mapZoom(1.5);
-$('lessMap').onclick=()=>mapZoom(1/1.5);
-$('fitMap').onclick=()=>viewMap(1);
+
+
+
 function mapGesture(){
  const [a,b=a]=[...touchesMap.values()],r=M.getBoundingClientRect();
  return [(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))]
@@ -321,7 +321,7 @@ function mapGesture(){
 let movingMap=false;
 surfaceMap.onpointerdown=e=>{
  if(!touchesMap.size)movingMap=false;
- touchesMap.set(e.pointerId,e);e.target.setPointerCapture(e.pointerId);
+ touchesMap.set(e.pointerId,e);(e.target.closest("button")||surfaceMap).setPointerCapture(e.pointerId);
  if(touchesMap.size>1)movingMap=true
 };
 surfaceMap.onpointermove=e=>{
@@ -331,7 +331,27 @@ surfaceMap.onpointermove=e=>{
  const [x,y,d]=mapGesture();touchesMap.set(e.pointerId,e);
  const [u,v,l]=mapGesture();mapZoom(l/d,x,y,u-x,v-y)
 };
-surfaceMap.onlostpointercapture=surfaceMap.onpointerup=surfaceMap.onpointercancel=e=>touchesMap.delete(e.pointerId);
+let lastMapTap=null;
+surfaceMap.onlostpointercapture=surfaceMap.onpointercancel=e=>touchesMap.delete(e.pointerId);
+surfaceMap.onpointerup=e=>{
+ if(!touchesMap.delete(e.pointerId))return;
+ if(movingMap||e.target.closest('button')||e.button!==0){lastMapTap=null;return}
+ const r=M.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(lastMapTap&&e.timeStamp-lastMapTap.t<340&&Math.hypot(x-lastMapTap.x,y-lastMapTap.y)<30){
+   if(zoomMap>1)viewMap(1);else mapZoom(2,x,y);
+   lastMapTap=null
+ }else lastMapTap={x,y,t:e.timeStamp}
+};
+surfaceMap.tabIndex=0;
+surfaceMap.setAttribute('role','group');
+surfaceMap.setAttribute('aria-label','Mapa interactivo. Pellizca para ampliar o reducir. Doble toque para ampliar o volver al recorrido completo. Teclado: más, menos y cero.');
+surfaceMap.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='0')viewMap(1);
+ else if(['+','=','-'].includes(e.key))mapZoom(e.key==='-'?1/1.5:1.5);
+ else return;
+ e.preventDefault()
+});
 surfaceMap.addEventListener('click',e=>{if(movingMap&&e.detail){e.preventDefault();e.stopPropagation()}},true);
 function mapLabel(){
  $('runMap').textContent=mapDone?'Repetir':mapPaused?'Continuar':'Pausar';
@@ -963,9 +983,9 @@ $('apply').onclick=()=>{
 #map:not([hidden])~#extra{background:#fcfaf7}
 #mapTools #tiltMap{font-size:12px;min-width:64px;color:var(--yarn);background:#f3ecf5}
 #map #pins button:after{content:'';position:absolute;inset:1px;border-radius:50%;box-shadow:inset 1px 2px 3px #ffffff57,inset -2px -3px 4px #180e3044;pointer-events:none}
-@media(max-width:370px){#map #mapTools #runMap{width:75px;font-size:12px}#map #mapTools #fitMap{min-width:44px}#map #mapTools #tiltMap{min-width:58px;padding:0}}
+@media(max-width:370px){#map #mapTools #runMap{width:75px;font-size:12px}#map #mapTools #tiltMap{min-width:58px;padding:0}}
 #mapTools button:disabled{opacity:.42}
-#mapTools #fitMap,#mapTools #runMap{font-size:13px;color:var(--yarn);min-width:52px}
+#mapTools #runMap{font-size:13px;color:var(--yarn);min-width:52px}
 #mapTools #runMap{width:96px;border-left:1px solid #35213724;border-radius:0}
 #map #editThreads{max-width:63%;line-height:1.15}
 #map #emerge{scale:var(--inv,1);transform-origin:0 0}
