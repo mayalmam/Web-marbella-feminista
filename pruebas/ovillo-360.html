@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marbella Diversa · Prueba de giro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcfaf7;color:#241b2a;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;min-height:100svh;margin:auto;padding:40px 24px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px}small{font-size:11px;letter-spacing:.17em;font-weight:700;color:#79258e}h1{font-size:clamp(48px,7vw,88px);letter-spacing:-.07em;line-height:.98;margin:20px 0}h1 span{color:#79258e}p{max-width:30em;color:#655b6b}button{font:inherit;cursor:pointer;background:#ffffffb8;border:1px solid #fff;border-radius:32px;padding:12px 20px;min-height:48px;box-shadow:0 6px 24px #32143d10;color:inherit}button:focus-visible,canvas:focus-visible{outline:3px solid #8a2da3;outline-offset:4px}figure{position:relative;margin:0;text-align:center;min-width:0}figure:before{content:'';position:absolute;inset:79% 15% 6%;background:radial-gradient(ellipse,#4a205535,transparent 65%);pointer-events:none}canvas{position:relative;width:100%;aspect-ratio:1;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}figcaption{font-size:14px;color:#716678;margin-bottom:20px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}#status{font-size:13px;min-height:1.5em}#fallback{max-width:90%;margin:auto;border-radius:50%;aspect-ratio:1;background:#77248d;box-shadow:inset -28px -20px 42px #290c43,inset 20px 10px 40px #d598e1} [hidden]{display:none!important}@media(max-width:700px){main{grid-template-columns:1fr;padding:32px 20px;gap:4px}h1{font-size:54px;margin:12px 0}figure{width:min(100%,480px);margin:auto}p{margin-bottom:0}canvas{max-height:52svh;width:100%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main><div><small>MARBELLA DIVERSA · PRUEBA DE INTERACCIÓN</small><h1>Un hilo.<br><span>Todos los ángulos.</span></h1><p>Arrastra el ovillo en cualquier dirección. Al soltarlo, el giro se detiene suavemente.</p><p>También puedes usar las flechas del teclado. Esta prueba permite revisar el giro y el acabado antes de incorporarlos a la portada.</p></div><figure><canvas id="yarn" width="640" height="640" tabindex="0" role="img" aria-label="Ovillo morado tridimensional. Arrastra para girar, usa las flechas o pulsa Inicio para recuperar la vista inicial."></canvas><div id="fallback" hidden></div><figcaption id="help">Gira con el dedo o el ratón · 360°</figcaption><div class="actions"><button id="reset">Vista inicial</button><button id="stop">Detener giro</button></div><p id="status" role="status" aria-live="polite"></p></figure></main>
+<script>
+'use strict';
+// Original procedural geometry. Each strand is a tube in three-dimensional space.
+const YarnGeometry=(()=>{
+ const add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,s)=>a.map(v=>v*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/Math.hypot(...a));
+ function build(segments=128,sides=6){
+  const vertices=[];
+  function ring(axis,offset,radius,phase,shade){
+   const u=unit(cross(axis,Math.abs(axis[1])<.9?[0,1,0]:[1,0,0])),v=cross(axis,u),center=mul(axis,offset),rho=Math.sqrt(radius*radius-offset*offset);
+   function point(i,j){const t=i/segments*Math.PI*2,a=j/sides*Math.PI*2,radial=add(mul(u,Math.cos(t)),mul(v,Math.sin(t))),normal=add(mul(radial,Math.cos(a)),mul(axis,Math.sin(a))),thickness=.024*(1+.07*Math.sin(t*7+phase));
+    const p=add(add(center,mul(radial,rho+.0015*Math.sin(t*13+phase))),mul(normal,thickness));return [...p,...normal,i/segments,j/sides,shade];}
+   for(let i=0;i<segments;i++)for(let j=0;j<sides;j++){const a=point(i,j),b=point(i+1,j),c=point(i+1,j+1),d=point(i,j+1);vertices.push(...a,...b,...c,...a,...c,...d);}
+  }
+  // Overlapping bundles have different winding axes, spacing and depth.
+  for(let k=0;k<12;k++){const a=k*2.39996323,axis=unit([Math.cos(a),.28+Math.sin(k*1.7)*.8,Math.sin(a)]);for(let j=0;j<13;j++)ring(axis,(j-6)*.052, .928+k*.006,k+j*.73,.9+.1*Math.sin(k*3+j));}
+  // Solid inner core fills the gaps between strands.
+  const lat=32,lon=64;
+  function core(i,j){const a=Math.PI*i/lat,b=2*Math.PI*j/lon,n=[Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)];return [...mul(n,.915),...n,0,0,.68];}
+  for(let i=0;i<lat;i++)for(let j=0;j<lon;j++){const a=core(i,j),b=core(i+1,j),c=core(i+1,j+1),d=core(i,j+1);vertices.push(...a,...b,...c,...a,...c,...d);}
+  return new Float32Array(vertices);
+ }
+ const multiply=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+ function rotate(q,dx,dy){const angle=Math.hypot(dx,dy);if(!angle)return q;const s=Math.sin(angle/2)/angle,r=multiply([dy*s,dx*s,0,Math.cos(angle/2)],q),length=Math.hypot(...r);return r.map(v=>v/length);}
+ return {build,rotate};
+})();
+(()=>{
+ const canvas=document.getElementById('yarn'),status=document.getElementById('status'),reset=document.getElementById('reset'),stop=document.getElementById('stop'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:false});
+ let q=[-.12,.2,0,.9724],velocity=[0,0],pointer=null,last=null,frame=0,lastTime=0,lost=false;
+ function cancel(){cancelAnimationFrame(frame);frame=0;velocity=[0,0];}
+ if(!gl){canvas.hidden=true;document.getElementById('fallback').hidden=false;document.getElementById('help').textContent='Vista estática';status.textContent='Este navegador no permite mostrar el giro 3D.';reset.disabled=stop.disabled=true;return;}
+ function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+ const program=gl.createProgram();
+ gl.attachShader(program,shader(gl.VERTEX_SHADER,`attribute vec3 p;attribute vec3 n;attribute vec3 detail;uniform vec4 rotation;uniform float aspect;varying vec3 normal;varying vec3 position;varying vec3 tex;
+ vec3 turn(vec3 v){return v+2.0*cross(rotation.xyz,cross(rotation.xyz,v)+rotation.w*v);}void main(){position=turn(p);normal=turn(n);tex=detail;float depth=4.4-position.z;gl_Position=vec4(position.x*3.1/aspect,position.y*3.1,-position.z*.5,depth);}`));
+ gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 normal;varying vec3 position;varying vec3 tex;void main(){vec3 n=normalize(normal),light=normalize(vec3(-.6,.85,1.3)),eye=normalize(vec3(0.,0.,4.4)-position);float diffuse=max(dot(n,light),0.);float sheen=pow(max(dot(n,normalize(light+eye)),0.),34.);float fibers=.92+.05*sin(tex.y*113.097+tex.x*1350.)+.03*sin(tex.y*188.496-tex.x*1700.);float ply=.9+.1*sin(tex.y*18.8496+tex.x*420.);vec3 base=vec3(.39,.075,.49)*tex.z;vec3 color=base*(.4+diffuse*.85)*fibers*ply+vec3(.53,.32,.58)*sheen*.15;float rim=pow(1.-max(dot(n,eye),0.),3.);color+=vec3(.05,.022,.065)*rim;gl_FragColor=vec4(pow(color,vec3(.88)),1.);}`));
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS)){status.textContent='No se ha podido iniciar la vista 3D.';return;}gl.useProgram(program);
+ const mesh=YarnGeometry.build(innerWidth<600?96:128,6),buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
+ for(const [name,size,offset] of [['p',3,0],['n',3,12],['detail',3,24]]){const a=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,size,gl.FLOAT,false,36,offset);}
+ const rotation=gl.getUniformLocation(program,'rotation'),aspect=gl.getUniformLocation(program,'aspect');gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+ function draw(){if(lost||document.hidden)return;gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(rotation,q);gl.uniform1f(aspect,canvas.width/canvas.height);gl.drawArrays(gl.TRIANGLES,0,mesh.length/9);}
+ function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.max(1,Math.round(rect.width*dpr));canvas.height=Math.max(1,Math.round(rect.height*dpr));draw();}
+ function tick(time){frame=0;if(pointer!==null||lost||document.hidden||reduced.matches)return;const dt=Math.min(32,time-lastTime);lastTime=time;q=YarnGeometry.rotate(q,velocity[0]*dt,velocity[1]*dt);const damping=Math.exp(-dt/180);velocity=velocity.map(v=>v*damping);draw();if(Math.hypot(...velocity)>.000025)frame=requestAnimationFrame(tick);}
+ canvas.addEventListener('pointerdown',e=>{if(pointer!==null||!e.isPrimary||e.button!==0||lost)return;cancel();pointer=e.pointerId;canvas.setPointerCapture(pointer);last=[e.clientX,e.clientY,performance.now()];});
+ canvas.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;const now=performance.now(),dt=Math.max(8,now-last[2]),scale=5/canvas.clientWidth,dx=(e.clientX-last[0])*scale,dy=(e.clientY-last[1])*scale;q=YarnGeometry.rotate(q,dx,dy);velocity=[dx/dt,dy/dt];last=[e.clientX,e.clientY,now];draw();});
+ function release(e,allowInertia){if(e.pointerId!==pointer)return;const id=pointer;pointer=null;if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);if(allowInertia&&!reduced.matches&&performance.now()-last[2]<90){lastTime=performance.now();frame=requestAnimationFrame(tick);}else cancel();}
+ canvas.addEventListener('pointerup',e=>release(e,true));canvas.addEventListener('pointercancel',e=>release(e,false));canvas.addEventListener('lostpointercapture',e=>{if(pointer===e.pointerId){pointer=null;cancel();}});
+ canvas.addEventListener('keydown',e=>{const movement={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]};if(movement[e.key]){e.preventDefault();cancel();q=YarnGeometry.rotate(q,...movement[e.key]);draw();}else if(e.key==='Home'){e.preventDefault();reset.click();}});
+ reset.onclick=()=>{cancel();q=[-.12,.2,0,.9724];const n=Math.hypot(...q);q=q.map(v=>v/n);draw();status.textContent='Vista inicial recuperada.';};stop.onclick=()=>{cancel();status.textContent='Giro detenido.';};
+ document.addEventListener('visibilitychange',()=>{cancel();if(!document.hidden)draw();});window.addEventListener('blur',cancel);reduced.addEventListener('change',cancel);
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancel();status.textContent='La vista 3D se ha interrumpido. Recarga la página para recuperarla.';});
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);reset.click();status.textContent='';resize();
+})();
+</script></html>
